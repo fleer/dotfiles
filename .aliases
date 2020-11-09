@@ -1,0 +1,32 @@
+function jstag {
+  find . -type f -iregex ".*\.js$" -not -path "./node_modules/*" -exec jsctags {} -f \; | sed '/^$/d' | LANG=C sort > tags
+}
+
+function jstag_nm {
+  find . -type f -iregex ".*\.js$" -exec jsctags {} -f \; | sed '/^$/d' | LANG=C sort > tags
+}
+
+alias rumo-mp='. "$(which rumo-env)"; truncate -s 0 drivers/*.log; node --inspect server -df mp-tool -ndw -mk 3600'
+alias rumo-mp-db='. "$(which rumo-env)"; truncate -s 0 drivers/*.log; node --inspect server -ndw -mk 3600'
+alias wetter="curl wttr.in/Bielefeld"
+alias bs="~/Scripts/byobu-groundcontrol.sh"
+alias cp="/usr/local/bin/cp_pgbar -gR"
+alias mv="/usr/local/bin/mv_pgbar -g"
+#alias nvim="~/Programs/nvim.appimage"
+# Linux AppImage
+alias oni2="${HOME}/Programs/Onivim2-x86_64.AppImage"
+
+# display images in terminal
+alias icat="~/Programs/kitty +kitten icat"
+
+# kitty control
+alias kitty="~/Programs/kitty"
+
+alias anaconda='export PATH="/home/sfleer/miniconda3/bin:$PATH"'
+alias rbob='mpv http://streams.radiobob.de/mittelalter/mp3-192/streams.radiobob.de/play.m3u'
+alias rklassik='mpv https://streams.br.de/br-klassik_3.m3u'
+alias rballermann='http://digitalradio.ballermann-radio.de/streams/stream.m3u'
+alias rumo-u='~/Scripts/update-rumo.sh'
+
+# For git config
+alias config='/usr/bin/git --git-dir=$HOME/.cfg/ --work-tree=$HOME'
