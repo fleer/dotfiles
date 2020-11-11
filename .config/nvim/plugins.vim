@@ -182,6 +182,8 @@ Plug 'unblevable/quick-scope'
 Plug 'tiagofumo/vim-nerdtree-syntax-highlight'
 Plug 'ryanoasis/vim-devicons'
 
+" Quick navigation through quickfix list
+Plug 'tpope/vim-unimpaired'
 
 
 " Initialize plugin system
