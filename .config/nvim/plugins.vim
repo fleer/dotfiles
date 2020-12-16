@@ -49,7 +49,11 @@ Plug 'kopischke/vim-stay'
 Plug 'neoclide/coc.nvim', {'branch': 'release'}
 
 " Denite - Fuzzy finding, buffer management
-Plug 'Shougo/denite.nvim'
+" Plug 'Shougo/denite.nvim'
+
+" fzf
+Plug 'junegunn/fzf', { 'dir': '~/.fzf', 'do': './install --all' }
+Plug 'junegunn/fzf.vim'
 
 " Snippet support
 Plug 'Shougo/neosnippet'
@@ -163,6 +167,12 @@ Plug 'tpope/vim-markdown'
 Plug 'bfrg/vim-cpp-modern'
 
 " === UI === "
+" Start Page
+Plug 'mhinz/vim-startify'
+
+" Multi Cursor
+Plug 'mg979/vim-visual-multi'
+
 " File explorer
 Plug 'scrooloose/nerdtree'
 
