@@ -4,6 +4,7 @@ set nocompatible
 filetype plugin on
 syntax on
 
+set guifont=Fira\ Code\ Medium:h14
 
 set encoding=UTF-8
 " Yank and paste with the system clipboard
@@ -25,9 +26,9 @@ set softtabstop=2
 " Indentation amount for < and > commands.
 set shiftwidth=2
 
-command Nindent set expandtab softtabstop=2 shiftwidth=2
+command! Nindent set expandtab softtabstop=2 shiftwidth=2
 
-command Jindent set noet ci pi sts=0 sw=4 ts=4 list lcs=tab:\¦\ 
+command! Jindent set noet ci pi sts=0 sw=4 ts=4 list lcs=tab:\¦\ 
 " Special Treatment for javascript files
 "au BufNewFile,BufRead *.js set noet ci pi sts=0 sw=4 ts=4
 
@@ -54,7 +55,7 @@ au BufNewFile,BufRead *.html set syntax=javascript
 set noruler
 
 " Better display for messages
-set cmdheight=2
+set cmdheight=1
 
 " === Completion Settings === "
 
@@ -125,10 +126,10 @@ let g:fzf_action = {
 
 " Default fzf layout
 " - Popup window
- let g:fzf_layout = { 'window': { 'width': 0.9, 'height': 0.8 } }
+let g:fzf_layout = { 'window': { 'width': 0.9, 'height': 0.8 } }
 
 " - down / up / left / right
-"let g:fzf_layout = { 'down': '40%' }
+" let g:fzf_layout = { 'down': '80%' }
 
 " - Window using a Vim command
 " let g:fzf_layout = { 'window': 'enew' }
@@ -160,9 +161,9 @@ let g:fzf_history_dir = '~/.local/share/fzf-history'==''
 
   "nnoremap <silent> <leader>p :Files<CR>
   nnoremap <silent> <C-p> :Files<CR>
-  nnoremap <silent> <leader>a :Buffers<CR>
-  nnoremap <silent> <leader>A :Windows<CR>
-  nnoremap <silent> <leader>; :BLines<CR>
+  nnoremap <silent> <leader>; :Buffers<CR>
+  nnoremap <silent> <leader>w :Windows<CR>
+  nnoremap <silent> <leader>' :BLines<CR>
   nnoremap <silent> <leader>o :BTags<CR>
   nnoremap <silent> <leader>O :Tags<CR>
   nnoremap <silent> <leader>? :History<CR>
@@ -232,11 +233,11 @@ function! s:show_documentation()
 endfunction
 
 " Remap for do codeAction of selected region, ex: `<leader>aap` for current paragraph
-xmap <leader>a  <Plug>(coc-codeaction-selected)
-nmap <leader>a  <Plug>(coc-codeaction-selected)
+ xmap <leader>a  <Plug>(coc-codeaction-selected)
+ nmap <leader>a  <Plug>(coc-codeaction-selected)
 
 "Use refactor action
-nmap <leader>r  <Plug>(coc-refactor)
+" nmap <leader>r  <Plug>(coc-refactor)
 " Add status line support, for integration with other plugin, checkout `:h coc-status`
 set statusline^=%{coc#status()}%{get(b:,'coc_current_function','')}
 
@@ -370,6 +371,9 @@ au BufNewFile ~/vimwiki/diary/*.wiki :silent 0r !~/.config/nvim/bin/generate-vim
 "                       \ 'nested_syntaxes': {'python': 'python', 'c++': 'cpp', 'js':'javascript', 'html':'html'}}]
 let g:vimwiki_list = [{'path': '~/vimwiki/',
                        \ 'nested_syntaxes': {'python': 'python', 'c++': 'cpp', 'js':'javascript', 'html':'html'}}]
+
+"pretty links
+hi VimwikiLink term=underline ctermfg=cyan guifg=cyan gui=underline
 
 " Spellcheck for vimwiki
 au BufNewFile,BufRead *.wiki set spell

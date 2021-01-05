@@ -136,9 +136,6 @@ Plug 'majutsushi/tagbar'
 "Plug 'vim-scripts/L9'
 "Plug 'vim-scripts/FuzzyFinder'
 
-" === ctrlP FuzzyFinder ===
-Plug 'ctrlpvim/ctrlp.vim'
-
 " === Improved AnsiEsc.vim ===
 Plug 'powerman/vim-plugin-AnsiEsc'
 
