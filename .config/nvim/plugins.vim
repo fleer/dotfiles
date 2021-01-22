@@ -40,7 +40,8 @@ Plug 'tpope/vim-endwise'
 Plug 'tpope/vim-commentary'
 
 " Plugin for Undo-Tree
-Plug 'sjl/gundo.vim'
+" Plug 'sjl/gundo.vim'
+Plug 'mbbill/undotree'
 
 " store and restore the last folds by `:mkview` and `:loadview`.
 Plug 'kopischke/vim-stay'
@@ -105,7 +106,7 @@ Plug 'jonsmithers/vim-html-template-literals'
 " Plug 'othree/javascript-libraries-syntax.vim'
 
 
-" Generate JSDoc commands based on function signature
+" Generad JSDoc commands based on function signature
 "Plug 'heavenshell/vim-jsdoc'
 
 " === LaTeX Plugins === "
@@ -171,7 +172,9 @@ Plug 'mhinz/vim-startify'
 Plug 'mg979/vim-visual-multi'
 
 " File explorer
-Plug 'scrooloose/nerdtree'
+"Plug 'scrooloose/nerdtree'
+" CHADTree requeires Python 3.8.2
+Plug 'ms-jpq/chadtree', {'branch': 'chad', 'do': 'python3 -m chadtree deps'}
 
 " Customized vim status line
 Plug 'vim-airline/vim-airline'
@@ -181,6 +184,7 @@ Plug 'vim-airline/vim-airline-themes'
 Plug 'mhartington/oceanic-next'
 Plug 'NLKNguyen/papercolor-theme'
 Plug 'haishanh/night-owl.vim'
+Plug 'morhetz/gruvbox'
 
 "An always-on highlight for a unique character in every word on a line to help you use f, F and family.
 Plug 'unblevable/quick-scope'

@@ -29,6 +29,10 @@ set shiftwidth=2
 command! Nindent set expandtab softtabstop=2 shiftwidth=2
 
 command! Jindent set noet ci pi sts=0 sw=4 ts=4 list lcs=tab:\¦\ 
+
+" See 8 lines at anytime above and below curser
+set scrolloff=8
+
 " Special Treatment for javascript files
 "au BufNewFile,BufRead *.js set noet ci pi sts=0 sw=4 ts=4
 
@@ -272,15 +276,86 @@ let g:NERDTreeShowHidden = 1
 " Remove bookmarks and help text from NERDTree
 let g:NERDTreeMinimalUI = 1
 
+" Hide the Nerdtree status line to avoid clutter
+let g:NERDTreeStatusline = ''
+
 " Custom icons for expandable/expanded directories
 let g:NERDTreeDirArrowExpandable = '⬏'
 let g:NERDTreeDirArrowCollapsible = '⬎'
 
 " Hide certain files and directories from NERDTree
-let g:NERDTreeIgnore = ['^\.DS_Store$', '^tags$', '\.git$[[dir]]', '\.idea$[[dir]]', '\.sass-cache$']
+let g:NERDTreeIgnore = ['^\.DS_Store$', '^tags$', '\.git$[[dir]]', '\.idea$[[dir]]', '\.sass-cache$', '^node_modules$']
 
 " Quit when opened a file
-let NERDTreeQuitOnOpen=1
+" let NERDTreeQuitOnOpen=1
+"
+" " Toggle
+noremap <silent> <C-b> :NERDTreeToggle<CR>
+" " Close window if NERDTree is the last one
+autocmd BufEnter * if (winnr("$") == 1 && exists("b:NERDTree") && b:NERDTree.isTabTree()) | q | endif
+" " Map to open current file in NERDTree and set size
+nnoremap <leader>pv :NERDTreeFind<bar> :vertical resize 45<CR>
+
+" NERDTree Syntax Highlight
+" " Enables folder icon highlighting using exact match
+let g:NERDTreeHighlightFolders = 1
+" " Highlights the folder name
+let g:NERDTreeHighlightFoldersFullName = 1
+" " Color customization
+let s:brown = "905532"
+let s:aqua =  "3AFFDB"
+let s:blue = "689FB6"
+let s:darkBlue = "44788E"
+let s:purple = "834F79"
+let s:lightPurple = "834F79"
+let s:red = "AE403F"
+let s:beige = "F5C06F"
+let s:yellow = "F09F17"
+let s:orange = "D4843E"
+let s:darkOrange = "F16529"
+let s:pink = "CB6F6F"
+let s:salmon = "EE6E73"
+let s:green = "8FAA54"
+let s:lightGreen = "31B53E"
+let s:white = "FFFFFF"
+let s:rspec_red = 'FE405F'
+let s:git_orange = 'F54D27'
+" " This line is needed to avoid error
+let g:NERDTreeExtensionHighlightColor = {}
+" " Sets the color of css files to blue
+let g:NERDTreeExtensionHighlightColor['css'] = s:blue
+" " This line is needed to avoid error
+let g:NERDTreeExactMatchHighlightColor = {}
+" " Sets the color for .gitignore files
+let g:NERDTreeExactMatchHighlightColor['.gitignore'] = s:git_orange
+" " This line is needed to avoid error
+let g:NERDTreePatternMatchHighlightColor = {}
+" " Sets the color for files ending with _spec.rb
+let g:NERDTreePatternMatchHighlightColor['.*_spec\.rb$'] = s:rspec_red
+" " Sets the color for folders that did not match any rule
+let g:WebDevIconsDefaultFolderSymbolColor = s:beige
+" " Sets the color for files that did not match any rule
+let g:WebDevIconsDefaultFileSymbolColor = s:blue
+
+" NERDTree Git Plugin
+let g:NERDTreeGitStatusIndicatorMapCustom = {
+    \ "Modified"  : "✹",
+    \ "Staged"    : "✚",
+    \ "Untracked" : "✭",
+    \ "Renamed"   : "➜",
+    \ "Unmerged"  : "═",
+    \ "Deleted"   : "✖",
+    \ "Dirty"     : "✗",
+    \ "Clean"     : "✔︎",
+    \ 'Ignored'   : '☒',
+    \ "Unknown"   : "?"
+    \ }
+
+" === Undo Tree === "
+set undodir=~/.config/nvim/undodir " set undotree file directory
+set undofile " set undotree to save to file
+" " Map show undo tree
+nnoremap <leader>u :UndotreeShow<CR>
 
 " Wrap in try/catch to avoid errors on initial install before plugin is available
 try
@@ -309,8 +384,6 @@ let airline#extensions#coc#stl_format_warn = '%W{[%w(#%fw)]}'
 let g:airline_section_error = '%{airline#util#wrap(airline#extensions#coc#get_error(),0)}'
 let g:airline_section_warning = '%{airline#util#wrap(airline#extensions#coc#get_warning(),0)}'
 
-" Hide the Nerdtree status line to avoid clutter
-let g:NERDTreeStatusline = ''
 
 " Disable vim-airline in preview mode
 let g:airline_exclude_preview = 1
@@ -351,10 +424,6 @@ let g:used_javascript_libs = 'underscore,requirejs,chai,jquery'
 " === Signify === "
 let g:signify_sign_delete = '-'
 
-" === Gundo === "
-let g:gundo_prefer_python3 = 1
-nnoremap <Leader>u :GundoToggle<CR>
-
 " === Vim-LaTeX === "
 let g:vimtex_view_method = 'zathura'
 let g:vimtex_fold_enabled = 1
@@ -366,11 +435,11 @@ let g:tex_flavor = 'latex'
 " Use template script for vimwiki
 au BufNewFile ~/vimwiki/diary/*.wiki :silent 0r !~/.config/nvim/bin/generate-vimwiki-diary-template '%'
 
-"let g:vimwiki_list = [{'path': '~/vimwiki/',
-"                      \ 'syntax': 'default', 'ext': '.wiki',
-"                       \ 'nested_syntaxes': {'python': 'python', 'c++': 'cpp', 'js':'javascript', 'html':'html'}}]
 let g:vimwiki_list = [{'path': '~/vimwiki/',
+                      \ 'syntax': 'default', 'ext': '.wiki',
                        \ 'nested_syntaxes': {'python': 'python', 'c++': 'cpp', 'js':'javascript', 'html':'html'}}]
+"let g:vimwiki_list = [{'path': '~/vimwiki/',
+"                       \ 'nested_syntaxes': {'python': 'python', 'c++': 'cpp', 'js':'javascript', 'html':'html'}}]
 
 "pretty links
 hi VimwikiLink term=underline ctermfg=cyan guifg=cyan gui=underline
@@ -397,6 +466,10 @@ function! ToggleCalendar()
   end
 endfunction
 :autocmd FileType vimwiki map <leader>c :call ToggleCalendar()<CR>
+
+" Ignore markdown files
+let g:vimwiki_global_ext = 0
+
 " === vim-stay === "
 " store and restore the last folds by `:mkview` and `:loadview`.
 set viewoptions=cursor,folds,slash,unix
@@ -417,10 +490,15 @@ set termguicolors
 " Editor theme
 set background=dark
 try
+ " colorscheme gruvbox
   colorscheme OceanicNext
 catch
   colorscheme slate
 endtry
+
+" Set Search and Replace highlight color
+set hlsearch
+hi Search cterm=NONE ctermfg=grey ctermbg=blue
 
 " Vim airline theme
 let g:airline_theme='deus'
@@ -498,11 +576,20 @@ endfunction
 " ===                             KEY MAPPINGS                             === "
 " ============================================================================ "
 
+" === CHADtree shorcuts === "
+nnoremap <C-b> <cmd>CHADopen<cr>
+
+"let g:chadtree_settings = {"keymap": {"v_split": "<m-v>", "h_split": "<m-x>"}}
+"
 " === Nerdtree shorcuts === "
 "  <leader>n - Toggle NERDTree on/off
+"noremap <silent> <C-b> :NERDTreeToggle<CR>
+
 "  <leader>f - Opens current file location in NERDTree
-nmap <leader>n :NERDTreeToggle<CR>
-nmap <leader>f :NERDTreeFind<CR>
+" nmap <leader>f :NERDTreeFind<CR>
+
+" " Map to open current file in NERDTree and set size
+"nnoremap <leader>pv :NERDTreeFind<bar> :vertical resize 45<CR>
 
 " === vim-better-whitespace === "
 "   <leader>y - Automatically remove trailing whitespace
@@ -559,6 +646,9 @@ endfunction
 " Use map <buffer> to only map dd in the quickfix window. Requires +localmap
 autocmd FileType qf map <buffer> dd :RemoveQFItem<cr>
 
+" Clear Quickfix list
+nnoremap <leader>q <cmd>call setqflist([])<cr>
+
 " ============================================================================ "
 " ===                                 MISC.                                === "
 " ============================================================================ "
@@ -611,6 +701,7 @@ au BufNewFile,BufRead *.md set syntax=markdown
 
 " Markdown
 let g:markdown_fenced_languages = ['html', 'css', 'erb=eruby', 'javascript', 'js=javascript', 'json=javascript', 'ruby', 'sass', 'xml']
+let g:markdown_syntax_conceal = 0
 
 
 " Own syntax highlighting for html files so that rumo-script is recognized as js
