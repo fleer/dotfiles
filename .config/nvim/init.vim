@@ -165,6 +165,7 @@ let g:fzf_history_dir = '~/.local/share/fzf-history'==''
 
   "nnoremap <silent> <leader>p :Files<CR>
   nnoremap <silent> <C-p> :Files<CR>
+  nnoremap <silent> <C-f> :Rg<CR>
   nnoremap <silent> <leader>; :Buffers<CR>
   nnoremap <silent> <leader>w :Windows<CR>
   nnoremap <silent> <leader>' :BLines<CR>
