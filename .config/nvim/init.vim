@@ -4,6 +4,8 @@ set nocompatible
 filetype plugin on
 syntax on
 
+let g:python3_host_prog='/usr/bin/python3'
+
 set guifont=Fira\ Code\ Medium:h14
 
 set encoding=UTF-8
