@@ -17,10 +17,7 @@ alias mv="/usr/local/bin/mv_pgbar -g"
 alias oni2="${HOME}/Programs/Onivim2-x86_64.AppImage"
 
 # display images in terminal
-alias icat="~/Programs/kitty +kitten icat"
-
-# kitty control
-alias kitty="~/Programs/kitty"
+alias icat="kitty +kitten icat"
 
 alias anaconda='export PATH="/home/sfleer/miniconda3/bin:$PATH"'
 alias rbob='mpv http://streams.radiobob.de/mittelalter/mp3-192/streams.radiobob.de/play.m3u'
