@@ -23,6 +23,7 @@ alias rumo-mp='. "$(which rumo-env)"; truncate -s 0 drivers/*.log; node --inspec
 alias rumo-mp-db='. "$(which rumo-env)"; truncate -s 0 drivers/*.log; node --inspect server -ndw -mk 3600'
 
 # Setup git
+# replace "config_type"
 function setup_git() {
 	git config "$config_type" alias.dt difftool;
 	git config "$config_type" alias.co checkout;
@@ -37,3 +38,5 @@ function setup_git() {
 }
 alias setup-git='$(setup_git)'
 
+# Techfak
+alias techfak="ssh sfleer@shell.techfak.de"
