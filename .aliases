@@ -23,7 +23,7 @@ alias rumo-mp='. "$(which rumo-env)"; truncate -s 0 drivers/*.log; node --inspec
 alias rumo-mp-db='. "$(which rumo-env)"; truncate -s 0 drivers/*.log; node --inspect server -ndw -mk 3600'
 
 # Setup git
-alias setup-git='
+function setup_git() {
 	git config "$config_type" alias.dt difftool;
 	git config "$config_type" alias.co checkout;
 	git config "$config_type" alias.mt mergetool;
@@ -34,4 +34,6 @@ alias setup-git='
 	git config "$config_type" alias.hist "log --pretty=format:'%h %ad | %s%d [%an]' --graph --date=short";
 	git config "$config_type" diff.tool meld;
 	git config "$config_type" push.default simple;
-'
+}
+alias setup-git='$(setup_git)'
+
