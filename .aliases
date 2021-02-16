@@ -1,6 +1,6 @@
 alias wetter="curl wttr.in/Lemgo"
-#alias cp="/usr/local/bin/cp_pgbar -gR"
-#alias mv="/usr/local/bin/mv_pgbar -g"
+alias cp="/usr/local/bin/cp_pgbar -gR"
+alias mv="/usr/local/bin/mv_pgbar -g"
 
 # Linux AppImage
 alias oni2="${HOME}/Programs/Onivim2-x86_64.AppImage"
@@ -15,3 +15,23 @@ alias rballermann='http://digitalradio.ballermann-radio.de/streams/stream.m3u'
 
 # For git config
 alias config='/usr/bin/git --git-dir=$HOME/.cfg/ --work-tree=$HOME'
+
+# RUMO
+alias rumo-u='~/Scripts/update-rumo.sh'
+alias bs="~/Scripts/byobu-groundcontrol.sh"
+alias rumo-mp='. "$(which rumo-env)"; truncate -s 0 drivers/*.log; node --inspect server -df mp-tool -ndw -mk 3600'
+alias rumo-mp-db='. "$(which rumo-env)"; truncate -s 0 drivers/*.log; node --inspect server -ndw -mk 3600'
+
+# Setup git
+alias setup-git='
+	git config "$config_type" alias.dt difftool;
+	git config "$config_type" alias.co checkout;
+	git config "$config_type" alias.mt mergetool;
+	git config "$config_type" alias.ci commit;
+	git config "$config_type" alias.st status;
+	git config "$config_type" alias.s "status --untracked=no";
+	git config "$config_type" alias.br branch;
+	git config "$config_type" alias.hist "log --pretty=format:'%h %ad | %s%d [%an]' --graph --date=short";
+	git config "$config_type" diff.tool meld;
+	git config "$config_type" push.default simple;
+'
