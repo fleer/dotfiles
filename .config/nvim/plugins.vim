@@ -75,10 +75,9 @@ Plug 'chrisbra/NrrwRgn'
 " 'Hello world!'
 " Now press cs'<q> to change it to
 " <q>Hello world!</q>
-"Plug 'tpope/vim-surround'
-"
+Plug 'tpope/vim-surround'
+
 "vim-sandwich is a set of operator and textobject plugins to add/delete/replace surroundings of a sandwiched textobject, like (foo), 'bar'.
-Plug 'machakann/vim-sandwich'
 " Add
 "Press sa{motion/textobject}{addition}. For example, a key sequence saiw( makes foo to (foo).
 "
@@ -86,11 +85,46 @@ Plug 'machakann/vim-sandwich'
 "Press sdb or sd{deletion}. For example, key sequences sdb or sd( makes (foo) to foo. sdb searches a set of surrounding automatically.
 "
 "Replace
-"Press srb{addition} or sr{deletion}{addition}. For example, key sequences srb" or sr(" makes (foo) to "foo".
+"Press srb{addition} or sr{deletion}{addition}. For example, key sequences srb" or sr(" makes (foo) to 'foo'.
+" Plug 'machakann/vim-sandwich'
 
 " Vim plugin that provides additional text objects
 " To change the text in the next pair of parentheses, use the cin) command
 Plug 'wellle/targets.vim'
+
+"Sneak is invoked with s followed by exactly two characters:
+"
+"s{char}{char}
+"Type sab to move the cursor immediately to the next instance of the text
+""ab".
+"Additional matches, if any, are highlighted until the cursor is moved.
+"Type ; to go to the next match (or s again, if s_next is enabled; see :help sneak).
+"Type 3; to skip to the third match from the current position.
+"Type ctrl-o or `` to go back to the starting point.
+"This is a built-in Vim motion; Sneak adds to Vim's jumplist only on s invocation—not repeats—so you can abandon a trail of ; or , by a single ctrl-o or ``.
+"Type s<Enter> at any time to repeat the last Sneak-search.
+"Type S to search backwards.
+Plug 'justinmk/vim-sneak'
+
+"Usage example for the base features
+"<cursor>Lorem ipsum dolor sit amet.
+"Type <Leader><Leader>w(<Plug>(easymotion-w)) to trigger the word motion w.
+"When the motion is triggered, the text is updated (no braces are actually
+"added, the text is highlighted in red by default):
+"
+"<cursor>Lorem {a}psum {b}olor {c}it {d}met.
+"Press c to jump to the beginning of the word 'sit\:
+"
+"Lorem ipsum dolor <cursor>sit amet.
+"Similarly, if you're looking for an 'o', you can use the f motion. Type
+"<Leader><Leader>fo, and all 'o' characters are highlighted:
+"
+"<cursor>L{a}rem ipsum d{b}l{c}r sit amet.
+"Press b to jump to the second 'o':
+"
+"Lorem ipsum d<cursor>olor sit amet.
+
+Plug 'easymotion/vim-easymotion'
 
 " === Javascript Plugins === "
 
