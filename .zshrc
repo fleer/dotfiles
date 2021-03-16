@@ -1,3 +1,10 @@
+# Enable Powerlevel10k instant prompt. Should stay close to the top of ~/.zshrc.
+# Initialization code that may require console input (password prompts, [y/n]
+# confirmations, etc.) must go above this block; everything else may go below.
+if [[ -r "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh" ]]; then
+  source "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh"
+fi
+
 # If you come from bash you might have to change your $PATH.
 # export PATH=$HOME/bin:/usr/local/bin:$PATH
 export EDITOR='vi'
@@ -7,7 +14,8 @@ export ZSH=~/.oh-my-zsh
 # Set name of the theme to load. Optionally, if you set this to "random"
 # it'll load a random theme each time that oh-my-zsh is loaded.
 # See https://github.com/robbyrussell/oh-my-zsh/wiki/Themes
-ZSH_THEME="junkfood"
+# ZSH_THEME="junkfood"
+ZSH_THEME="powerlevel10k/powerlevel10k"
 #"robbyrussell"
 
 # Uncomment the following line to use case-sensitive completion.
@@ -103,8 +111,8 @@ function npm-do { (PATH=$(npm bin):$PATH; eval $@;) }
 autoload -Uz compinit
 compinit
 # Completion for kitty
-~/.local/kitty.app/bin/kitty + complete setup zsh | source /dev/stdin
-
+# ~/.local/kitty.app/bin/kitty + complete setup zsh | source /dev/stdin
+#
 alias ls="ls --color=auto"
 
 export PATH=$PATH:$HOME/.arigo/toolkit/bin
@@ -123,18 +131,52 @@ source /usr/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
 export TERM=xterm-256color
 export TERMINFO=/etc/terminfo/*/*
 
+# For WSL
+export DISPLAY=$(cat /etc/resolv.conf | grep nameserver | awk '{print $2; exit;}'):0.0
+
 # >>> conda initialize >>>
 # !! Contents within this block are managed by 'conda init' !!
-__conda_setup="$('/home/sfleer/miniconda3/bin/conda' 'shell.zsh' 'hook' 2> /dev/null)"
+__conda_setup="$('/home/fleer/miniconda3/bin/conda' 'shell.zsh' 'hook' 2> /dev/null)"
 if [ $? -eq 0 ]; then
     eval "$__conda_setup"
 else
-    if [ -f "/home/sfleer/miniconda3/etc/profile.d/conda.sh" ]; then
-        . "/home/sfleer/miniconda3/etc/profile.d/conda.sh"
+    if [ -f "/home/fleer/miniconda3/etc/profile.d/conda.sh" ]; then
+        . "/home/fleer/miniconda3/etc/profile.d/conda.sh"
     else
-        export PATH="/home/sfleer/miniconda3/bin:$PATH"
+        export PATH="/home/fleer/miniconda3/bin:$PATH"
     fi
 fi
 unset __conda_setup
 # <<< conda initialize <<<
+
+# To customize prompt, run `p10k configure` or edit ~/.p10k.zsh.
+[[ ! -f ~/.p10k.zsh ]] || source ~/.p10k.zsh
+
+[ -f ~/.fzf.zsh ] && source ~/.fzf.zsh
+
+#Autoload ssh-agend
+env=~/.ssh/agent.env
+
+agent_load_env () { test -f "$env" && . "$env" >| /dev/null ; }
+
+agent_start () {
+    (umask 077; ssh-agent >| "$env")
+    . "$env" >| /dev/null ; }
+
+agent_load_env
+
+# agent_run_state: 0=agent running w/ key; 1=agent w/o key; 2= agent not running
+agent_run_state=$(ssh-add -l >| /dev/null 2>&1; echo $?)
+
+if [ ! "$SSH_AUTH_SOCK" ] || [ $agent_run_state = 2 ]; then
+    agent_start
+    ssh-add
+elif [ "$SSH_AUTH_SOCK" ] && [ $agent_run_state = 1 ]; then
+    ssh-add
+fi
+# Add to agent and suppress user output
+ssh-add ~/.ssh/id_techfak &> /dev/null
+ssh-add ~/.ssh/id_github &> /dev/null
+
+unset env
 

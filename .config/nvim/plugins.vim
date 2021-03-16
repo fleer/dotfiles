@@ -181,6 +181,8 @@ Plug 'powerman/vim-plugin-AnsiEsc'
 "
 " Python syntax highlighting
 Plug 'numirias/semshi', {'do': ':UpdateRemotePlugins'}
+" Plug 'hdima/python-syntax'
+
 "
 " Typescript syntax highlighting
 Plug 'HerringtonDarkholme/yats.vim'

@@ -1,5 +1,5 @@
 {
-  "ui.zoom": 1.0,
+  "ui.zoom": 1.2,
   "workbench.colorTheme": "Night Owl",
   "todo-tree.tree.showScanModeButton": false,
   "clangd.path":

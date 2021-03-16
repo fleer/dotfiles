@@ -1,6 +1,6 @@
 alias wetter="curl wttr.in/Lemgo"
-alias cp="/usr/local/bin/cp_pgbar -gR"
-alias mv="/usr/local/bin/mv_pgbar -g"
+#alias cp="/usr/local/bin/cp_pgbar -gR"
+#alias mv="/usr/local/bin/mv_pgbar -g"
 
 # Linux AppImage
 alias oni2="${HOME}/Programs/Onivim2-x86_64.AppImage"
@@ -22,21 +22,36 @@ alias bs="~/Scripts/byobu-groundcontrol.sh"
 alias rumo-mp='. "$(which rumo-env)"; truncate -s 0 drivers/*.log; node --inspect server -df mp-tool -ndw -mk 3600'
 alias rumo-mp-db='. "$(which rumo-env)"; truncate -s 0 drivers/*.log; node --inspect server -ndw -mk 3600'
 
+#Spacevim
+alias svim='nvim -u ~/.SpaceVim/vimrc'
+
 # Setup git
 # replace "config_type"
 function setup_git() {
-	git config "$config_type" alias.dt difftool;
-	git config "$config_type" alias.co checkout;
-	git config "$config_type" alias.mt mergetool;
-	git config "$config_type" alias.ci commit;
-	git config "$config_type" alias.st status;
-	git config "$config_type" alias.s "status --untracked=no";
-	git config "$config_type" alias.br branch;
-	git config "$config_type" alias.hist "log --pretty=format:'%h %ad | %s%d [%an]' --graph --date=short";
-	git config "$config_type" diff.tool meld;
-	git config "$config_type" push.default simple;
+	git config --global alias.dt difftool;
+	git config --global alias.co checkout;
+	git config --global alias.mt mergetool;
+	git config --global alias.ci commit;
+	git config --global alias.st status;
+	git config --global alias.s "status --untracked=no";
+	git config --global alias.br branch;
+	git config --global alias.hist "log --pretty=format:'%h %ad | %s%d [%an]' --graph --date=short";
+	git config --global diff.tool meld;
+	git config --global push.default simple;
 }
 alias setup-git='$(setup_git)'
+
+# ssh
+
+# Start ssh-agent
+function setup_ssh() {
+  eval "$(ssh-agent -s)" &
+  wait
+  ssh-add ~/.ssh/id_github;
+  ssh-add ~/.ssh/id_techfak;
+}
+alias setup-ssh='$(setup_ssh)'
+
 
 # Techfak
 alias techfak="ssh sfleer@shell.techfak.de"

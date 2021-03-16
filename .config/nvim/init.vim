@@ -706,6 +706,11 @@ au BufNewFile,BufRead *.md set syntax=markdown
 let g:markdown_fenced_languages = ['html', 'css', 'erb=eruby', 'javascript', 'js=javascript', 'json=javascript', 'ruby', 'sass', 'xml']
 let g:markdown_syntax_conceal = 0
 
+" Python
+autocmd BufRead,BufNewFile *.py let python_highlight_all=1
+
+" List Todos
+command! -bar LocalTodo :lvimgrep /\v\CTODO|FIXME|HACK|DEV/g % <bar> "normal <F4>
 
 " Own syntax highlighting for html files so that rumo-script is recognized as js
 " code
