@@ -2,6 +2,11 @@ alias wetter="curl wttr.in/Lemgo"
 #alias cp="/usr/local/bin/cp_pgbar -gR"
 #alias mv="/usr/local/bin/mv_pgbar -g"
 
+
+# WSL
+# Set date and time
+alias sdate="sudo date -s "$(wget -qSO- --max-redirect=0 google.com 2>&1 | grep Date: | cut -d' ' -f5-8)Z"
+
 # Linux AppImage
 alias oni2="${HOME}/Programs/Onivim2-x86_64.AppImage"
 
@@ -15,12 +20,6 @@ alias rballermann='http://digitalradio.ballermann-radio.de/streams/stream.m3u'
 
 # For git config
 alias config='/usr/bin/git --git-dir=$HOME/.cfg/ --work-tree=$HOME'
-
-# RUMO
-alias rumo-u='~/Scripts/update-rumo.sh'
-alias bs="~/Scripts/byobu-groundcontrol.sh"
-alias rumo-mp='. "$(which rumo-env)"; truncate -s 0 drivers/*.log; node --inspect server -df mp-tool -ndw -mk 3600'
-alias rumo-mp-db='. "$(which rumo-env)"; truncate -s 0 drivers/*.log; node --inspect server -ndw -mk 3600'
 
 #Spacevim
 alias svim='nvim -u ~/.SpaceVim/vimrc'
