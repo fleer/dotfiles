@@ -115,13 +115,6 @@ compinit
 #
 alias ls="ls --color=auto"
 
-export PATH=$PATH:$HOME/.arigo/toolkit/bin
-
-export NVM_SYMLINK_CURRENT=true
-export NVM_DIR="$HOME/.nvm"
-[ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"  # This loads nvm
-[ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"  # This loads nvm bash_completion
-
 source ~/.aliases
 
 source /usr/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
@@ -130,6 +123,33 @@ source /usr/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
 #export TERM=linux
 export TERM=xterm-256color
 export TERMINFO=/etc/terminfo/*/*
+
+#####################################
+# Start ssh-agent
+#####################################
+
+SSH_ENV="$HOME/.ssh/env"
+
+function start_agent {
+    #echo "Initialising new SSH agent..."
+    /usr/bin/ssh-agent | sed 's/^echo/#echo/' > "${SSH_ENV}"
+    #echo succeeded
+    chmod 600 "${SSH_ENV}"
+    . "${SSH_ENV}" > /dev/null
+    /usr/bin/ssh-add;
+}
+
+# Source SSH settings, if applicable
+
+if [ -f "${SSH_ENV}" ]; then
+    . "${SSH_ENV}" > /dev/null
+    #ps ${SSH_AGENT_PID} doesn't work under cywgin
+    ps -ef | grep ${SSH_AGENT_PID} | grep ssh-agent$ > /dev/null || {
+        start_agent;
+    }
+else
+    start_agent;
+fi
 
 # For WSL
 export DISPLAY=$(cat /etc/resolv.conf | grep nameserver | awk '{print $2; exit;}'):0.0

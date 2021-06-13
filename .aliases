@@ -5,7 +5,7 @@ alias wetter="curl wttr.in/Lemgo"
 
 # WSL
 # Set date and time
-alias sdate="sudo date -s "$(wget -qSO- --max-redirect=0 google.com 2>&1 | grep Date: | cut -d' ' -f5-8)Z"
+alias sdate="sudo date -s '$(wget -qSO- --max-redirect=0 google.com 2>&1 | grep Date: | cut -d' ' -f5-8)Z'"
 
 # Linux AppImage
 alias oni2="${HOME}/Programs/Onivim2-x86_64.AppImage"
