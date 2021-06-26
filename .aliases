@@ -2,6 +2,8 @@ alias wetter="curl wttr.in/Lemgo"
 #alias cp="/usr/local/bin/cp_pgbar -gR"
 #alias mv="/usr/local/bin/mv_pgbar -g"
 
+# Prettify ls
+alias ls="ls -FHG"
 
 # WSL
 # Set date and time

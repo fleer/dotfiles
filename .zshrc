@@ -60,8 +60,8 @@ ZSH_THEME="powerlevel10k/powerlevel10k"
 # Custom plugins may be added to ~/.oh-my-zsh/custom/plugins/
 # Example format: plugins=(rails git textmate ruby lighthouse)
 # Add wisely, as too many plugins slow down shell startup.
-plugins=(git tmux python pip dirhistory wd)
-# Plugin dirhistory: This plugin allows you to navigate the history of previous current-working-directories 
+plugins=(git tmux python pip dirhistory wd zsh-syntax-highlighting)
+# Plugin dirhistory: This plugin allows you to navigate the history of previous current-working-directories
 #   using ALT-LEFT and ALT-RIGHT. ALT-LEFT moves back to directories that the user has changed to in the past, and ALT-RIGHT undoes ALT-LEFT.
 #
 # Plugin: wd
@@ -113,11 +113,8 @@ compinit
 # Completion for kitty
 # ~/.local/kitty.app/bin/kitty + complete setup zsh | source /dev/stdin
 #
-alias ls="ls --color=auto"
 
 source ~/.aliases
-
-source /usr/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
 
 # For python programs
 #export TERM=linux
@@ -156,14 +153,14 @@ export DISPLAY=$(cat /etc/resolv.conf | grep nameserver | awk '{print $2; exit;}
 
 # >>> conda initialize >>>
 # !! Contents within this block are managed by 'conda init' !!
-__conda_setup="$('/home/fleer/miniconda3/bin/conda' 'shell.zsh' 'hook' 2> /dev/null)"
+__conda_setup="$('/$HOME/miniconda3/bin/conda' 'shell.zsh' 'hook' 2> /dev/null)"
 if [ $? -eq 0 ]; then
     eval "$__conda_setup"
 else
-    if [ -f "/home/fleer/miniconda3/etc/profile.d/conda.sh" ]; then
-        . "/home/fleer/miniconda3/etc/profile.d/conda.sh"
+    if [ -f "/$HOME/miniconda3/etc/profile.d/conda.sh" ]; then
+        . "/$HOME/miniconda3/etc/profile.d/conda.sh"
     else
-        export PATH="/home/fleer/miniconda3/bin:$PATH"
+        export PATH="/$HOME/miniconda3/bin:$PATH"
     fi
 fi
 unset __conda_setup
