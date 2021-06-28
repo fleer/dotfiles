@@ -233,5 +233,8 @@ Plug 'ryanoasis/vim-devicons'
 Plug 'tpope/vim-unimpaired'
 
 
+" Arduino
+Plug 'stevearc/vim-arduino'
+
 " Initialize plugin system
 call plug#end()

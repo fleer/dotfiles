@@ -4,7 +4,7 @@ set nocompatible
 filetype plugin on
 syntax on
 
-let g:python3_host_prog='/usr/bin/python3'
+"let g:python3_host_prog='/usr/bin/python3'
 
 set guifont=Fira\ Code\ Medium:h14
 
@@ -473,6 +473,23 @@ endfunction
 " Ignore markdown files
 let g:vimwiki_global_ext = 0
 
+" === vim-arduino ==="
+" my_file.ino [arduino:avr:uno]
+function! ArduinoStatusLine()
+  let port = arduino#GetPort()
+  let line = '[' . g:arduino_board . '] [' . g:arduino_programmer . ']'
+  if !empty(port)
+    let line = line . ' (' . port . ':' . g:arduino_serial_baud . ')'
+  endif
+  return line
+endfunction
+
+augroup ArduinoStatusLine
+  autocmd! * <buffer>
+  autocmd BufWinEnter <buffer> setlocal stl=%f\ %h%w%m%r\ %{ArduinoStatusLine()}\ %=\ %(%l,%c%V\ %=\ %P%)
+augroup END
+
+autocmd BufNewFile,BufRead *.ino let g:airline_section_x='%{ArduinoStatusLine()}'
 " === vim-stay === "
 " store and restore the last folds by `:mkview` and `:loadview`.
 set viewoptions=cursor,folds,slash,unix
