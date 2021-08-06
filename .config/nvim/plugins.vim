@@ -221,6 +221,7 @@ Plug 'mhartington/oceanic-next'
 Plug 'NLKNguyen/papercolor-theme'
 Plug 'haishanh/night-owl.vim'
 Plug 'morhetz/gruvbox'
+Plug 'safv12/andromeda.vim'
 
 "An always-on highlight for a unique character in every word on a line to help you use f, F and family.
 Plug 'unblevable/quick-scope'

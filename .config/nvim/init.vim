@@ -511,7 +511,8 @@ set termguicolors
 set background=dark
 try
  " colorscheme gruvbox
-  colorscheme OceanicNext
+ " colorscheme OceanicNext
+  colorscheme Andromeda
 catch
   colorscheme slate
 endtry
