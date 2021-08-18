@@ -721,7 +721,7 @@ au BufNewFile,BufRead *.md set filetype=markdown
 au BufNewFile,BufRead *.md set syntax=markdown
 
 " Markdown
-let g:markdown_fenced_languages = ['html', 'css', 'erb=eruby', 'javascript', 'js=javascript', 'json=javascript', 'ruby', 'sass', 'xml']
+let g:markdown_fenced_languages = ['html',  'css', 'javascript', 'js=javascript', 'json=javascript', 'sql', 'python', 'r', 'bash', 'ruby', 'sass', 'xml']
 let g:markdown_syntax_conceal = 0
 
 " Python
