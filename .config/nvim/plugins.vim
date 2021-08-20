@@ -53,8 +53,8 @@ Plug 'neoclide/coc.nvim', {'branch': 'release'}
 " Plug 'Shougo/denite.nvim'
 
 " fzf
-Plug 'junegunn/fzf', { 'dir': '~/.fzf', 'do': './install --all' }
-Plug 'junegunn/fzf.vim'
+" Plug 'junegunn/fzf', { 'dir': '~/.fzf', 'do': './install --all' }
+" Plug 'junegunn/fzf.vim'
 
 " Snippet support
 Plug 'Shougo/neosnippet'
@@ -171,6 +171,22 @@ Plug 'majutsushi/tagbar'
 "Plug 'vim-scripts/L9'
 "Plug 'vim-scripts/FuzzyFinder'
 
+" === telescope.vim ===
+
+Plug 'nvim-lua/plenary.nvim'
+Plug 'nvim-telescope/telescope.nvim'
+
+" Display multimedia files (only on Linux
+" https://github.com/nvim-telescope/telescope-media-files.nvim
+Plug 'nvim-lua/popup.nvim'
+Plug 'nvim-lua/plenary.nvim'
+Plug 'nvim-telescope/telescope.nvim'
+Plug 'nvim-telescope/telescope-media-files.nvim'
+
+" Switch between Projects
+" https://github.com/nvim-telescope/telescope-project.nvim
+Plug 'nvim-telescope/telescope-project.nvim'
+
 " === Improved AnsiEsc.vim ===
 Plug 'powerman/vim-plugin-AnsiEsc'
 
@@ -200,9 +216,17 @@ Plug 'tpope/vim-markdown'
 " Cpp
 Plug 'bfrg/vim-cpp-modern'
 
+" colorizer
+" nvim-colorizer is a high-performance color highlighter for Neovim which has no external dependencies.
+Plug 'norcalli/nvim-colorizer.lua'
+
 " === UI === "
 " Start Page
 Plug 'mhinz/vim-startify'
+
+" Tabs
+Plug 'kyazdani42/nvim-web-devicons'
+Plug 'romgrk/barbar.nvim'
 
 " Multi Cursor
 Plug 'mg979/vim-visual-multi'

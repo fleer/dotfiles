@@ -115,76 +115,85 @@ source ~/.config/nvim/plugins.vim
 " Wrap in try/catch to avoid errors on initial install before plugin is available
 try
 
+" === telescope setup === "
+"
+" Find files using Telescope command-line sugar.
+nnoremap <leader>ff <cmd>Telescope find_files<cr>
+nnoremap <leader>fg <cmd>Telescope live_grep<cr>
+nnoremap <leader>fb <cmd>Telescope buffers<cr>
+nnoremap <leader>fh <cmd>Telescope help_tags<cr>
+
+
 " === FZF setup ="
 
-" An action can be a reference to a function that processes selected lines
-function! s:build_quickfix_list(lines)
-  call setqflist(map(copy(a:lines), '{ "filename": v:val }'))
-  copen
-  cc
-endfunction
+"" An action can be a reference to a function that processes selected lines
+"function! s:build_quickfix_list(lines)
+"  call setqflist(map(copy(a:lines), '{ "filename": v:val }'))
+"  copen
+"  cc
+"endfunction
 
-let g:fzf_action = {
-  \ 'ctrl-q': function('s:build_quickfix_list'),
-  \ 'ctrl-t': 'tab split',
-  \ 'ctrl-x': 'split',
-  \ 'ctrl-v': 'vsplit' }
+"let g:fzf_action = {
+"  \ 'ctrl-q': function('s:build_quickfix_list'),
+"  \ 'ctrl-t': 'tab split',
+"  \ 'ctrl-x': 'split',
+"  \ 'ctrl-v': 'vsplit' }
 
-" Default fzf layout
-" - Popup window
-let g:fzf_layout = { 'window': { 'width': 0.9, 'height': 0.8 } }
+"" Default fzf layout
+"" - Popup window
+"let g:fzf_layout = { 'window': { 'width': 0.9, 'height': 0.8 } }
 
-" - down / up / left / right
-" let g:fzf_layout = { 'down': '80%' }
+"" - down / up / left / right
+"" let g:fzf_layout = { 'down': '80%' }
 
-" - Window using a Vim command
-" let g:fzf_layout = { 'window': 'enew' }
-" let g:fzf_layout = { 'window': '-tabnew' }
-" let g:fzf_layout = { 'window': '10new' }
+"" - Window using a Vim command
+"" let g:fzf_layout = { 'window': 'enew' }
+"" let g:fzf_layout = { 'window': '-tabnew' }
+"" let g:fzf_layout = { 'window': '10new' }
 
-" Customize fzf colors to match your color scheme
-" - fzf#wrap translates this to a set of `--color` options
-let g:fzf_colors =
-\ { 'fg':      ['fg', 'Normal'],
-  \ 'bg':      ['bg', 'Normal'],
-  \ 'hl':      ['fg', 'Comment'],
-  \ 'fg+':     ['fg', 'CursorLine', 'CursorColumn', 'Normal'],
-  \ 'bg+':     ['bg', 'CursorLine', 'CursorColumn'],
-  \ 'hl+':     ['fg', 'Statement'],
-  \ 'info':    ['fg', 'PreProc'],
-  \ 'border':  ['fg', 'Ignore'],
-  \ 'prompt':  ['fg', 'Conditional'],
-  \ 'pointer': ['fg', 'Exception'],
-  \ 'marker':  ['fg', 'Keyword'],
-  \ 'spinner': ['fg', 'Label'],
-  \ 'header':  ['fg', 'Comment'] }
+"" Customize fzf colors to match your color scheme
+"" - fzf#wrap translates this to a set of `--color` options
+"let g:fzf_colors =
+"\ { 'fg':      ['fg', 'Normal'],
+"  \ 'bg':      ['bg', 'Normal'],
+"  \ 'hl':      ['fg', 'Comment'],
+"  \ 'fg+':     ['fg', 'CursorLine', 'CursorColumn', 'Normal'],
+"  \ 'bg+':     ['bg', 'CursorLine', 'CursorColumn'],
+"  \ 'hl+':     ['fg', 'Statement'],
+"  \ 'info':    ['fg', 'PreProc'],
+"  \ 'border':  ['fg', 'Ignore'],
+"  \ 'prompt':  ['fg', 'Conditional'],
+"  \ 'pointer': ['fg', 'Exception'],
+"  \ 'marker':  ['fg', 'Keyword'],
+"  \ 'spinner': ['fg', 'Label'],
+"  \ 'header':  ['fg', 'Comment'] }
 
-" Enable per-command history
-" - History files will be stored in the specified directory
-" - When set, CTRL-N and CTRL-P will be bound to 'next-history' and
-"   'previous-history' instead of 'down' and 'up'.
-let g:fzf_history_dir = '~/.local/share/fzf-history'==''
+"" Enable per-command history
+"" - History files will be stored in the specified directory
+"" - When set, CTRL-N and CTRL-P will be bound to 'next-history' and
+""   'previous-history' instead of 'down' and 'up'.
+"let g:fzf_history_dir = '~/.local/share/fzf-history'==''
 
-  "nnoremap <silent> <leader>p :Files<CR>
-  nnoremap <silent> <C-p> :Files<CR>
-  nnoremap <silent> <C-f> :Rg<CR>
-  nnoremap <silent> <leader>; :Buffers<CR>
-  nnoremap <silent> <leader>w :Windows<CR>
-  nnoremap <silent> <leader>' :BLines<CR>
-  nnoremap <silent> <leader>o :BTags<CR>
-  nnoremap <silent> <leader>O :Tags<CR>
-  nnoremap <silent> <leader>? :History<CR>
-  nnoremap <silent> <leader>/ :execute 'Ag ' . input('Ag/')<CR>
-  nnoremap <silent> <leader>. :AgIn 
+"  "nnoremap <silent> <leader>p :Files<CR>
+"  nnoremap <silent> <C-p> :Files<CR>
+"  nnoremap <silent> <C-f> :Rg<CR>
+"  nnoremap <silent> <leader>; :Buffers<CR>
+"  nnoremap <silent> <leader>w :Windows<CR>
+"  nnoremap <silent> <leader>' :BLines<CR>
+"  nnoremap <silent> <leader>o :BTags<CR>
+"  nnoremap <silent> <leader>O :Tags<CR>
+"  nnoremap <silent> <leader>? :History<CR>
+"  nnoremap <silent> <leader>/ :execute 'Ag ' . input('Ag/')<CR>
+"  nnoremap <silent> <leader>. :AgIn 
 
-  nnoremap <silent> K :call SearchWordWithAg()<CR>
-  vnoremap <silent> K :call SearchVisualSelectionWithAg()<CR>
-  nnoremap <silent> <leader>gl :Commits<CR>
-  nnoremap <silent> <leader>ga :BCommits<CR>
-  nnoremap <silent> <leader>ft :Filetypes<CR>
+"  nnoremap <silent> K :call SearchWordWithAg()<CR>
+"  vnoremap <silent> K :call SearchVisualSelectionWithAg()<CR>
+"  nnoremap <silent> <leader>gl :Commits<CR>
+"  nnoremap <silent> <leader>ga :BCommits<CR>
+"  nnoremap <silent> <leader>ft :Filetypes<CR>
 
-  imap <C-x><C-f> <plug>(fzf-complete-file-ag)
-  imap <C-x><C-l> <plug>(fzf-complete-line)
+"  imap <C-x><C-f> <plug>(fzf-complete-file-ag)
+"  imap <C-x><C-l> <plug>(fzf-complete-line)
 
 " === Coc.nvim === "
 " use <tab> for trigger completion and navigate to next complete item
