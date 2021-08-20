@@ -197,15 +197,23 @@ nnoremap <leader>fh <cmd>Telescope help_tags<cr>
 
 " === Coc.nvim === "
 " use <tab> for trigger completion and navigate to next complete item
-function! s:check_back_space() abort
-  let col = col('.') - 1
-  return !col || getline('.')[col - 1]  =~ '\s'
-endfunction
+"
+" function! s:check_back_space() abort */
+"   let col = col('.') - 1 */
+"   return !col || getline('.')[col - 1]  =~ '\s' */
+" endfunction */
+"
+" inoremap <silent><expr> <tab> */
+"       \ pumvisible() ? "\<C-n>" : */
+"       \ <SID>check_back_space() ? "\<tab>" : */
+"       \ coc#refresh() */
 
-inoremap <silent><expr> <TAB>
-      \ pumvisible() ? "\<C-n>" :
-      \ <SID>check_back_space() ? "\<TAB>" :
-      \ coc#refresh()
+" Use <c-space> to trigger completion.
+if has('nvim')
+  inoremap <silent><expr> <c-space> coc#refresh()
+else
+  inoremap <silent><expr> <c-@> coc#refresh()
+endif
 
 "Close preview window when completion is done.
 autocmd! CompleteDone * if pumvisible() == 0 | pclose | endif
