@@ -60,7 +60,8 @@ ZSH_THEME="powerlevel10k/powerlevel10k"
 # Custom plugins may be added to ~/.oh-my-zsh/custom/plugins/
 # Example format: plugins=(rails git textmate ruby lighthouse)
 # Add wisely, as too many plugins slow down shell startup.
-plugins=(git fzf python pip dirhistory wd zsh-syntax-highlighting zsh-autosuggestions)
+# plugins=(git fzf python pip dirhistory wd zsh-syntax-highlighting zsh-autosuggestions)
+plugins=(git fzf python zsh-syntax-highlighting)
 # Plugin dirhistory: This plugin allows you to navigate the history of previous current-working-directories
 #   using ALT-LEFT and ALT-RIGHT. ALT-LEFT moves back to directories that the user has changed to in the past, and ALT-RIGHT undoes ALT-LEFT.
 #
@@ -99,19 +100,6 @@ source $ZSH/oh-my-zsh.sh
 # alias ohmyzsh="mate ~/.oh-my-zsh"
 #
 
-# Install jsctags
-#function install_jsctags {
-#  npm install jsctags
-#  # https://github.com/mozilla/doctorjs/issues/52
-#  gsed -i '51i tags: [],' ./node_modules/jsctags/jsctags/ctags/index.js
-#}
-
-autoload -Uz compinit
-compinit
-# Completion for kitty
-# ~/.local/kitty.app/bin/kitty + complete setup zsh | source /dev/stdin
-#
-
 source ~/.aliases
 
 # For python programs
@@ -147,7 +135,7 @@ else
 fi
 
 # For WSL
-export DISPLAY=$(cat /etc/resolv.conf | grep nameserver | awk '{print $2; exit;}'):0.0
+# export DISPLAY=$(cat /etc/resolv.conf | grep nameserver | awk '{print $2; exit;}'):0.0
 
 # >>> conda initialize >>>
 # !! Contents within this block are managed by 'conda init' !!
@@ -168,3 +156,6 @@ unset __conda_setup
 [[ ! -f ~/.p10k.zsh ]] || source ~/.p10k.zsh
 
 [ -f ~/.fzf.zsh ] && source ~/.fzf.zsh
+
+export NVM_DIR="$([ -z "${XDG_CONFIG_HOME-}" ] && printf %s "${HOME}/.nvm" || printf %s "${XDG_CONFIG_HOME}/nvm")"
+[ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh" # This loads nvm
