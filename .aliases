@@ -16,43 +16,31 @@ alias oni2="${HOME}/Programs/Onivim2-x86_64.AppImage"
 alias icat="kitty +kitten icat"
 
 alias anaconda='export PATH="/home/sfleer/miniconda3/bin:$PATH"'
-alias rbob='mpv http://streams.radiobob.de/mittelalter/mp3-192/streams.radiobob.de/play.m3u'
-alias rklassik='mpv https://streams.br.de/br-klassik_3.m3u'
-alias rballermann='http://digitalradio.ballermann-radio.de/streams/stream.m3u'
 
 # For git config
 alias config='/usr/bin/git --git-dir=$HOME/.cfg/ --work-tree=$HOME'
 
-#Spacevim
-alias svim='nvim -u ~/.SpaceVim/vimrc'
+alias taskw='~/Applications/taskwarrior-tui'
 
 # Setup git
 # replace "config_type"
 function setup_git() {
-	git config --global alias.dt difftool;
-	git config --global alias.co checkout;
-	git config --global alias.mt mergetool;
-	git config --global alias.ci commit;
-	git config --global alias.st status;
-	git config --global alias.s "status --untracked=no";
-	git config --global alias.br branch;
-	git config --global alias.hist "log --pretty=format:'%h %ad | %s%d [%an]' --graph --date=short";
-	git config --global diff.tool meld;
-	git config --global push.default simple;
+  git config --global alias.dt difftool;
+  git config --global alias.co checkout;
+  git config --global alias.mt mergetool;
+  git config --global alias.ci commit;
+  git config --global alias.st status;
+  git config --global alias.s "status --untracked=no";
+  git config --global alias.br branch;
+  git config --global alias.hist "log --pretty=format:'%h %ad | %s%d [%an]' --graph --date=short";
+  git config --global diff.tool meld;
+  git config --global push.default simple;
+  # Set neovim as difftool
+  git config --global merge.tool vimdiff
+  git config --global mergetool.vimdiff.path nvim
+  git config --global merge.conflictstyle diff3
 }
 alias setup-git='$(setup_git)'
-
-# ssh
-
-# Start ssh-agent
-function setup_ssh() {
-  eval "$(ssh-agent -s)" &
-  wait
-  ssh-add ~/.ssh/id_github;
-  ssh-add ~/.ssh/id_techfak;
-}
-alias setup-ssh='$(setup_ssh)'
-
 
 # Techfak
 alias techfak="ssh sfleer@shell.techfak.de"
