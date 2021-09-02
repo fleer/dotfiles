@@ -44,7 +44,7 @@ Plug 'tpope/vim-commentary'
 Plug 'mbbill/undotree'
 
 " store and restore the last folds by `:mkview` and `:loadview`.
-Plug 'kopischke/vim-stay'
+" Plug 'kopischke/vim-stay'
 
 " Intellisense Engine
 Plug 'neoclide/coc.nvim', {'branch': 'release'}
@@ -57,11 +57,11 @@ Plug 'neoclide/coc.nvim', {'branch': 'release'}
 " Plug 'junegunn/fzf.vim'
 
 " Snippet support
-Plug 'Shougo/neosnippet'
-Plug 'Shougo/neosnippet-snippets'
+" Plug 'Shougo/neosnippet'
+" Plug 'Shougo/neosnippet-snippets'
 
 " Print function signatures in echo area
-Plug 'Shougo/echodoc.vim'
+" Plug 'Shougo/echodoc.vim'
 
 "Select a part of your code and open it in a new buffer! When you’re ready to go back to the original file, just save it and your isolated changes appear instantly!
 Plug 'chrisbra/NrrwRgn'
@@ -159,7 +159,6 @@ Plug 'mhinz/vim-signify'
 Plug 'vimwiki/vimwiki'
 "vim-taskwarrior
 Plug 'tbabej/taskwiki'
-Plug 'farseer90718/vim-taskwarrior'
 
 " calendar plugin
 Plug 'mattn/calendar-vim'
@@ -175,13 +174,6 @@ Plug 'majutsushi/tagbar'
 
 Plug 'nvim-lua/plenary.nvim'
 Plug 'nvim-telescope/telescope.nvim'
-
-" Display multimedia files (only on Linux
-" https://github.com/nvim-telescope/telescope-media-files.nvim
-Plug 'nvim-lua/popup.nvim'
-Plug 'nvim-lua/plenary.nvim'
-Plug 'nvim-telescope/telescope.nvim'
-Plug 'nvim-telescope/telescope-media-files.nvim'
 
 " Switch between Projects
 " https://github.com/nvim-telescope/telescope-project.nvim
@@ -214,7 +206,7 @@ Plug 'ntpeters/vim-better-whitespace'
 Plug 'tpope/vim-markdown'
 
 " Cpp
-Plug 'bfrg/vim-cpp-modern'
+" Plug 'bfrg/vim-cpp-modern'
 
 " colorizer
 " nvim-colorizer is a high-performance color highlighter for Neovim which has no external dependencies.
@@ -225,16 +217,16 @@ Plug 'norcalli/nvim-colorizer.lua'
 Plug 'mhinz/vim-startify'
 
 " Tabs
-Plug 'kyazdani42/nvim-web-devicons'
-Plug 'romgrk/barbar.nvim'
+" Plug 'kyazdani42/nvim-web-devicons'
+" Plug 'romgrk/barbar.nvim'
 
 " Multi Cursor
 Plug 'mg979/vim-visual-multi'
 
 " File explorer
-"Plug 'scrooloose/nerdtree'
+Plug 'scrooloose/nerdtree'
 " CHADTree requeires Python 3.8.2
-Plug 'ms-jpq/chadtree', {'branch': 'chad', 'do': 'python3 -m chadtree deps'}
+" Plug 'ms-jpq/chadtree', {'branch': 'chad', 'do': 'python3 -m chadtree deps'}
 
 " Customized vim status line
 Plug 'vim-airline/vim-airline'
@@ -259,7 +251,7 @@ Plug 'tpope/vim-unimpaired'
 
 
 " Arduino
-Plug 'stevearc/vim-arduino'
+" Plug 'stevearc/vim-arduino'
 
 " Initialize plugin system
 call plug#end()

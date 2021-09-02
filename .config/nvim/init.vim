@@ -6,11 +6,18 @@ syntax on
 
 "let g:python3_host_prog='/usr/bin/python3'
 
-set guifont=Fira\ Code\ Medium:h14
-
 set encoding=UTF-8
 " Yank and paste with the system clipboard
 set clipboard=unnamedplus
+
+" WSL yank support
+let s:clip = '/mnt/c/Windows/System32/clip.exe'  " change this path according to your mount point
+if executable(s:clip)
+    augroup WSLYank
+        autocmd!
+        autocmd TextYankPost * if v:event.operator ==# 'y' | call system(s:clip, @0) | endif
+    augroup END
+endif
 
 " Hides buffers instead of closing them
 set hidden
@@ -40,9 +47,6 @@ set scrolloff=8
 
 " Indent guides
 "au BufNewFile,BufRead *.js set list lcs=tab:\¦\ 
-
-" Workaround for broken syntax highlighting in html files with rumo-script
-au BufNewFile,BufRead *.html set syntax=javascript
 
 " Set number of characters per line to 80
 " set textwidth=80
@@ -456,8 +460,12 @@ let g:tex_flavor = 'latex'
 au BufNewFile ~/vimwiki/diary/*.wiki :silent 0r !~/.config/nvim/bin/generate-vimwiki-diary-template '%'
 
 let g:vimwiki_list = [{'path': '~/vimwiki/',
-                      \ 'syntax': 'default', 'ext': '.wiki',
+                      \ 'syntax': 'markdown', 'ext': '.md',
                        \ 'nested_syntaxes': {'python': 'python', 'c++': 'cpp', 'js':'javascript', 'html':'html'}}]
+
+" let g:vimwiki_list = [{'path': '/vimwiki/',
+"                       \ 'syntax': 'default', 'ext': '.wiki',
+"                        \ 'nested_syntaxes': {'python': 'python', 'c++': 'cpp', 'js':'javascript', 'html':'html'}}]
 "let g:vimwiki_list = [{'path': '~/vimwiki/',
 "                       \ 'nested_syntaxes': {'python': 'python', 'c++': 'cpp', 'js':'javascript', 'html':'html'}}]
 
@@ -490,23 +498,6 @@ endfunction
 " Ignore markdown files
 let g:vimwiki_global_ext = 0
 
-" === vim-arduino ==="
-" my_file.ino [arduino:avr:uno]
-function! ArduinoStatusLine()
-  let port = arduino#GetPort()
-  let line = '[' . g:arduino_board . '] [' . g:arduino_programmer . ']'
-  if !empty(port)
-    let line = line . ' (' . port . ':' . g:arduino_serial_baud . ')'
-  endif
-  return line
-endfunction
-
-augroup ArduinoStatusLine
-  autocmd! * <buffer>
-  autocmd BufWinEnter <buffer> setlocal stl=%f\ %h%w%m%r\ %{ArduinoStatusLine()}\ %=\ %(%l,%c%V\ %=\ %P%)
-augroup END
-
-autocmd BufNewFile,BufRead *.ino let g:airline_section_x='%{ArduinoStatusLine()}'
 " === vim-stay === "
 " store and restore the last folds by `:mkview` and `:loadview`.
 set viewoptions=cursor,folds,slash,unix
@@ -528,8 +519,8 @@ set termguicolors
 set background=dark
 try
  " colorscheme gruvbox
- " colorscheme OceanicNext
-  colorscheme Andromeda
+ colorscheme OceanicNext
+ " colorscheme Andromeda
 catch
   colorscheme slate
 endtry
@@ -615,7 +606,7 @@ endfunction
 " ============================================================================ "
 
 " === CHADtree shorcuts === "
-nnoremap <C-b> <cmd>CHADopen<cr>
+" nnoremap <C-b> <cmd>CHADopen<cr>
 
 "let g:chadtree_settings = {"keymap": {"v_split": "<m-v>", "h_split": "<m-x>"}}
 "
