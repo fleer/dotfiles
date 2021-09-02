@@ -128,168 +128,33 @@ nnoremap <leader>fb <cmd>Telescope buffers<cr>
 nnoremap <leader>fh <cmd>Telescope help_tags<cr>
 
 
-" === FZF setup ="
+" === LSPSAGA ===
+" show hover doc
+nnoremap <silent>K :Lspsaga hover_doc<CR>
+inoremap <silent> gs :Lspsaga signature_help<CR>
+nnoremap <silent> gh :Lspsaga lsp_finder<CR>
+nnoremap <silent>gr :Lspsaga rename<CR>
+nnoremap <silent> gd :Lspsaga preview_definition<CR>
+" scroll down hover doc or scroll in definition preview
+nnoremap <silent> <C-j> <cmd>lua require('lspsaga.action').smart_scroll_with_saga(1)<CR>
+" scroll up hover doc
+nnoremap <silent> <C-k> <cmd>lua require('lspsaga.action').smart_scroll_with_saga(-1)<CR>
 
-"" An action can be a reference to a function that processes selected lines
-"function! s:build_quickfix_list(lines)
-"  call setqflist(map(copy(a:lines), '{ "filename": v:val }'))
-"  copen
-"  cc
-"endfunction
+" show
+nnoremap <silent><leader>cd <cmd>lua require'lspsaga.diagnostic'.show_line_diagnostics()<CR>
+" only show diagnostic if cursor is over the area
+nnoremap <silent><leader>cc <cmd>lua require'lspsaga.diagnostic'.show_cursor_diagnostics()<CR>
 
-"let g:fzf_action = {
-"  \ 'ctrl-q': function('s:build_quickfix_list'),
-"  \ 'ctrl-t': 'tab split',
-"  \ 'ctrl-x': 'split',
-"  \ 'ctrl-v': 'vsplit' }
+" jump diagnostic
+nnoremap <silent> [e :Lspsaga diagnostic_jump_next<CR>
+nnoremap <silent> ]e :Lspsaga diagnostic_jump_prev<CR>
 
-"" Default fzf layout
-"" - Popup window
-"let g:fzf_layout = { 'window': { 'width': 0.9, 'height': 0.8 } }
 
-"" - down / up / left / right
-"" let g:fzf_layout = { 'down': '80%' }
-
-"" - Window using a Vim command
-"" let g:fzf_layout = { 'window': 'enew' }
-"" let g:fzf_layout = { 'window': '-tabnew' }
-"" let g:fzf_layout = { 'window': '10new' }
-
-"" Customize fzf colors to match your color scheme
-"" - fzf#wrap translates this to a set of `--color` options
-"let g:fzf_colors =
-"\ { 'fg':      ['fg', 'Normal'],
-"  \ 'bg':      ['bg', 'Normal'],
-"  \ 'hl':      ['fg', 'Comment'],
-"  \ 'fg+':     ['fg', 'CursorLine', 'CursorColumn', 'Normal'],
-"  \ 'bg+':     ['bg', 'CursorLine', 'CursorColumn'],
-"  \ 'hl+':     ['fg', 'Statement'],
-"  \ 'info':    ['fg', 'PreProc'],
-"  \ 'border':  ['fg', 'Ignore'],
-"  \ 'prompt':  ['fg', 'Conditional'],
-"  \ 'pointer': ['fg', 'Exception'],
-"  \ 'marker':  ['fg', 'Keyword'],
-"  \ 'spinner': ['fg', 'Label'],
-"  \ 'header':  ['fg', 'Comment'] }
-
-"" Enable per-command history
-"" - History files will be stored in the specified directory
-"" - When set, CTRL-N and CTRL-P will be bound to 'next-history' and
-""   'previous-history' instead of 'down' and 'up'.
-"let g:fzf_history_dir = '~/.local/share/fzf-history'==''
-
-"  "nnoremap <silent> <leader>p :Files<CR>
-"  nnoremap <silent> <C-p> :Files<CR>
-"  nnoremap <silent> <C-f> :Rg<CR>
-"  nnoremap <silent> <leader>; :Buffers<CR>
-"  nnoremap <silent> <leader>w :Windows<CR>
-"  nnoremap <silent> <leader>' :BLines<CR>
-"  nnoremap <silent> <leader>o :BTags<CR>
-"  nnoremap <silent> <leader>O :Tags<CR>
-"  nnoremap <silent> <leader>? :History<CR>
-"  nnoremap <silent> <leader>/ :execute 'Ag ' . input('Ag/')<CR>
-"  nnoremap <silent> <leader>. :AgIn 
-
-"  nnoremap <silent> K :call SearchWordWithAg()<CR>
-"  vnoremap <silent> K :call SearchVisualSelectionWithAg()<CR>
-"  nnoremap <silent> <leader>gl :Commits<CR>
-"  nnoremap <silent> <leader>ga :BCommits<CR>
-"  nnoremap <silent> <leader>ft :Filetypes<CR>
-
-"  imap <C-x><C-f> <plug>(fzf-complete-file-ag)
-"  imap <C-x><C-l> <plug>(fzf-complete-line)
-
-" === Coc.nvim === "
-" use <tab> for trigger completion and navigate to next complete item
-"
-" function! s:check_back_space() abort */
-"   let col = col('.') - 1 */
-"   return !col || getline('.')[col - 1]  =~ '\s' */
-" endfunction */
-"
-" inoremap <silent><expr> <tab> */
-"       \ pumvisible() ? "\<C-n>" : */
-"       \ <SID>check_back_space() ? "\<tab>" : */
-"       \ coc#refresh() */
-
-" Use <c-space> to trigger completion.
-if has('nvim')
-  inoremap <silent><expr> <c-space> coc#refresh()
-else
-  inoremap <silent><expr> <c-@> coc#refresh()
-endif
-
-"Close preview window when completion is done.
-autocmd! CompleteDone * if pumvisible() == 0 | pclose | endif
-
-" Some servers have issues with backup files, see #649
-set nobackup
-set nowritebackup
-
-" You will have bad experience for diagnostic messages when it's default 4000.
-set updatetime=300
-
-" coc-prettier
-command! -nargs=0 Prettier :CocCommand prettier.formatFile
-"<leader>f for range format.
-vmap <leader>f  <Plug>(coc-format-selected)
-nmap <leader>f  <Plug>(coc-format-selected)
-
-" nmap <silent> <leader>dd <Plug>(coc-definition)
-" nmap <silent> <leader>dr <Plug>(coc-references)
-" nmap <silent> <leader>dj <Plug>(coc-implementation)
-
-" Use `[g` and `]g` to navigate diagnostics
-nmap <silent> [g <Plug>(coc-diagnostic-prev)
-nmap <silent> ]g <Plug>(coc-diagnostic-next)
-
-" Remap keys for gotos
-nmap <silent> gd <Plug>(coc-definition)
-nmap <silent> gy <Plug>(coc-type-definition)
-nmap <silent> gi <Plug>(coc-implementation)
-nmap <silent> gr <Plug>(coc-references)
-
-" Use K to show documentation in preview window
-nnoremap <silent> K :call <SID>show_documentation()<CR>
-
-function! s:show_documentation()
-  if (index(['vim','help'], &filetype) >= 0)
-    execute 'h '.expand('<cword>')
-  else
-    call CocAction('doHover')
-  endif
-endfunction
-
-" Remap for do codeAction of selected region, ex: `<leader>aap` for current paragraph
- xmap <leader>a  <Plug>(coc-codeaction-selected)
- nmap <leader>a  <Plug>(coc-codeaction-selected)
-
-"Use refactor action
-" nmap <leader>r  <Plug>(coc-refactor)
-" Add status line support, for integration with other plugin, checkout `:h coc-status`
-set statusline^=%{coc#status()}%{get(b:,'coc_current_function','')}
-
-" Highlight symbol under cursor on CursorHold
-autocmd CursorHold * silent call CocActionAsync('highlight')
-
-" coc-pairs
-" disable autoclose of spacial characters for markdown
-autocmd FileType markdown let b:coc_pairs_disabled = ['`']
-
-" disable autoclose of spacial characters for vimwiki
-autocmd FileType markdown let b:coc_pairs_disabled = ['`','(','[']
-
-" === NeoSnippet === "
-" Map <C-k> as shortcut to activate snippet if available
-imap <C-k> <Plug>(neosnippet_expand_or_jump)
-smap <C-k> <Plug>(neosnippet_expand_or_jump)
-xmap <C-k> <Plug>(neosnippet_expand_target)
-
-" Load custom snippets from snippets folder
-let g:neosnippet#snippets_directory='~/.config/nvim/snippets'
-
-" Hide conceal markers
-let g:neosnippet#enable_conceal_markers = 0
+" === completion-nvim ===
+set completeopt=menuone,noinsert,noselect
+" Use <Tab> and <S-Tab> to navigate through popup menu
+" inoremap <expr> <Tab>   pumvisible() ? "\<C-n>" : "\<Tab>"
+"" Avoid showing message extra message when using completion
 
 " === NERDTree === "
 " Yank path of file to clipboard: yy

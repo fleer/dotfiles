@@ -9,9 +9,6 @@ alias ls="ls -FHG"
 # Set date and time
 alias sdate="sudo date -s '$(wget -qSO- --max-redirect=0 google.com 2>&1 | grep Date: | cut -d' ' -f5-8)Z'"
 
-# Linux AppImage
-alias oni2="${HOME}/Programs/Onivim2-x86_64.AppImage"
-
 # display images in terminal
 alias icat="kitty +kitten icat"
 
@@ -44,3 +41,9 @@ alias setup-git='$(setup_git)'
 
 # Techfak
 alias techfak="ssh sfleer@shell.techfak.de"
+
+
+function setup_nvim() {
+  npm install -g pyright typescript typescript-language-server diagnostic-languageserver eslint_d prettier neovim
+}
+alias setup-nvim='$(setup_nvim)'

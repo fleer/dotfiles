@@ -30,7 +30,7 @@ Plug 'Yggdroot/indentLine'
 Plug 'tpope/vim-endwise'
 
 " auto-close plugin --> replaced by coc-pairs
-" Plug 'rstacruz/vim-closer'
+Plug 'rstacruz/vim-closer'
 
 " Commenting
 "Use gcc to comment out a line (takes a count),
@@ -46,25 +46,18 @@ Plug 'mbbill/undotree'
 " store and restore the last folds by `:mkview` and `:loadview`.
 " Plug 'kopischke/vim-stay'
 
-" Intellisense Engine
-Plug 'neoclide/coc.nvim', {'branch': 'release'}
+" Intellisense Engine via tree-sitter
+Plug 'nvim-treesitter/nvim-treesitter', {'do': ':TSUpdate'}
 
-" Denite - Fuzzy finding, buffer management
-" Plug 'Shougo/denite.nvim'
+" Autocomplete
+Plug 'nvim-lua/completion-nvim'
+" Language Server
+Plug 'neovim/nvim-lspconfig'
+Plug 'glepnir/lspsaga.nvim'
 
-" fzf
-" Plug 'junegunn/fzf', { 'dir': '~/.fzf', 'do': './install --all' }
-" Plug 'junegunn/fzf.vim'
-
-" Snippet support
-" Plug 'Shougo/neosnippet'
-" Plug 'Shougo/neosnippet-snippets'
-
-" Print function signatures in echo area
-" Plug 'Shougo/echodoc.vim'
 
 "Select a part of your code and open it in a new buffer! When you’re ready to go back to the original file, just save it and your isolated changes appear instantly!
-Plug 'chrisbra/NrrwRgn'
+" Plug 'chrisbra/NrrwRgn'
 "<Leader>nr - Open the current visual selection in a new narrowed window
 
 "Surround.vim is all about 'surroundings': parentheses, brackets, quotes, XML tags, and more.
@@ -126,23 +119,6 @@ Plug 'justinmk/vim-sneak'
 
 Plug 'easymotion/vim-easymotion'
 
-" === Javascript Plugins === "
-
-"html & javascrip
-Plug 'pangloss/vim-javascript'
-" syntax highlighting for html literals as in lit-element and poymer3
-" requires pangloss/vim-javascript
-Plug 'jonsmithers/vim-html-template-literals'
-"
-" Improved syntax highlighting and indentation
-" Plug 'othree/yajs.vim'
-" Syntax highlighting for javascript libraries
-" Plug 'othree/javascript-libraries-syntax.vim'
-
-
-" Generad JSDoc commands based on function signature
-"Plug 'heavenshell/vim-jsdoc'
-
 " === LaTeX Plugins === "
 Plug 'lervag/vimtex'
 
@@ -166,10 +142,6 @@ Plug 'mattn/calendar-vim'
 " === Tagbar ===
 Plug 'majutsushi/tagbar'
 
-" === FuzzyFinder ===
-"Plug 'vim-scripts/L9'
-"Plug 'vim-scripts/FuzzyFinder'
-
 " === telescope.vim ===
 
 Plug 'nvim-lua/plenary.nvim'
@@ -181,22 +153,6 @@ Plug 'nvim-telescope/telescope-project.nvim'
 
 " === Improved AnsiEsc.vim ===
 Plug 'powerman/vim-plugin-AnsiEsc'
-
-" === orgMode === "
-"Plug 'jceb/vim-orgmode'
-
-" === Syntax Highlighting === "
-"
-" Python syntax highlighting
-Plug 'numirias/semshi', {'do': ':UpdateRemotePlugins'}
-" Plug 'hdima/python-syntax'
-
-"
-" Typescript syntax highlighting
-Plug 'HerringtonDarkholme/yats.vim'
-
-" Syntax highlighting for html
-Plug 'othree/html5.vim'
 
 " This plugin causes trailing whitespace to be highlighted in red.
 "Plug 'bronson/vim-trailing-whitespace'
@@ -225,8 +181,6 @@ Plug 'mg979/vim-visual-multi'
 
 " File explorer
 Plug 'scrooloose/nerdtree'
-" CHADTree requeires Python 3.8.2
-" Plug 'ms-jpq/chadtree', {'branch': 'chad', 'do': 'python3 -m chadtree deps'}
 
 " Customized vim status line
 Plug 'vim-airline/vim-airline'
@@ -248,7 +202,6 @@ Plug 'ryanoasis/vim-devicons'
 
 " Quick navigation through quickfix list
 Plug 'tpope/vim-unimpaired'
-
 
 " Arduino
 " Plug 'stevearc/vim-arduino'
