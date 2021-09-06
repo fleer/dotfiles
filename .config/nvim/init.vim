@@ -35,21 +35,11 @@ set softtabstop=2
 " Indentation amount for < and > commands.
 set shiftwidth=2
 
-command! Nindent set expandtab softtabstop=2 shiftwidth=2
-
-command! Jindent set noet ci pi sts=0 sw=4 ts=4 list lcs=tab:\¦\ 
-
 " See 8 lines at anytime above and below curser
 set scrolloff=8
 
-" Special Treatment for javascript files
-"au BufNewFile,BufRead *.js set noet ci pi sts=0 sw=4 ts=4
-
-" Indent guides
-"au BufNewFile,BufRead *.js set list lcs=tab:\¦\ 
-
 " Set number of characters per line to 80
-" set textwidth=80
+set textwidth=80
 
 " do not wrap long lines by default
 "set nowrap
@@ -154,7 +144,23 @@ nnoremap <silent> ]e :Lspsaga diagnostic_jump_prev<CR>
 set completeopt=menuone,noinsert,noselect
 " Use <Tab> and <S-Tab> to navigate through popup menu
 " inoremap <expr> <Tab>   pumvisible() ? "\<C-n>" : "\<Tab>"
-"" Avoid showing message extra message when using completion
+
+" === vim-vsnip ===
+" Expand
+imap <expr> <C-j>   vsnip#expandable()  ? '<Plug>(vsnip-expand)'         : '<C-j>'
+smap <expr> <C-j>   vsnip#expandable()  ? '<Plug>(vsnip-expand)'         : '<C-j>'
+
+" Expand or jump
+imap <expr> <C-l>   vsnip#available(1)  ? '<Plug>(vsnip-expand-or-jump)' : '<C-l>'
+smap <expr> <C-l>   vsnip#available(1)  ? '<Plug>(vsnip-expand-or-jump)' : '<C-l>'
+
+" Jump forward or backward
+imap <expr> <Tab>   vsnip#jumpable(1)   ? '<Plug>(vsnip-jump-next)'      : '<Tab>'
+smap <expr> <Tab>   vsnip#jumpable(1)   ? '<Plug>(vsnip-jump-next)'      : '<Tab>'
+imap <expr> <S-Tab> vsnip#jumpable(-1)  ? '<Plug>(vsnip-jump-prev)'      : '<S-Tab>'
+smap <expr> <S-Tab> vsnip#jumpable(-1)  ? '<Plug>(vsnip-jump-prev)'      : '<S-Tab>'
+
+
 
 " === NERDTree === "
 " Yank path of file to clipboard: yy

@@ -68,6 +68,13 @@ require'nvim-treesitter.configs'.setup {
     "yaml",
     "html",
     "python",
+    "dockerfile",
+    "r",
+    "bash",
+    "regex",
+    "vim",
+    "bibtex",
+    "latex"
   },
 }
 
