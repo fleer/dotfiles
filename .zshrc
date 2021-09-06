@@ -119,7 +119,7 @@ function start_agent {
     #echo succeeded
     chmod 600 "${SSH_ENV}"
     . "${SSH_ENV}" > /dev/null
-    /usr/bin/ssh-add;
+    /usr/bin/ssh-add > /dev/null;
 }
 
 # Source SSH settings, if applicable
