@@ -126,9 +126,19 @@ local on_attach = function(client, bufnr)
 
 end
 
+-- LSP Config Autocomplete Setup
 -- nvim_lsp.tsserver.setup {}
 nvim_lsp.pyright.setup {
   on_attach = on_attach
+}
+
+nvim_lsp.yamlls.setup{
+  on_attach = on_attach,
+  settings = {
+    yaml = {
+      schemas = { kubernetes = '/*.yaml' },
+    }
+  }
 }
 
 
