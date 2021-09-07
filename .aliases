@@ -42,11 +42,11 @@ alias techfak="ssh sfleer@shell.techfak.de"
 
 function setup_nvim() {
   npm install -g pyright typescript typescript-language-server eslint_d prettier neovim;
-  npm install -g yaml-language-server;
   npm install -g dockerfile-language-server-nodejs;
   yarn global add yaml-language-server;
   mkdir -p ~/.config/nvim/undo
 }
+
 alias setup-nvim='$(setup_nvim)'
 
 
