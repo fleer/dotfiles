@@ -27,7 +27,6 @@ function setup_git() {
   git config --global alias.s "status --untracked=no";
   git config --global alias.br branch;
   git config --global alias.hist "log --pretty=format:'%h %ad | %s%d [%an]' --graph --date=short";
-  git config --global diff.tool meld;
   git config --global push.default simple;
   # Set neovim as difftool
   git config --global merge.tool vimdiff
@@ -35,10 +34,6 @@ function setup_git() {
   git config --global merge.conflictstyle diff3
 }
 alias setup-git='$(setup_git)'
-
-# Techfak
-alias techfak="ssh sfleer@shell.techfak.de"
-
 
 function setup_nvim() {
   npm install -g pyright typescript typescript-language-server eslint_d prettier neovim;
