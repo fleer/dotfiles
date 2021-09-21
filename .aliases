@@ -33,16 +33,29 @@ function setup_git() {
   git config --global mergetool.vimdiff.path nvim
   git config --global merge.conflictstyle diff3
 }
-alias setup-git='$(setup_git)'
 
-function setup_nvim() {
+function setup-nvim() {
   npm install -g pyright typescript typescript-language-server eslint_d prettier neovim;
   npm install -g dockerfile-language-server-nodejs;
   yarn global add yaml-language-server;
-  mkdir -p ~/.config/nvim/undo
+  mkdir -p ~/.config/nvim/undo;
 }
 
-alias setup-nvim='$(setup_nvim)'
+function setup-utils() {
+# zsh
+# syntax highlighting
+ git clone https://github.com/zsh-users/zsh-syntax-highlighting.git ${ZSH_CUSTOM:-~/.oh-my-zsh/custom}/plugins/zsh-syntax-highlighting;
+# auto sugggestions
+ git clone https://github.com/zsh-users/zsh-autosuggestions.git $ZSH_CUSTOM/plugins/zsh-autosuggestions;
+# ranger file browser
+  sudo apt install ranger;
+  git clone https://github.com/alexanderjeurissen/ranger_devicons ~/.config/ranger/plugins/ranger_devicons;
+  echo "default_linemode devicons" >> $HOME/.config/ranger/rc.conf
+  setup-git();
+}
 
+alias setup-git='$(setup_git)'
+alias setup-utils'$(setup-utils)'
+alias setup-nvim='$(setup-nvim)'
 
 [ -f ~/.user_aliases ] && source ~/.user_aliases
