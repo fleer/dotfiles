@@ -61,6 +61,8 @@ Plug 'hrsh7th/vim-vsnip-integ'
 " Predefined snippets
 Plug 'rafamadriz/friendly-snippets'
 
+" R language
+Plug 'jalvesaq/Nvim-R', {'branch': 'stable'}
 "Select a part of your code and open it in a new buffer! When you’re ready to go back to the original file, just save it and your isolated changes appear instantly!
 " Plug 'chrisbra/NrrwRgn'
 "<Leader>nr - Open the current visual selection in a new narrowed window

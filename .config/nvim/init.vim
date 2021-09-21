@@ -123,7 +123,7 @@ nnoremap <leader>fh <cmd>Telescope help_tags<cr>
 nnoremap <silent>K :Lspsaga hover_doc<CR>
 " inoremap <silent> gs :Lspsaga signature_help<CR>
 nnoremap <silent> gh :Lspsaga lsp_finder<CR>
-nnoremap <silent>gr :Lspsaga rename<CR>
+nnoremap <silent> gr :Lspsaga rename<CR>
 nnoremap <silent> gd :Lspsaga preview_definition<CR>
 " scroll down hover doc or scroll in definition preview
 nnoremap <silent> <C-j> <cmd>lua require('lspsaga.action').smart_scroll_with_saga(1)<CR>
@@ -471,6 +471,8 @@ endfunction
 " ===                             KEY MAPPINGS                             === "
 " ============================================================================ "
 
+" === Set local leader ===
+let maplocalleader = ","
 " === CHADtree shorcuts === "
 " nnoremap <C-b> <cmd>CHADopen<cr>
 
