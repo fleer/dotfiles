@@ -121,7 +121,7 @@ nnoremap <leader>fh <cmd>Telescope help_tags<cr>
 " === LSPSAGA ===
 " show hover doc
 nnoremap <silent>K :Lspsaga hover_doc<CR>
-inoremap <silent> gs :Lspsaga signature_help<CR>
+" inoremap <silent> gs :Lspsaga signature_help<CR>
 nnoremap <silent> gh :Lspsaga lsp_finder<CR>
 nnoremap <silent>gr :Lspsaga rename<CR>
 nnoremap <silent> gd :Lspsaga preview_definition<CR>
@@ -257,7 +257,7 @@ try
 
 " === Vim airline ==== "
 " Enable extensions
-let g:airline_extensions = ['branch', 'hunks', 'coc']
+let g:airline_extensions = ['branch', 'hunks', 'term']
 
 " Update section z to just have line number
 let g:airline_section_z = airline#section#create(['linenr'])
@@ -274,11 +274,6 @@ let g:airline#extensions#default#layout = [['a', 'b', 'c'], ['x', 'z', 'warning'
 let airline#extensions#coc#stl_format_err = '%E{[%e(#%fe)]}'
 
 let airline#extensions#coc#stl_format_warn = '%W{[%w(#%fw)]}'
-
-" Configure error/warning section to use coc.nvim
-let g:airline_section_error = '%{airline#util#wrap(airline#extensions#coc#get_error(),0)}'
-let g:airline_section_warning = '%{airline#util#wrap(airline#extensions#coc#get_warning(),0)}'
-
 
 " Disable vim-airline in preview mode
 let g:airline_exclude_preview = 1
@@ -332,7 +327,7 @@ au BufNewFile ~/vimwiki/diary/*.wiki :silent 0r !~/.config/nvim/bin/generate-vim
 
 let g:vimwiki_list = [{'path': '~/vimwiki/',
                       \ 'syntax': 'markdown', 'ext': '.md',
-                       \ 'nested_syntaxes': {'python': 'python', 'c++': 'cpp', 'js':'javascript', 'html':'html'}}]
+                       \ 'nested_syntaxes': {'python': 'python', 'c++': 'cpp', 'js':'javascript', 'html':'html', 'bash':'bash', 'yaml':'yaml'}}]
 
 " let g:vimwiki_list = [{'path': '/vimwiki/',
 "                       \ 'syntax': 'default', 'ext': '.wiki',
