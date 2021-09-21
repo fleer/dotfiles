@@ -134,7 +134,8 @@ Plug 'tpope/vim-fugitive'
 Plug 'Xuyuanp/nerdtree-git-plugin'
 
 " Enable git changes to be shown in sign column
-Plug 'mhinz/vim-signify'
+" Replaced by gitsigns.nvim
+" Plug 'mhinz/vim-signify'
 
 " === vimwiki === "
 Plug 'vimwiki/vimwiki'
@@ -151,6 +152,11 @@ Plug 'majutsushi/tagbar'
 
 Plug 'nvim-lua/plenary.nvim'
 Plug 'nvim-telescope/telescope.nvim'
+
+" Git Gutter in pure lua
+" also depends on
+Plug 'nvim-lua/plenary.nvim'
+Plug 'lewis6991/gitsigns.nvim'
 
 " Switch between Projects
 " https://github.com/nvim-telescope/telescope-project.nvim
