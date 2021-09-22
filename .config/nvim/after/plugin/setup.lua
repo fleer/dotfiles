@@ -135,6 +135,10 @@ nvim_lsp.dockerls.setup {
   on_attach = on_attach
 }
 
+nvim_lsp.r_language_server.setup {
+  on_attach = on_attach
+}
+
 nvim_lsp.yamlls.setup{
   on_attach = on_attach,
   settings = {

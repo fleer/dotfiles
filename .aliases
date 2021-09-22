@@ -38,6 +38,10 @@ function setup-nvim() {
   npm install -g pyright typescript typescript-language-server eslint_d prettier neovim;
   npm install -g dockerfile-language-server-nodejs;
   yarn global add yaml-language-server;
+  # Requirements for installing r language server
+  sudo apt install libxml2-dev libssl-dev libcurl4-openssl-dev;
+  Rscript -e 'install.packages("languageserver")';
+  ###
   mkdir -p ~/.config/nvim/undo;
 }
 
