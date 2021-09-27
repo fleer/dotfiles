@@ -257,7 +257,7 @@ try
 
 " === Vim airline ==== "
 " Enable extensions
-let g:airline_extensions = ['branch', 'hunks', 'term']
+let g:airline_extensions = ['branch', 'tagbar', 'term']
 
 " Update section z to just have line number
 let g:airline_section_z = airline#section#create(['linenr'])
@@ -325,9 +325,9 @@ let g:tex_flavor = 'latex'
 " Use template script for vimwiki
 au BufNewFile ~/vimwiki/diary/*.wiki :silent 0r !~/.config/nvim/bin/generate-vimwiki-diary-template '%'
 
-let g:vimwiki_list = [{'path': '~/vimwiki/',
+let g:vimwiki_list = [{'path': '/mnt/m/Documents/Notes/',
                       \ 'syntax': 'markdown', 'ext': '.md',
-                       \ 'nested_syntaxes': {'python': 'python', 'c++': 'cpp', 'js':'javascript', 'html':'html', 'bash':'bash', 'yaml':'yaml'}}]
+                       \ 'nested_syntaxes': {'python': 'python', 'c++': 'cpp', 'js':'javascript', 'html':'html', 'bash':'bash', 'yaml':'yaml', 'dockerfile':'dockerfile'}}]
 
 " let g:vimwiki_list = [{'path': '/vimwiki/',
 "                       \ 'syntax': 'default', 'ext': '.wiki',
