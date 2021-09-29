@@ -51,9 +51,11 @@ Plug 'nvim-treesitter/nvim-treesitter', {'do': ':TSUpdate'}
 
 " Autocomplete
 Plug 'nvim-lua/completion-nvim'
+
 " Language Server
 Plug 'neovim/nvim-lspconfig'
-Plug 'glepnir/lspsaga.nvim'
+Plug 'ray-x/guihua.lua', {'do': 'cd lua/fzy && make' }
+Plug 'ray-x/navigator.lua'
 
 " Code Snippets
 Plug 'hrsh7th/vim-vsnip'
