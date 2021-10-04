@@ -147,7 +147,12 @@ nvim_lsp.yamlls.setup{
   }
 }
 
-require'navigator'.setup()
+require'navigator'.setup({
+  icons = {
+    diagnostic_info = [[⚡]],
+    diagnostic_hint = [[⚠]],
+  }
+})
 
 require('gitsigns').setup {
   signs = {

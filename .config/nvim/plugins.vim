@@ -30,7 +30,9 @@ Plug 'Yggdroot/indentLine'
 Plug 'tpope/vim-endwise'
 
 " auto-close plugin --> replaced by coc-pairs
-Plug 'rstacruz/vim-closer'
+"Plug 'rstacruz/vim-closer'
+Plug 'jiangmiao/auto-pairs'
+
 
 " Commenting
 "Use gcc to comment out a line (takes a count),
@@ -144,7 +146,7 @@ Plug 'Xuyuanp/nerdtree-git-plugin'
 " === vimwiki === "
 Plug 'vimwiki/vimwiki'
 "vim-taskwarrior
-Plug 'tbabej/taskwiki'
+" Plug 'tbabej/taskwiki'
 
 " calendar plugin
 Plug 'mattn/calendar-vim'
@@ -173,11 +175,24 @@ Plug 'powerman/vim-plugin-AnsiEsc'
 "Plug 'bronson/vim-trailing-whitespace'
 Plug 'ntpeters/vim-better-whitespace'
 
+
+" Markdown slides
+Plug 'sotte/presenting.vim'
+
+" Pandoc
+Plug 'vim-pandoc/vim-pandoc'
+Plug 'vim-pandoc/vim-pandoc-syntax'
+
 "Markdown
-Plug 'tpope/vim-markdown'
+" Plug 'tpope/vim-markdown'
+" Plug 'godlygeek/tabular'
+" Plug 'plasticboy/vim-markdown'
 
 " Cpp
 " Plug 'bfrg/vim-cpp-modern'
+"
+" Dockerfile
+Plug 'ekalinin/Dockerfile.vim'
 
 " colorizer
 " nvim-colorizer is a high-performance color highlighter for Neovim which has no external dependencies.

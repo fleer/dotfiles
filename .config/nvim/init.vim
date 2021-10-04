@@ -301,6 +301,9 @@ let g:vimtex_compiler_progname = 'nvr'
 let g:tex_flavor = 'latex'
 
 " === vimwiki === "
+
+" Only files in vimwiki folder are seen as vimwiki
+" let g:vimwiki_ext2syntax = {}
 " Use template script for vimwiki
 au BufNewFile ~/vimwiki/diary/*.wiki :silent 0r !~/.config/nvim/bin/generate-vimwiki-diary-template '%'
 
@@ -490,6 +493,27 @@ nmap <leader>z :JsDoc<CR>
 nnoremap <C-i> :exec "normal i".nr2char(getchar())."\e"<CR>
 nnoremap <C-s> :exec "normal a".nr2char(getchar())."\e"<CR>
 
+
+" ============================================================================ "
+" ===                                 Presenting.                          === "
+" ============================================================================ "
+au FileType markdown let b:presenting_slide_separator = '\v(^|\n)-{3,}'
+
+" ============================================================================ "
+" ===                                 Pandoc.                              === "
+" ============================================================================ "
+let g:pandoc#filetypes#handled = ["pandoc", "markdown"]
+let g:pandoc#filetypes#pandoc_markdown = 0
+
+" Command for creating reveal.js slides
+" If you want your lists to display incrementally (one item at a time), use the -i option."
+" With all HTML slide formats, the --self-contained option can be used to produce a single file that contains all of the data necessary to display the slide show, including linked scripts, stylesheets, images, and videos.
+
+
+:command CreateSlides Pandoc revealjs -s --mathjax -V theme=white -V revealjs-url=https://unpkg.com/reveal.js@3.9.2/
+:command CreateSlidesProd Pandoc revealjs -s --mathjax --self-contained -V theme=white -V revealjs-url=https://unpkg.com/reveal.js@3.9.2/
+":command CreateSlides Pandoc slidy -s --mathjax
+
 " ============================================================================ "
 " ===                                 Tagbar.                              === "
 " ============================================================================ "
@@ -576,7 +600,7 @@ au BufNewFile,BufRead *.md set filetype=markdown
 au BufNewFile,BufRead *.md set syntax=markdown
 
 " Markdown
-let g:markdown_fenced_languages = ['html',  'css', 'javascript', 'js=javascript', 'json=javascript', 'sql', 'python', 'r', 'bash', 'ruby', 'sass', 'xml']
+let g:markdown_fenced_languages = ['html',  'css', 'Dockerfile', 'yaml', 'javascript', 'js=javascript', 'json=javascript', 'sql', 'python', 'r', 'bash', 'ruby', 'sass', 'xml']
 let g:markdown_syntax_conceal = 0
 
 " Python
