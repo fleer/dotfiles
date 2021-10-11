@@ -154,6 +154,9 @@ fi
 unset __conda_setup
 # <<< conda initialize <<<
 
+# Create pipenv environments in Project Directory
+export PIPENV_VENV_IN_PROJECT=1
+
 # To customize prompt, run `p10k configure` or edit ~/.p10k.zsh.
 [[ ! -f ~/.p10k.zsh ]] || source ~/.p10k.zsh
 

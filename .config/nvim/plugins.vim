@@ -65,6 +65,9 @@ Plug 'hrsh7th/vim-vsnip-integ'
 " Predefined snippets
 Plug 'rafamadriz/friendly-snippets'
 
+" Python DocStrings
+Plug 'heavenshell/vim-pydocstring', { 'do': 'make install', 'for': 'python' }
+
 " R language
 Plug 'jalvesaq/Nvim-R', {'branch': 'stable'}
 "Select a part of your code and open it in a new buffer! When you’re ready to go back to the original file, just save it and your isolated changes appear instantly!

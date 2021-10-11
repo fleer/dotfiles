@@ -606,6 +606,10 @@ let g:markdown_syntax_conceal = 0
 " Python
 autocmd BufRead,BufNewFile *.py let python_highlight_all=1
 
+" vim-pydocstring
+let g:pydocstring_formatter = 'google'
+let g:pydocstring_doq_path = '$HOME/.local/bin/doq'
+
 " List Todos
 command! -bar LocalTodo :lvimgrep /\v\CTODO|FIXME|HACK|DEV/g % <bar> "normal <F4>
 
