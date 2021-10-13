@@ -118,6 +118,7 @@ nnoremap <leader>fb <cmd>Telescope buffers<cr>
 nnoremap <leader>fh <cmd>Telescope help_tags<cr>
 nnoremap <leader>fs <cmd>Telescope lsp_document_symbols<cr>
 nnoremap <leader>fw <cmd>Telescope lsp_dynamic_workspace_symbols<cr>
+nnoremap <leader>ft <cmd>:TodoTelescope<cr>
 
 " === completion-nvim ===
 set completeopt=menuone,noinsert,noselect
@@ -239,7 +240,7 @@ try
 let g:airline_extensions = ['branch', 'tagbar', 'term']
 
 " Update section z to just have line number
-let g:airline_section_z = airline#section#create(['linenr'])
+" let g:airline_section_z = airline#section#create(['linenr'])
 
 " Do not draw separators for empty sections (only for the active window) >
 let g:airline_skip_empty_sections = 1
@@ -249,10 +250,6 @@ let g:airline#extensions#tabline#formatter = 'unique_tail'
 
 " Custom setup that removes filetype/whitespace from default vim airline bar
 let g:airline#extensions#default#layout = [['a', 'b', 'c'], ['x', 'z', 'warning', 'error']]
-
-let airline#extensions#coc#stl_format_err = '%E{[%e(#%fe)]}'
-
-let airline#extensions#coc#stl_format_warn = '%W{[%w(#%fw)]}'
 
 " Disable vim-airline in preview mode
 let g:airline_exclude_preview = 1
@@ -405,11 +402,6 @@ set noshowmode
 
 " Set floating window to be slightly transparent
 set winbl=10
-
-" coc.nvim color changes
-hi! link CocErrorSign WarningMsg
-hi! link CocWarningSign Number
-hi! link CocInfoSign Type
 
 " Make background transparent for many things
 hi! Normal ctermbg=NONE guibg=NONE

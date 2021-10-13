@@ -167,6 +167,10 @@ Plug 'nvim-telescope/telescope.nvim'
 Plug 'nvim-lua/plenary.nvim'
 Plug 'lewis6991/gitsigns.nvim'
 
+" TODO HIGHLIGHT
+Plug 'nvim-lua/plenary.nvim'
+Plug 'folke/todo-comments.nvim'
+
 " Switch between Projects
 " https://github.com/nvim-telescope/telescope-project.nvim
 Plug 'nvim-telescope/telescope-project.nvim'
