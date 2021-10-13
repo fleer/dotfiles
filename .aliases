@@ -41,6 +41,8 @@ function setup-nvim() {
   # Requirements for installing r language server
   sudo apt install libxml2-dev libssl-dev libcurl4-openssl-dev;
   Rscript -e 'install.packages("languageserver")';
+  # efm language server
+  go get github.com/mattn/efm-langserver@latest
   ###
   mkdir -p ~/.config/nvim/undo;
 }

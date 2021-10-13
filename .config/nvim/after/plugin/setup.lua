@@ -147,6 +147,10 @@ nvim_lsp.yamlls.setup{
   }
 }
 
+nvim_lsp.efm.setup {
+  on_attach = on_attach
+}
+
 require'navigator'.setup({
   icons = {
     diagnostic_info = [[⚡]],
