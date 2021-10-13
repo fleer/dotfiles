@@ -43,6 +43,7 @@ function setup-nvim() {
   Rscript -e 'install.packages("languageserver")';
   # efm language server
   go get github.com/mattn/efm-langserver@latest
+  pip instal flake8
   ###
   mkdir -p ~/.config/nvim/undo;
 }
