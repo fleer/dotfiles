@@ -185,6 +185,7 @@ Plug 'ntpeters/vim-better-whitespace'
 
 " Markdown slides
 Plug 'sotte/presenting.vim'
+" Plug 'dhruvasagar/vim-marp'
 
 " Pandoc
 Plug 'vim-pandoc/vim-pandoc'
@@ -239,6 +240,9 @@ Plug 'ryanoasis/vim-devicons'
 
 " Quick navigation through quickfix list
 Plug 'tpope/vim-unimpaired'
+
+" Unicode characters
+Plug 'chrisbra/unicode.vim'
 
 " Arduino
 " Plug 'stevearc/vim-arduino'

@@ -35,7 +35,7 @@ function setup_git() {
 }
 
 function setup-nvim() {
-  npm install -g pyright typescript typescript-language-server eslint_d prettier neovim tree-sitter tree-sitter-cli;
+  npm install -g pyright typescript typescript-language-server @angular/language-service eslint_d prettier neovim tree-sitter tree-sitter-cli;
   npm install -g dockerfile-language-server-nodejs;
   yarn global add yaml-language-server;
   # Requirements for installing r language server

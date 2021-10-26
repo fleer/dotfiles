@@ -306,7 +306,11 @@ au BufNewFile ~/vimwiki/diary/*.wiki :silent 0r !~/.config/nvim/bin/generate-vim
 
 let g:vimwiki_list = [{'path': '/mnt/m/Documents/Notes/',
                       \ 'syntax': 'markdown', 'ext': '.md',
-                       \ 'nested_syntaxes': {'python': 'python', 'c++': 'cpp', 'js':'javascript', 'html':'html', 'bash':'bash', 'yaml':'yaml', 'dockerfile':'dockerfile'}}]
+                      \ 'nested_syntaxes': {'python': 'python', 'c++': 'cpp', 'js':'javascript', 'html':'html', 'bash':'bash', 'yaml':'yaml', 'dockerfile':'dockerfile'},
+                      \ 'links_space_char': '_'}]
+
+let g:vimwiki_auto_header = 1
+let g:vimwiki_markdown_link_ext = 1
 
 " let g:vimwiki_list = [{'path': '/vimwiki/',
 "                       \ 'syntax': 'default', 'ext': '.wiki',
@@ -485,6 +489,12 @@ nmap <leader>z :JsDoc<CR>
 nnoremap <C-i> :exec "normal i".nr2char(getchar())."\e"<CR>
 nnoremap <C-s> :exec "normal a".nr2char(getchar())."\e"<CR>
 
+" ============================================================================ "
+" ===                                 Unicode.                             === "
+" ============================================================================ "
+let g:Unicode_ShowPreviewWindow = 1
+nmap ga <Plug>(UnicodeGA)
+nmap <leader>fu <Plug>(UnicodeFuzzy)
 
 " ============================================================================ "
 " ===                                 Presenting.                          === "

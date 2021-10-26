@@ -125,7 +125,15 @@ local on_attach = function(client, bufnr)
 end
 
 -- LSP Config Autocomplete Setup
--- nvim_lsp.tsserver.setup {}
+nvim_lsp.tsserver.setup {
+  on_attach = on_attach
+}
+
+nvim_lsp.angularls.setup{
+  on_attach = on_attach
+}
+
+
 nvim_lsp.pyright.setup {
   on_attach = on_attach
 }
