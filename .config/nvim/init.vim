@@ -116,29 +116,9 @@ nnoremap <leader>ff <cmd>Telescope find_files<cr>
 nnoremap <leader>fg <cmd>Telescope live_grep<cr>
 nnoremap <leader>fb <cmd>Telescope buffers<cr>
 nnoremap <leader>fh <cmd>Telescope help_tags<cr>
-
-
-" === LSPSAGA ===
-" show hover doc
-nnoremap <silent>K :Lspsaga hover_doc<CR>
-inoremap <silent> gs :Lspsaga signature_help<CR>
-nnoremap <silent> gh :Lspsaga lsp_finder<CR>
-nnoremap <silent>gr :Lspsaga rename<CR>
-nnoremap <silent> gd :Lspsaga preview_definition<CR>
-" scroll down hover doc or scroll in definition preview
-nnoremap <silent> <C-j> <cmd>lua require('lspsaga.action').smart_scroll_with_saga(1)<CR>
-" scroll up hover doc
-nnoremap <silent> <C-k> <cmd>lua require('lspsaga.action').smart_scroll_with_saga(-1)<CR>
-
-" show
-nnoremap <silent><leader>cd <cmd>lua require'lspsaga.diagnostic'.show_line_diagnostics()<CR>
-" only show diagnostic if cursor is over the area
-nnoremap <silent><leader>cc <cmd>lua require'lspsaga.diagnostic'.show_cursor_diagnostics()<CR>
-
-" jump diagnostic
-nnoremap <silent> [e :Lspsaga diagnostic_jump_next<CR>
-nnoremap <silent> ]e :Lspsaga diagnostic_jump_prev<CR>
-
+nnoremap <leader>fs <cmd>Telescope lsp_document_symbols<cr>
+nnoremap <leader>fw <cmd>Telescope lsp_dynamic_workspace_symbols<cr>
+nnoremap <leader>ft <cmd>:TodoTelescope<cr>
 
 " === completion-nvim ===
 set completeopt=menuone,noinsert,noselect
@@ -257,10 +237,10 @@ try
 
 " === Vim airline ==== "
 " Enable extensions
-let g:airline_extensions = ['branch', 'hunks', 'coc']
+let g:airline_extensions = ['branch', 'tagbar', 'term']
 
 " Update section z to just have line number
-let g:airline_section_z = airline#section#create(['linenr'])
+" let g:airline_section_z = airline#section#create(['linenr'])
 
 " Do not draw separators for empty sections (only for the active window) >
 let g:airline_skip_empty_sections = 1
@@ -270,15 +250,6 @@ let g:airline#extensions#tabline#formatter = 'unique_tail'
 
 " Custom setup that removes filetype/whitespace from default vim airline bar
 let g:airline#extensions#default#layout = [['a', 'b', 'c'], ['x', 'z', 'warning', 'error']]
-
-let airline#extensions#coc#stl_format_err = '%E{[%e(#%fe)]}'
-
-let airline#extensions#coc#stl_format_warn = '%W{[%w(#%fw)]}'
-
-" Configure error/warning section to use coc.nvim
-let g:airline_section_error = '%{airline#util#wrap(airline#extensions#coc#get_error(),0)}'
-let g:airline_section_warning = '%{airline#util#wrap(airline#extensions#coc#get_warning(),0)}'
-
 
 " Disable vim-airline in preview mode
 let g:airline_exclude_preview = 1
@@ -327,12 +298,19 @@ let g:vimtex_compiler_progname = 'nvr'
 let g:tex_flavor = 'latex'
 
 " === vimwiki === "
+
+" Only files in vimwiki folder are seen as vimwiki
+" let g:vimwiki_ext2syntax = {}
 " Use template script for vimwiki
 au BufNewFile ~/vimwiki/diary/*.wiki :silent 0r !~/.config/nvim/bin/generate-vimwiki-diary-template '%'
 
-let g:vimwiki_list = [{'path': '~/vimwiki/',
+let g:vimwiki_list = [{'path': '/mnt/m/Documents/Notes/',
                       \ 'syntax': 'markdown', 'ext': '.md',
-                       \ 'nested_syntaxes': {'python': 'python', 'c++': 'cpp', 'js':'javascript', 'html':'html'}}]
+                      \ 'nested_syntaxes': {'python': 'python', 'c++': 'cpp', 'js':'javascript', 'html':'html', 'bash':'bash', 'yaml':'yaml', 'dockerfile':'dockerfile'},
+                      \ 'links_space_char': '_'}]
+
+let g:vimwiki_auto_header = 1
+let g:vimwiki_markdown_link_ext = 1
 
 " let g:vimwiki_list = [{'path': '/vimwiki/',
 "                       \ 'syntax': 'default', 'ext': '.wiki',
@@ -429,11 +407,6 @@ set noshowmode
 " Set floating window to be slightly transparent
 set winbl=10
 
-" coc.nvim color changes
-hi! link CocErrorSign WarningMsg
-hi! link CocWarningSign Number
-hi! link CocInfoSign Type
-
 " Make background transparent for many things
 hi! Normal ctermbg=NONE guibg=NONE
 hi! NonText ctermbg=NONE guibg=NONE
@@ -476,6 +449,8 @@ endfunction
 " ===                             KEY MAPPINGS                             === "
 " ============================================================================ "
 
+" === Set local leader ===
+let maplocalleader = ","
 " === CHADtree shorcuts === "
 " nnoremap <C-b> <cmd>CHADopen<cr>
 
@@ -513,6 +488,33 @@ nmap <leader>z :JsDoc<CR>
 " === Inser one single character in normal mode ===
 nnoremap <C-i> :exec "normal i".nr2char(getchar())."\e"<CR>
 nnoremap <C-s> :exec "normal a".nr2char(getchar())."\e"<CR>
+
+" ============================================================================ "
+" ===                                 Unicode.                             === "
+" ============================================================================ "
+let g:Unicode_ShowPreviewWindow = 1
+nmap ga <Plug>(UnicodeGA)
+nmap <leader>fu <Plug>(UnicodeFuzzy)
+
+" ============================================================================ "
+" ===                                 Presenting.                          === "
+" ============================================================================ "
+au FileType markdown let b:presenting_slide_separator = '\v(^|\n)-{3,}'
+
+" ============================================================================ "
+" ===                                 Pandoc.                              === "
+" ============================================================================ "
+let g:pandoc#filetypes#handled = ["pandoc", "markdown"]
+let g:pandoc#filetypes#pandoc_markdown = 0
+
+" Command for creating reveal.js slides
+" If you want your lists to display incrementally (one item at a time), use the -i option."
+" With all HTML slide formats, the --self-contained option can be used to produce a single file that contains all of the data necessary to display the slide show, including linked scripts, stylesheets, images, and videos.
+
+
+:command CreateSlides Pandoc revealjs -s --mathjax -V theme=white -V revealjs-url=https://unpkg.com/reveal.js@3.9.2/
+:command CreateSlidesProd Pandoc revealjs -s --mathjax --self-contained -V theme=white -V revealjs-url=https://unpkg.com/reveal.js@3.9.2/
+":command CreateSlides Pandoc slidy -s --mathjax
 
 " ============================================================================ "
 " ===                                 Tagbar.                              === "
@@ -600,11 +602,15 @@ au BufNewFile,BufRead *.md set filetype=markdown
 au BufNewFile,BufRead *.md set syntax=markdown
 
 " Markdown
-let g:markdown_fenced_languages = ['html',  'css', 'javascript', 'js=javascript', 'json=javascript', 'sql', 'python', 'r', 'bash', 'ruby', 'sass', 'xml']
+let g:markdown_fenced_languages = ['html',  'css', 'Dockerfile', 'yaml', 'javascript', 'js=javascript', 'json=javascript', 'sql', 'python', 'r', 'bash', 'ruby', 'sass', 'xml']
 let g:markdown_syntax_conceal = 0
 
 " Python
 autocmd BufRead,BufNewFile *.py let python_highlight_all=1
+
+" vim-pydocstring
+let g:pydocstring_formatter = 'google'
+let g:pydocstring_doq_path = '$HOME/.local/bin/doq'
 
 " List Todos
 command! -bar LocalTodo :lvimgrep /\v\CTODO|FIXME|HACK|DEV/g % <bar> "normal <F4>

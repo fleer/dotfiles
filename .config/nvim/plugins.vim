@@ -30,7 +30,9 @@ Plug 'Yggdroot/indentLine'
 Plug 'tpope/vim-endwise'
 
 " auto-close plugin --> replaced by coc-pairs
-Plug 'rstacruz/vim-closer'
+"Plug 'rstacruz/vim-closer'
+Plug 'jiangmiao/auto-pairs'
+
 
 " Commenting
 "Use gcc to comment out a line (takes a count),
@@ -51,9 +53,11 @@ Plug 'nvim-treesitter/nvim-treesitter', {'do': ':TSUpdate'}
 
 " Autocomplete
 Plug 'nvim-lua/completion-nvim'
+
 " Language Server
 Plug 'neovim/nvim-lspconfig'
-Plug 'glepnir/lspsaga.nvim'
+Plug 'ray-x/guihua.lua', {'do': 'cd lua/fzy && make' }
+Plug 'ray-x/navigator.lua'
 
 " Code Snippets
 Plug 'hrsh7th/vim-vsnip'
@@ -61,6 +65,11 @@ Plug 'hrsh7th/vim-vsnip-integ'
 " Predefined snippets
 Plug 'rafamadriz/friendly-snippets'
 
+" Python DocStrings
+Plug 'heavenshell/vim-pydocstring', { 'do': 'make install', 'for': 'python' }
+
+" R language
+Plug 'jalvesaq/Nvim-R', {'branch': 'stable'}
 "Select a part of your code and open it in a new buffer! When you’re ready to go back to the original file, just save it and your isolated changes appear instantly!
 " Plug 'chrisbra/NrrwRgn'
 "<Leader>nr - Open the current visual selection in a new narrowed window
@@ -134,12 +143,13 @@ Plug 'tpope/vim-fugitive'
 Plug 'Xuyuanp/nerdtree-git-plugin'
 
 " Enable git changes to be shown in sign column
-Plug 'mhinz/vim-signify'
+" Replaced by gitsigns.nvim
+" Plug 'mhinz/vim-signify'
 
 " === vimwiki === "
 Plug 'vimwiki/vimwiki'
 "vim-taskwarrior
-Plug 'tbabej/taskwiki'
+" Plug 'tbabej/taskwiki'
 
 " calendar plugin
 Plug 'mattn/calendar-vim'
@@ -152,6 +162,15 @@ Plug 'majutsushi/tagbar'
 Plug 'nvim-lua/plenary.nvim'
 Plug 'nvim-telescope/telescope.nvim'
 
+" Git Gutter in pure lua
+" also depends on
+Plug 'nvim-lua/plenary.nvim'
+Plug 'lewis6991/gitsigns.nvim'
+
+" TODO HIGHLIGHT
+Plug 'nvim-lua/plenary.nvim'
+Plug 'folke/todo-comments.nvim'
+
 " Switch between Projects
 " https://github.com/nvim-telescope/telescope-project.nvim
 Plug 'nvim-telescope/telescope-project.nvim'
@@ -163,11 +182,25 @@ Plug 'powerman/vim-plugin-AnsiEsc'
 "Plug 'bronson/vim-trailing-whitespace'
 Plug 'ntpeters/vim-better-whitespace'
 
+
+" Markdown slides
+Plug 'sotte/presenting.vim'
+" Plug 'dhruvasagar/vim-marp'
+
+" Pandoc
+Plug 'vim-pandoc/vim-pandoc'
+Plug 'vim-pandoc/vim-pandoc-syntax'
+
 "Markdown
-Plug 'tpope/vim-markdown'
+" Plug 'tpope/vim-markdown'
+" Plug 'godlygeek/tabular'
+" Plug 'plasticboy/vim-markdown'
 
 " Cpp
 " Plug 'bfrg/vim-cpp-modern'
+"
+" Dockerfile
+Plug 'ekalinin/Dockerfile.vim'
 
 " colorizer
 " nvim-colorizer is a high-performance color highlighter for Neovim which has no external dependencies.
@@ -207,6 +240,9 @@ Plug 'ryanoasis/vim-devicons'
 
 " Quick navigation through quickfix list
 Plug 'tpope/vim-unimpaired'
+
+" Unicode characters
+Plug 'chrisbra/unicode.vim'
 
 " Arduino
 " Plug 'stevearc/vim-arduino'
