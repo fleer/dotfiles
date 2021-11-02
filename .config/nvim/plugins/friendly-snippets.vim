@@ -1,0 +1,1 @@
+Plug 'rafamadriz/friendly-snippets'

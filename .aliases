@@ -44,11 +44,11 @@ function setup-nvim() {
   # efm language server
   go get github.com/mattn/efm-langserver@latest
   pip instal flake8
-  ###
-  mkdir -p ~/.config/nvim/undo;
 }
 
 function setup-utils() {
+# Set rights for global nodemodules
+sudo chown -R $USER /usr/local/lib/node_modules
 # zsh
 # syntax highlighting
  git clone https://github.com/zsh-users/zsh-syntax-highlighting.git $ZSH_CUSTOM/plugins/zsh-syntax-highlighting;

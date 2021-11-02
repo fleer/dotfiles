@@ -6,7 +6,8 @@ if [[ -r "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh" ]]
 fi
 
 # If you come from bash you might have to change your $PATH.
-# export PATH=$HOME/bin:/usr/local/bin:$PATH
+export PATH=$HOME/bin:$HOME/.local/bin:/usr/local/bin:$PATH
+
 export EDITOR='vi'
 # Path to your oh-my-zsh installation.
 export ZSH=~/.oh-my-zsh
@@ -106,7 +107,7 @@ source ~/.aliases
 
 # For python programs
 #export TERM=linux
-export TERM=xterm-256color
+export TERM=screen-256color
 export TERMINFO=/etc/terminfo/*/*
 
 #####################################
