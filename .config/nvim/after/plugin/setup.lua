@@ -80,7 +80,6 @@ require'nvim-treesitter.configs'.setup {
 local parser_config = require "nvim-treesitter.parsers".get_parser_configs()
 parser_config.tsx.used_by = { "javascript", "typescript.tsx" }
 
-local nvim_lsp = require'lspconfig'
 -- Use an on_attach function to only map the following keys
 -- after the language server attaches to the current buffer
 local protocol = require'vim.lsp.protocol'
@@ -113,6 +112,8 @@ protocol.CompletionItemKind = {
 }
 
 
+local nvim_lsp = require'lspconfig'
+
 local on_attach = function(client, bufnr)
 
   local function buf_set_keymap(...) vim.api.nvim_buf_set_keymap(bufnr, ...) end
@@ -136,13 +137,16 @@ local function get_python_path(workspace)
     return path.join(vim.env.VIRTUAL_ENV, 'bin', 'python')
   end
 
-  -- Find and use virtualenv from pipenv in workspace directory.
-  local match = vim.fn.glob(path.join(workspace, 'Pipfile'))
-  if match ~= '' then
-    local venv = vim.fn.trim(vim.fn.system('PIPENV_PIPFILE=' .. match .. ' pipenv --venv'))
-    return path.join(venv, 'bin', 'python')
-  end
+   -- Find and use virtualenv in workspace directory.
+  for _, pattern in ipairs({'*', '.*'}) do
+    local match = vim.fn.glob(path.join(workspace, 'Pipfile'))
 
+    if match ~= '' then
+
+      local venv = vim.fn.trim(vim.fn.system('PIPENV_PIPFILE=' .. match .. ' pipenv --venv'))
+      return path.join(path.dirname(venv), 'bin', 'python')
+    end
+  end
   -- Fallback to system Python.
   return vim.fn.exepath('python3') or vim.fn.exepath('python') or 'python'
 end
@@ -158,10 +162,10 @@ nvim_lsp.angularls.setup{
 }
 
 nvim_lsp.pyright.setup {
-  on_attach = on_attach,
-  on_init = function(client)
-      client.config.settings.python.pythonPath = get_python_path(client.config.root_dir)
-  end
+  on_attach = on_attach
+  -- before_init = function(client)
+  --     client.config.settings.python.pythonPath = get_python_path(client.config.root_dir)
+  -- end
 }
 
 nvim_lsp.dockerls.setup {
@@ -217,8 +221,8 @@ require('gitsigns').setup {
     -- ['n <leader>hr'] = '<cmd>lua require"gitsigns".reset_hunk()<CR>',
     -- ['v <leader>hr'] = '<cmd>lua require"gitsigns".reset_hunk({vim.fn.line("."), vim.fn.line("v")})<CR>',
     -- ['n <leader>hR'] = '<cmd>lua require"gitsigns".reset_buffer()<CR>',
-    ['n <leader>gp'] = '<cmd>lua require"gitsigns".preview_hunk()<CR>',
-    ['n <leader>gb'] = '<cmd>lua require"gitsigns".blame_line(true)<CR>',
+    -- ['n <leader>gp'] = '<cmd>lua require"gitsigns".preview_hunk()<CR>',
+    -- ['n <leader>gb'] = '<cmd>lua require"gitsigns".blame_line(true)<CR>',
     -- ['n <leader>hS'] = '<cmd>lua require"gitsigns".stage_buffer()<CR>',
     -- ['n <leader>hU'] = '<cmd>lua require"gitsigns".reset_buffer_index()<CR>',
 

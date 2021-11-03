@@ -13,9 +13,9 @@ try
 
 " === Vim airline ==== "
 
-" let g:airline_theme = 'dracula'
+let g:airline_theme = 'dracula'
 " let g:airline_theme = 'night_owl'
-let g:airline_theme = 'base16_monokai'
+" let g:airline_theme = 'base16_monokai'
 
 let g:airline_left_sep = ''
 let g:airline_right_sep = ''

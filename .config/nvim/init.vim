@@ -94,7 +94,6 @@ endif
 call plug#begin('~/.config/nvim/plugged')
 
 " === Editing Plugins === "
-
 source ~/.config/nvim/plugins/indentLine.vim "indent guides
 source ~/.config/nvim/plugins/vim-endwise.vim " auto-end certain structures
 source ~/.config/nvim/plugins/auto-pairs.vim " auto-close plugin
@@ -133,16 +132,12 @@ Plug 'ryanoasis/vim-devicons' " Icons
 Plug 'tpope/vim-unimpaired' " Quick navigation through quickfix list
 source ~/.config/nvim/plugins/unicode.vim " Unicode
 source ~/.config/nvim/plugins/vim-test.vim " A Vim wrapper for running tests on different granularities.
+
 " Plug 'stevearc/vim-arduino' Arduino
 
 " Initialize plugin system
 call plug#end()
 
-" Wrap in try/catch to avoid errors on initial install before plugin is available
-try
-
-
-endtry
 " ============================================================================ "
 " ===                                UI                                    === "
 " ============================================================================ "
@@ -154,7 +149,7 @@ set termguicolors
 " set background=dark
 try
  " colorscheme OceanicNext
- colorscheme monokai_pro
+ colorscheme dracula
 catch
   colorscheme slate
 endtry
@@ -229,6 +224,10 @@ set noswapfile
 if exists('g:loaded_webdevicons')
   call webdevicons#refresh()
 endif
+
+" Lua
+" Lua syntax highlighting inside .vim files by putting
+let g:vimsyn_embed = 'l'
 
 " Spellcheck on for tex
 au BufNewFile,BufRead *.tex set spell
