@@ -8,3 +8,4 @@ else
 fi
 
 brew install tmux golang rustc ranger
+

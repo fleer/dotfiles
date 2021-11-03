@@ -17,6 +17,12 @@ function setup_git() {
 }
 
 function setup_nvim() {
+  # Install ltex language server
+  mkdir $HOME/.local
+  curl -sL https://github.com/valentjn/ltex-ls/releases/download/15.0.0/ltex-ls-15.0.0-linux-x64.tar.gz | tar xvz -C $HOME/.local;
+  ln -s "$HOME/.local/ltex-ls-15.0.0/bin/ltex-cli" $HOME/.local/bin
+  ln -s "$HOME/.local/ltex-ls-15.0.0/bin/ltex-ls" $HOME/.local/bin
+
   npm install -g pyright typescript typescript-language-server @angular/language-service eslint_d prettier neovim tree-sitter tree-sitter-cli;
   npm install -g dockerfile-language-server-nodejs;
   yarn global add yaml-language-server;

@@ -189,6 +189,8 @@ nvim_lsp.efm.setup {
   on_attach = on_attach
 }
 
+require('ltex')
+
 require'navigator'.setup({
   icons = {
     diagnostic_info = [[⚡]],
