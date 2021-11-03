@@ -7,5 +7,5 @@ else
     brew update
 fi
 
-brew install tmux golang rustc ranger
+brew install tmux golang rustc ranger python3
 

@@ -29,7 +29,6 @@ function setup_nvim() {
   Rscript -e 'install.packages("languageserver")';
   # efm language server
   go get github.com/mattn/efm-langserver@latest
-  pip instal flake8
 }
 
 function setup_utils() {
@@ -62,6 +61,11 @@ function setup_utils() {
   ###############################################
   git clone https://github.com/alexanderjeurissen/ranger_devicons ~/.config/ranger/plugins/ranger_devicons;
   echo "default_linemode devicons" >> $HOME/.config/ranger/rc.conf
+
+  ###############################################
+  ##                   python packages         ##
+  ###############################################
+  pip instal flake8 pyright pytest pynvim pipenv
 }
 
 setup_git;
