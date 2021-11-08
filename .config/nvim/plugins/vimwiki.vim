@@ -4,7 +4,7 @@ Plug 'vimwiki/vimwiki'
 " Only files in vimwiki folder are seen as vimwiki
 " let g:vimwiki_ext2syntax = {}
 
-let g:vimwiki_list = [{'path': '/mnt/m/Documents/Notes/',
+let g:vimwiki_list = [{'path': '~/vimwiki',
                       \ 'syntax': 'markdown', 'ext': '.md',
                       \ 'nested_syntaxes': {'python': 'python', 'c++': 'cpp', 'js':'javascript', 'html':'html', 'bash':'bash', 'yaml':'yaml', 'dockerfile':'dockerfile'},
                       \ 'links_space_char': '_'}]
