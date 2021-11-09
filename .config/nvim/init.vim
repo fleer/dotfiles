@@ -7,6 +7,7 @@ syntax on
 "let g:python3_host_prog='/usr/bin/python3'
 
 set encoding=UTF-8
+set fileformat=unix
 " Yank and paste with the system clipboard
 set clipboard=unnamedplus
 
@@ -105,6 +106,7 @@ source ~/.config/nvim/plugins/navigator.vim " Language Navigation
 source ~/.config/nvim/plugins/vim-vsnip.vim " Code Snippets
 source ~/.config/nvim/plugins/friendly-snippets.vim " Predefined snippets
 source ~/.config/nvim/plugins/vim-pydocstring.vim " Python DocStrings
+source ~/.config/nvim/plugins/simplyFold.vim " Python folding
 source ~/.config/nvim/plugins/Nvim-R.vim " R language
 source ~/.config/nvim/plugins/vim-surround.vim
 source ~/.config/nvim/plugins/targets.vim
@@ -132,6 +134,7 @@ Plug 'ryanoasis/vim-devicons' " Icons
 Plug 'tpope/vim-unimpaired' " Quick navigation through quickfix list
 source ~/.config/nvim/plugins/unicode.vim " Unicode
 source ~/.config/nvim/plugins/vim-test.vim " A Vim wrapper for running tests on different granularities.
+source ~/.config/nvim/plugins/vim-css-color.vim " Show CSS Colors
 
 " Plug 'stevearc/vim-arduino' Arduino
 
