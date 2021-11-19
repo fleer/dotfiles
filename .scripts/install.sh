@@ -23,7 +23,7 @@ function setup_nvim() {
   ln -s "$HOME/.local/ltex-ls-15.0.0/bin/ltex-cli" $HOME/.local/bin
   ln -s "$HOME/.local/ltex-ls-15.0.0/bin/ltex-ls" $HOME/.local/bin
 
-  npm install -g pyright typescript typescript-language-server @angular/language-service eslint_d prettier neovim tree-sitter tree-sitter-cli;
+  npm install -g pyright typescript typescript-language-server @angular/language-service eslint_d prettier neovim tree-sitter tree-sitter-cli vscode-langservers-extracted;
   npm install -g dockerfile-language-server-nodejs;
   yarn global add yaml-language-server;
   Rscript -e 'install.packages("languageserver")';
