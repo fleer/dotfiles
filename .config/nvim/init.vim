@@ -100,7 +100,7 @@ source ~/.config/nvim/plugins/vim-endwise.vim " auto-end certain structures
 source ~/.config/nvim/plugins/auto-pairs.vim " auto-close plugin
 source ~/.config/nvim/plugins/vim-commentary.vim " Commenting
 source ~/.config/nvim/plugins/nvim-treesitter.vim " Intellisense Engine via tree-sitter
-source ~/.config/nvim/plugins/completion-nvim.vim " Autocomplete
+source ~/.config/nvim/plugins/cmp-nvim-lsp.vim " Autocomplete
 source ~/.config/nvim/plugins/nvim-lspconfig.vim " Language Server
 source ~/.config/nvim/plugins/navigator.vim " Language Navigation
 source ~/.config/nvim/plugins/vim-vsnip.vim " Code Snippets
