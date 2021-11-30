@@ -119,8 +119,8 @@ local on_attach = function(client, bufnr)
   local function buf_set_keymap(...) vim.api.nvim_buf_set_keymap(bufnr, ...) end
   -- Mappings.
   local opts = { noremap=true, silent=true }
-  buf_set_keymap('n', 'gD', '<Cmd>lua vim.lsp.buf.definition()<CR>', opts)
-  buf_set_keymap('n', '<leader>rn', '<Cmd>lua vim.lsp.buf.rename()<CR>', opts)
+  -- buf_set_keymap('n', 'gD', '<Cmd>lua vim.lsp.buf.definition()<CR>', opts)
+  -- buf_set_keymap('n', '<leader>rn', '<Cmd>lua vim.lsp.buf.rename()<CR>', opts)
 
   require'completion'.on_attach(client, bufnr)
 
@@ -244,7 +244,8 @@ require'navigator'.setup({
   icons = {
     diagnostic_info = [[⚡]],
     diagnostic_hint = [[⚠]],
-  }
+  },
+  keymaps = {{key = "gs", func = "require('navigator.treesitter').buf_ts()"}}, -- a list of key maps
 })
 
 require('gitsigns').setup {

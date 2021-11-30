@@ -135,6 +135,7 @@ Plug 'tpope/vim-unimpaired' " Quick navigation through quickfix list
 source ~/.config/nvim/plugins/unicode.vim " Unicode
 source ~/.config/nvim/plugins/vim-test.vim " A Vim wrapper for running tests on different granularities.
 source ~/.config/nvim/plugins/vim-css-color.vim " Show CSS Colors
+source ~/.config/nvim/plugins/csv.vim " Handle .csv Files
 
 " Plug 'stevearc/vim-arduino' Arduino
 
