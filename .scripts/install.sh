@@ -18,17 +18,18 @@ function setup_git() {
 
 function setup_nvim() {
   # Install ltex language server
-  mkdir $HOME/.local
+  mkdir -p $HOME/.local/bin
   curl -sL https://github.com/valentjn/ltex-ls/releases/download/15.0.0/ltex-ls-15.0.0-linux-x64.tar.gz | tar xvz -C $HOME/.local;
-  ln -s "$HOME/.local/ltex-ls-15.0.0/bin/ltex-cli" $HOME/.local/bin
-  ln -s "$HOME/.local/ltex-ls-15.0.0/bin/ltex-ls" $HOME/.local/bin
+  ln -s "$HOME/.local/ltex-ls-15.0.0/bin/ltex-cli" $HOME/.local/bin/ltex-cli
+  ln -s "$HOME/.local/ltex-ls-15.0.0/bin/ltex-ls" $HOME/.local/bin/ltex-ls
 
   npm install -g pyright typescript typescript-language-server @angular/language-service eslint_d prettier neovim tree-sitter tree-sitter-cli vscode-langservers-extracted;
+  npm install -g yarn ;
   npm install -g dockerfile-language-server-nodejs;
   yarn global add yaml-language-server;
   Rscript -e 'install.packages("languageserver")';
   # efm language server
-  go get github.com/mattn/efm-langserver@latest
+  go install github.com/mattn/efm-langserver@latest
 }
 
 function setup_utils() {
@@ -37,7 +38,7 @@ function setup_utils() {
   test $(uname) = "Linux" && .scripts/linux_install.sh
 
   # Set rights for global nodemodules
-  sudo chown -R $USER /usr/local/lib/node_modules
+  sudo chown -R $USER /usr/local/lib/node_modules;
   ###############################################
   ##                    tmux                   ##
   ###############################################
@@ -50,20 +51,29 @@ function setup_utils() {
   ###############################################
   ##                    zsh                    ##
   ###############################################
+  # oh-my-zsh
+  [ ! -d "~/.oh-my-zsh/" ] && sh -c "$(wget -O- https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh)";
+  [ ! -f "~/.zshrc.pre-oh-my-zsh" ] && mv ~/.zshrc.pre-oh-my-zsh ~/.zshrc;
+  if [ echo $ZSH ] 
+  then 
+    unset ZSH;
+  fi
+  # Powerlin10k
+  git clone --depth=1 https://github.com/romkatv/powerlevel10k.git ${ZSH_CUSTOM:-$HOME/.oh-my-zsh/custom}/themes/powerlevel10k
   # syntax highlighting
-  git clone https://github.com/zsh-users/zsh-syntax-highlighting.git $ZSH_CUSTOM/plugins/zsh-syntax-highlighting;
+  git clone https://github.com/zsh-users/zsh-syntax-highlighting.git $ZSH_CUSTOM/plugins/zsh-syntax-highlighting ;
   # auto sugggestions
-  git clone https://github.com/zsh-users/zsh-autosuggestions.git $ZSH_CUSTOM/plugins/zsh-autosuggestions;
+  git clone https://github.com/zsh-users/zsh-autosuggestions.git $ZSH_CUSTOM/plugins/zsh-autosuggestions ;
   ###############################################
   ##                    ranger                 ##
   ###############################################
-  git clone https://github.com/alexanderjeurissen/ranger_devicons ~/.config/ranger/plugins/ranger_devicons;
+  git clone https://github.com/alexanderjeurissen/ranger_devicons ~/.config/ranger/plugins/ranger_devicons ;
   echo "default_linemode devicons" >> $HOME/.config/ranger/rc.conf
 
   ###############################################
   ##                   python packages         ##
   ###############################################
-  pip instal flake8 pyright pytest pynvim pipenv
+  pip install flake8 pyright pytest pynvim pipenv
 }
 
 setup_git;
