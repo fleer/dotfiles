@@ -93,8 +93,6 @@ local on_attach = function(client, bufnr)
   -- buf_set_keymap('n', 'gD', '<Cmd>lua vim.lsp.buf.definition()<CR>', opts)
   -- buf_set_keymap('n', '<leader>rn', '<Cmd>lua vim.lsp.buf.rename()<CR>', opts)
 
-  require'completion'.on_attach(client, bufnr)
-
 end
 
 -- Search for pyton environment in project dir

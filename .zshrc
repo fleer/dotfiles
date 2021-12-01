@@ -107,8 +107,8 @@ source ~/.aliases
 
 # For python programs
 #export TERM=linux
-export TERM=screen-256color
-export TERMINFO=/etc/terminfo/*/*
+# export TERM=screen-256color
+# export TERMINFO=/etc/terminfo/*/*
 
 #####################################
 # Start ssh-agent

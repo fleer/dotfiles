@@ -251,3 +251,5 @@ let g:markdown_syntax_conceal = 0
 " Python
 autocmd BufRead,BufNewFile *.py let python_highlight_all=1
 
+" Command for formating json
+:command JSONFORMAT %!python -m json.tool
