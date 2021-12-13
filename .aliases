@@ -1,3 +1,7 @@
+# Show neofetch at startup
+cat .nf 2> /dev/null
+setsid neofetch >| .nf
+
 alias wetter="curl wttr.in/Lemgo"
 #alias cp="/usr/local/bin/cp_pgbar -gR"
 #alias mv="/usr/local/bin/mv_pgbar -g"
