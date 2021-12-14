@@ -119,7 +119,7 @@ source ~/.config/nvim/plugins/vimwiki.vim " vimwiki
 source ~/.config/nvim/plugins/tagbar.vim " Tagbar
 source ~/.config/nvim/plugins/telescope.vim " Fuzzy finder
 source ~/.config/nvim/plugins/todo-comments.vim " TODO Highlight
-source ~/.config/nvim/plugins/nerdtree.vim " NERD-Tree File explorer
+" source ~/.config/nvim/plugins/nerdtree.vim " NERD-Tree File explorer
 source ~/.config/nvim/plugins/vim-airline.vim " Customized vim status line
 source ~/.config/nvim/plugins/colorschemes.vim " Colorschemes
 Plug 'powerman/vim-plugin-AnsiEsc' " Improved AnsiEsc.vim
