@@ -54,8 +54,8 @@ function setup_utils() {
   # oh-my-zsh
   [ ! -d "~/.oh-my-zsh/" ] && sh -c "$(wget -O- https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh)";
   [ ! -f "~/.zshrc.pre-oh-my-zsh" ] && mv ~/.zshrc.pre-oh-my-zsh ~/.zshrc;
-  if [ echo $ZSH ] 
-  then 
+  if [ echo $ZSH ]
+  then
     unset ZSH;
   fi
   # Powerlin10k

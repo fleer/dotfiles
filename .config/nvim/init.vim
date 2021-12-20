@@ -97,19 +97,25 @@ call plug#begin('~/.config/nvim/plugged')
 " === Editing Plugins === "
 source ~/.config/nvim/plugins/indentLine.vim "indent guides
 source ~/.config/nvim/plugins/vim-endwise.vim " auto-end certain structures
-source ~/.config/nvim/plugins/auto-pairs.vim " auto-close plugin
+" source ~/.config/nvim/plugins/auto-pairs.vim " auto-close plugin
+Plug 'windwp/nvim-autopairs' " auto-clonse pugin -> configured in setup.lua
+Plug 'akinsho/toggleterm.nvim' " Toggle Terminal on CTRL-t
 source ~/.config/nvim/plugins/vim-commentary.vim " Commenting
 source ~/.config/nvim/plugins/nvim-treesitter.vim " Intellisense Engine via tree-sitter
 source ~/.config/nvim/plugins/cmp-nvim-lsp.vim " Autocomplete
+Plug 'pwntester/octo.nvim'
+" Plug 'romgrk/barbar.nvim'
+source ~/.config/nvim/plugins/ranger.vim
 source ~/.config/nvim/plugins/nvim-lspconfig.vim " Language Server
 source ~/.config/nvim/plugins/navigator.vim " Language Navigation
 source ~/.config/nvim/plugins/vim-vsnip.vim " Code Snippets
 source ~/.config/nvim/plugins/friendly-snippets.vim " Predefined snippets
-source ~/.config/nvim/plugins/vim-pydocstring.vim " Python DocStrings
+source ~/.config/nvim/plugins/vim-dodge.vim " DocStrings
 source ~/.config/nvim/plugins/simplyFold.vim " Python folding
 source ~/.config/nvim/plugins/Nvim-R.vim " R language
 source ~/.config/nvim/plugins/vim-surround.vim
 source ~/.config/nvim/plugins/targets.vim
+source ~/.config/nvim/plugins/diffview.vim " Diffview for git
 " source ~/.config/nvim/plugins/vim-sneak.vim " Sneak to word with s{char}{char}
 source ~/.config/nvim/plugins/vim-easymotion.vim " Move easy to words
 source ~/.config/nvim/plugins/vimtex.vim " LaTeX
