@@ -1,3 +1,5 @@
+#!/bin/bash
+
 # Setup git
 # replace "config_type"
 function setup_git() {
@@ -34,8 +36,8 @@ function setup_nvim() {
 
 function setup_utils() {
 
-  test $(uname) = "Darwin" && .scripts/osx_install.sh
-  test $(uname) = "Linux" && .scripts/linux_install.sh
+  test $(uname) = "Darwin" && .scripts/osx_install.sh ;
+  test $(uname) = "Linux" && .scripts/linux_install.sh ;
 
   # Set rights for global nodemodules
   sudo chown -R $USER /usr/local/lib/node_modules;
@@ -46,29 +48,29 @@ function setup_utils() {
   # Set rights for tmux sh
   chmod +x .scripts/tmux.sh
   # Install tmux plugin manager
-  git clone https://github.com/tmux-plugins/tpm ~/.tmux/plugins/tpm
+  [ ! -d "~/.tmux/plugins/tpm" ] && git clone https://github.com/tmux-plugins/tpm ~/.tmux/plugins/tpm
 
   ###############################################
   ##                    zsh                    ##
   ###############################################
   # oh-my-zsh
-  [ ! -d "~/.oh-my-zsh/" ] && sh -c "$(wget -O- https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh)";
-  [ ! -f "~/.zshrc.pre-oh-my-zsh" ] && mv ~/.zshrc.pre-oh-my-zsh ~/.zshrc;
-  if [ echo $ZSH ]
-  then
-    unset ZSH;
-  fi
+  # [ ! -d "~/.oh-my-zsh/" ] && sh -c "$(wget -O- https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh)";
+  # [ ! -f "~/.zshrc.pre-oh-my-zsh" ] && mv ~/.zshrc.pre-oh-my-zsh ~/.zshrc;
+  >>>> 0fced1750593b81accb8b5099b708224517c68a6
   # Powerlin10k
-  git clone --depth=1 https://github.com/romkatv/powerlevel10k.git ${ZSH_CUSTOM:-$HOME/.oh-my-zsh/custom}/themes/powerlevel10k
+  # [ ! -d "${ZSH_CUSTOM:-$HOME/.oh-my-zsh/custom}/themes/powerlevel10k" ] && git clone --depth=1 https://github.com/romkatv/powerlevel10k.git ${ZSH_CUSTOM:-$HOME/.oh-my-zsh/custom}/themes/powerlevel10k
   # syntax highlighting
-  git clone https://github.com/zsh-users/zsh-syntax-highlighting.git $ZSH_CUSTOM/plugins/zsh-syntax-highlighting ;
+  # [ ! -d "$ZSH_CUSTOM/plugins/zsh-syntax-highlighting" ] && git clone https://github.com/zsh-users/zsh-syntax-highlighting.git $ZSH_CUSTOM/plugins/zsh-syntax-highlighting ;
   # auto sugggestions
-  git clone https://github.com/zsh-users/zsh-autosuggestions.git $ZSH_CUSTOM/plugins/zsh-autosuggestions ;
+  # [ ! -d "$ZSH_CUSTOM/plugins/zsh-autosuggestions" ] && git clone https://github.com/zsh-users/zsh-autosuggestions.git $ZSH_CUSTOM/plugins/zsh-autosuggestions ;
+  # if [ echo $ZSH ]
+  # then
+  #   unset ZSH;
+  # fi
   ###############################################
   ##                    ranger                 ##
   ###############################################
-  git clone https://github.com/alexanderjeurissen/ranger_devicons ~/.config/ranger/plugins/ranger_devicons ;
-  echo "default_linemode devicons" >> $HOME/.config/ranger/rc.conf
+  [ ! -d "~/.config/ranger/plugins/ranger_devicons" ] && git clone https://github.com/alexanderjeurissen/ranger_devicons ~/.config/ranger/plugins/ranger_devicons && echo "default_linemode devicons" >> $HOME/.config/ranger/rc.conf
 
   ###############################################
   ##                   python packages         ##
@@ -78,7 +80,7 @@ function setup_utils() {
 
 setup_git;
 setup_utils;
-setup_nvim
+setup_nvim;
 
 # alias setup-git='$(setup_git)'
 # alias setup-utils'$(setup-utils)'
