@@ -101,9 +101,6 @@ api.nvim_command('augroup END')
 -- Enable true color support
 opt.termguicolors = true            -- True color support
 
--- Editor theme
-cmd 'colorscheme neon'
-
 -- Set floating window to be slightly transparent
 opt.winbl = 10
 
@@ -358,25 +355,31 @@ return require('packer').startup({function(use)
 
           local nvim_lsp = require'lspconfig'
 
-          local on_attach = function(client, bufnr)
+          -- local function buf_set_keymap(...) vim.api.nvim_buf_set_keymap(bufnr, ...) end
+          -- local on_attach = function(client, bufnr)
+          -- --   -- Mappings.
+          -- --   local opts = { noremap = true, silent = true }
+          -- --   -- buf_set_keymap('n', 'gD', '<Cmd>lua vim.lsp.buf.definition()<CR>', opts)
+          -- --   -- buf_set_keymap('n', '<leader>rn', '<cmd>lua vim.lsp.buf.rename()<CR>', opts)
+          -- --   -- buf_set_keymap('n', 'K', '<cmd>lua vim.lsp.buf.hover()<CR>', opts)
+          -- end
 
-            local function buf_set_keymap(...) vim.api.nvim_buf_set_keymap(bufnr, ...) end
-            -- Mappings.
-            local opts = { noremap=true, silent=true }
-            -- buf_set_keymap('n', 'gD', '<Cmd>lua vim.lsp.buf.definition()<CR>', opts)
-            -- buf_set_keymap('n', '<leader>rn', '<Cmd>lua vim.lsp.buf.rename()<CR>', opts)
-
-          end
-          
           -- luasnip setup
           local luasnip = require 'luasnip'
 
           -- Setup nvim-cmp.
-          require('nvim-autopairs').setup{}
+          require('nvim-autopairs').setup{
+            disable_filetype = { "TelescopePrompt" , "guihua", "guihua_rust", "clap_input" }
+          }
+
           -- If you want insert `(` after select function or method item
           local cmp_autopairs = require('nvim-autopairs.completion.cmp')
           local cmp = require'cmp'
           local lspkind = require('lspkind')
+
+					-- if vim.o.ft == 'clap_input' and vim.o.ft == 'guihua' and vim.o.ft == 'guihua_rust' then
+					-- 	cmp.setup.buffer { completion = {enable = false} }
+					-- end
 
           cmp.event:on( 'confirm_done', cmp_autopairs.on_confirm_done({  map_char = { tex = '' } }))
           -- add a lisp filetype (wrap my-function), FYI: Hardcoded = { "clojure", "clojurescript", "fennel", "janet" }
@@ -456,17 +459,17 @@ return require('packer').startup({function(use)
           local capabilities = require('cmp_nvim_lsp').update_capabilities(vim.lsp.protocol.make_client_capabilities())
           -- LSP Config Autocomplete Setup
           nvim_lsp.tsserver.setup {
-            on_attach = on_attach,
+            -- on_attach = on_attach,
             capabilities = capabilities
           }
 
           nvim_lsp.angularls.setup{
-            on_attach = on_attach,
+            -- on_attach = on_attach,
             capabilities = capabilities
           }
 
           nvim_lsp.pyright.setup {
-            on_attach = on_attach,
+            -- on_attach = on_attach,
             capabilities = capabilities
             -- before_init = function(client)
             --     client.config.settings.python.pythonPath = get_python_path(client.config.root_dir)
@@ -474,17 +477,17 @@ return require('packer').startup({function(use)
           }
 
           nvim_lsp.dockerls.setup {
-            on_attach = on_attach,
+            -- on_attach = on_attach,
             capabilities = capabilities
           }
 
           nvim_lsp.r_language_server.setup {
-            on_attach = on_attach,
+            -- on_attach = on_attach,
             capabilities = capabilities
           }
 
           nvim_lsp.yamlls.setup{
-            on_attach = on_attach,
+            -- on_attach = on_attach,
             capabilities = capabilities,
             settings = {
               yaml = {
@@ -500,7 +503,7 @@ return require('packer').startup({function(use)
           -- }
 
           nvim_lsp.jsonls.setup{
-            on_attach = on_attach,
+            -- on_attach = on_attach,
             capabilities = capabilities,
             settings = {
               json = {
@@ -554,14 +557,26 @@ return require('packer').startup({function(use)
 
     use {
       'ray-x/navigator.lua',
-      requires = {'ray-x/guihua.lua', run = 'cd lua/fzy && make'},
+      requires = {'ray-x/guihua.lua',
+				'nvim-treesitter/nvim-treesitter',
+				'nvim-treesitter/nvim-treesitter-refactor',
+				run = 'cd lua/fzy && make'},
       config = function()
         require'navigator'.setup({
+          width = 0.75, -- max width ratio (number of cols for the floating window) / (window width)
+          height = 0.3, -- max list window height, 0.3 by default
+          preview_height = 0.35, -- max height of preview windows
+          border = {"╭", "─", "╮", "│", "╯", "─", "╰", "│"}, -- border style, can be one of 'none', 'single', 'double',
+                                                             -- 'shadow', or a list of chars which defines the border
           icons = {
             diagnostic_info = [[⚡]],
             diagnostic_hint = [[⚠]],
           },
-          keymaps = {{key = "gs", func = "require('navigator.treesitter').buf_ts()"}}, -- a list of key maps
+					default_mapping = true,  -- set to false if you will remap every key
+          keymaps = {
+						-- {key = "gK", func = "declaration()"}, -- a list of key maps
+						{key = "gs", func = "require('navigator.treesitter').buf_ts()"}
+					}, -- a list of key maps
         })
       end
     }
@@ -1061,8 +1076,8 @@ return require('packer').startup({function(use)
         vim.cmd[[
           let g:pandoc#filetypes#handled = ["pandoc", "markdown"]
           let g:pandoc#filetypes#pandoc_markdown = 0
-          :command CreateRevealSlides Pandoc revealjs -s --mathjax -V theme=white -V revealjs-url=https://unpkg.com/reveal.js@3.9.2/
-          :command CreateRevealSlidesProd Pandoc revealjs -s --mathjax --self-contained -V theme=white -V revealjs-url=https://unpkg.com/reveal.js@3.9.2/
+          :command! CreateRevealSlides Pandoc revealjs -s --mathjax -V theme=white -V revealjs-url=https://unpkg.com/reveal.js@3.9.2/
+          :command! CreateRevealSlidesProd Pandoc revealjs -s --mathjax --self-contained -V theme=white -V revealjs-url=https://unpkg.com/reveal.js@3.9.2/
           ":command CreateSlides Pandoc slidy -s --mathjax
         ]]
       end
@@ -1098,7 +1113,10 @@ return require('packer').startup({function(use)
             Customizable colorscheme with excellent italic and bold support,
             dark and light variants. Made to work and look good with Tree-sitter.
           --]]
-      'rafamadriz/neon'
+      'rafamadriz/neon',
+      config = function()
+        vim.cmd 'colorscheme neon'
+      end
     }
 
     use {
