@@ -1076,8 +1076,8 @@ return require('packer').startup({function(use)
         vim.cmd[[
           let g:pandoc#filetypes#handled = ["pandoc", "markdown"]
           let g:pandoc#filetypes#pandoc_markdown = 0
-          :command! CreateRevealSlides Pandoc revealjs -s --mathjax -V theme=white -V revealjs-url=https://unpkg.com/reveal.js@3.9.2/
-          :command! CreateRevealSlidesProd Pandoc revealjs -s --mathjax --self-contained -V theme=white -V revealjs-url=https://unpkg.com/reveal.js@3.9.2/
+          :command! CreateSlides Pandoc revealjs -s --mathjax -V theme=white -V revealjs-url=https://unpkg.com/reveal.js@3.9.2/
+          :command! CreateSlidesProd Pandoc revealjs -s --mathjax --self-contained -V theme=white -V revealjs-url=https://unpkg.com/reveal.js@3.9.2/
           ":command CreateSlides Pandoc slidy -s --mathjax
         ]]
       end
