@@ -16,15 +16,15 @@ opt.fileformat = 'unix'
 opt.clipboard = 'unnamedplus'
 
 -- -- WSL yank support
-api.nvim_command([[
-  let s:clip = '/mnt/c/Windows/System32/clip.exe'
-  if executable(s:clip)
-      augroup WSLYank
-          autocmd!
-          autocmd TextYankPost * if v:event.operator ==# 'y' | call system(s:clip, @0) | endif
-      augroup END
-  endif
-]])
+-- api.nvim_command([[
+--   let s:clip = '/mnt/c/Windows/System32/clip.exe'
+--   if executable(s:clip)
+--       augroup WSLYank
+--           autocmd!
+--           autocmd TextYankPost * if v:event.operator ==# 'y' | call system(s:clip, @0) | endif
+--       augroup END
+--   endif
+-- ]])
 
 -- Hides buffers instead of closing them
 opt.hidden = true
@@ -937,12 +937,19 @@ return require('packer').startup({function(use)
       vim.g.vimwiki_global_ext = 0
       vim.g.vimwiki_auto_header = 1
       vim.g.vimwiki_markdown_link_ext = 1
-
+      vim.g.vimwiki_list = {{path= '~/vimwiki',
+                             syntax= 'markdown',
+                             ext= '.md',
+                             nested_syntaxes= {
+                               python= 'python',
+                               js='javascript',
+                               html='html',
+                               bash='bash',
+                               yaml='yaml',
+                               dockerfile='dockerfile'
+                             },
+                             links_space_char= '_'}}
       vim.cmd[[
-        let g:vimwiki_list = [{'path': '~/vimwiki',
-                              \ 'syntax': 'markdown', 'ext': '.md',
-                              \ 'nested_syntaxes': {'python': 'python', 'c++': 'cpp', 'js':'javascript', 'html':'html', 'bash':'bash', 'yaml':'yaml', 'dockerfile':'dockerfile'},
-                              \ 'links_space_char': '_'}]
         "pretty links
         hi VimwikiLink term=underline ctermfg=cyan guifg=cyan gui=underline
 
