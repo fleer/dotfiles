@@ -459,15 +459,23 @@ return require('packer').startup({function(use)
 
           -- Setup lspconfig.
           local capabilities = require('cmp_nvim_lsp').update_capabilities(vim.lsp.protocol.make_client_capabilities())
+
           -- LSP Config Autocomplete Setup
           nvim_lsp.tsserver.setup {
             -- on_attach = on_attach,
             capabilities = capabilities
           }
 
+          local languageServerPath = vim.fn.stdpath("config").."/lua/languageserver"
+          local cmd = {"ngserver", "--stdio", "--tsProbeLocations", languageServerPath , "--ngProbeLocations", languageServerPath}
+
           nvim_lsp.angularls.setup{
-            -- on_attach = on_attach,
-            capabilities = capabilities
+              on_attach = on_attach,
+              capabilities = capabilities,
+              cmd = cmd,
+              on_new_config = function(new_config, new_root_dir)
+                  new_config.cmd = cmd
+              end,
           }
 
           nvim_lsp.pyright.setup {
