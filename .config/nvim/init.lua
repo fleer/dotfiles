@@ -11,6 +11,8 @@ local api = vim.api  -- to execute vim api
 opt.encoding = 'UTF-8'
 opt.fileformat = 'unix'
 
+-- Highlight current cursor line
+opt.cursorline = true
 
 -- Yank and paste with the system clipboard
 opt.clipboard = 'unnamedplus'
@@ -191,6 +193,11 @@ return require('packer').startup({function(use)
 			'nathom/filetype.nvim'
 		}
 
+
+    use { -- repeat plugin maps with "."
+      'tpope/vim-repeat'
+    }
+
     -- use { -- Indent Guides
     --   'lukas-reineke/indent-blankline.nvim',
     --   config = function()
@@ -198,7 +205,7 @@ return require('packer').startup({function(use)
     --     vim.opt.listchars:append("eol:↴")
 
     --     require("indent_blankline").setup {
-    --         show_end_of_line = true,
+    --         show_end_of_line = false,
     --     }
     --   end
     -- }
@@ -346,7 +353,12 @@ return require('packer').startup({function(use)
           -- Autopairs
           'windwp/nvim-autopairs',
           -- JSON Schemas
-          'b0o/schemastore.nvim'
+          'b0o/schemastore.nvim',
+          -- typescript
+          -- 'jose-elias-alvarez/nvim-lsp-ts-utils'
+
+          -- General Purpose langserver (alternative to efm)
+          'jose-elias-alvarez/null-ls.nvim'
         },
         config = function()
 
@@ -460,22 +472,73 @@ return require('packer').startup({function(use)
           -- Setup lspconfig.
           local capabilities = require('cmp_nvim_lsp').update_capabilities(vim.lsp.protocol.make_client_capabilities())
 
+
+          -- First set up null-ls itself.
+          local null_ls = require("null-ls")
+          -- This needs to be done BEFORE we call lspconfig...setup().
+          null_ls.setup({
+            -- debug = true,
+            sources = {
+              null_ls.builtins.diagnostics.eslint_d,
+              null_ls.builtins.code_actions.eslint_d,
+              null_ls.builtins.diagnostics.flake8,
+              -- null_ls.builtins.diagnostics.mypy,
+              null_ls.builtins.diagnostics.shellcheck.with({ filetypes = { "sh", "zsh" } }),
+              null_ls.builtins.formatting.black,
+              null_ls.builtins.formatting.prettier,
+              function()
+                local utils = require("null-ls.utils").make_conditional_utils()
+
+                if utils.root_has_file(".eslintrc.js") then
+                  return null_ls.builtins.formatting.eslint_d
+                else
+                  return null_ls.builtins.formatting.prettier
+                end
+              end,
+              -- Unconditionally register prettier for all the types that eslint_d can't
+              -- handle. The above condition does not register prettier if the project
+              -- uses eslind -- even for files that eslint can't handle.
+              -- TODO: Report this upstream, since this isn't cleanly covered.
+              null_ls.builtins.formatting.prettier.with({
+                filetype = { "css", "scss", "less", "html", "json", "yaml", "markdown", "graphql" },
+              }),
+              null_ls.builtins.formatting.isort.with({ command = "isort-wrapper" }),
+              null_ls.builtins.formatting.stylua,
+              -- TODO: mypy -> python
+              -- TODO: sql -> pgformatter
+              -- TODO: swift -> swiftformat
+            },
+            diagnostics_format = "[#{c}] #{m} (#{s})",
+             -- you can reuse a shared lspconfig on_attach callback here
+            on_attach = function(client)
+                if client.resolved_capabilities.document_formatting then
+                    vim.cmd([[
+                    augroup LspFormatting
+                        autocmd! * <buffer>
+                        autocmd BufWritePre <buffer> lua vim.lsp.buf.formatting_sync()
+                    augroup END
+                    ]])
+                end
+            end,
+          })
+
+
           -- LSP Config Autocomplete Setup
           nvim_lsp.tsserver.setup {
             -- on_attach = on_attach,
             capabilities = capabilities
           }
 
-          local languageServerPath = vim.fn.stdpath("config").."/lua/languageserver"
-          local cmd = {"ngserver", "--stdio", "--tsProbeLocations", languageServerPath , "--ngProbeLocations", languageServerPath}
+          -- local languageServerPath = vim.fn.stdpath("config").."/lua/languageserver"
+          -- local cmd = {"ngserver", "--stdio", "--tsProbeLocations", languageServerPath , "--ngProbeLocations", languageServerPath}
 
           nvim_lsp.angularls.setup{
-              on_attach = on_attach,
+              -- on_attach = on_attach,
               capabilities = capabilities,
-              cmd = cmd,
-              on_new_config = function(new_config, new_root_dir)
-                  new_config.cmd = cmd
-              end,
+              -- cmd = cmd,
+              -- on_new_config = function(new_config, new_root_dir)
+              --     new_config.cmd = cmd
+              -- end,
           }
 
           nvim_lsp.pyright.setup {
@@ -501,17 +564,22 @@ return require('packer').startup({function(use)
             capabilities = capabilities,
             settings = {
               yaml = {
-                schemas = { kubernetes = '/*k8s.yaml' },
+								schemaStore = {
+									url = "https://www.schemastore.org/api/json/catalog.json",
+									enable = true,
+								},
+                schemas = {
+                  ["https://raw.githubusercontent.com/instrumenta/kubernetes-json-schema/master/master-standalone-strict/all.json"] = '/*-k8s.yaml',
+              }
               }
             }
           }
 
-          -- FIXME: Here is something not working
           -- nvim_lsp.efm.setup {
           --   on_attach = on_attach,
           --   capabilities = capabilities
           -- }
-
+          --
           nvim_lsp.jsonls.setup{
             -- on_attach = on_attach,
             capabilities = capabilities,
@@ -549,6 +617,7 @@ return require('packer').startup({function(use)
         })
       end
     }
+
 
   -- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ --
   -- ━━━━━━━━━━━━━━━━━❰ LaTEX ❱━━━━━━━━━━━━━━━━━━━━━━━━ --
@@ -861,13 +930,6 @@ return require('packer').startup({function(use)
   -- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ --
   -- ━━━━━━━━━━━━━━━━━❰ status/bufferline ❱━━━━━━━━━━━━━━━━━━━ --
 
-  --[===[
-  use { -- A neovim tabline plugin.
-		'romgrk/barbar.nvim',
-		config = [[ require('plugins/barbar_nvim') ]]
-	}
-  --]===]
-
 	use {
 		'hoob3rt/lualine.nvim',
 		requires = {'kyazdani42/nvim-web-devicons', opt = true},
@@ -903,32 +965,39 @@ return require('packer').startup({function(use)
     end
 	}
 
-  use {
-    'kdheepak/tabline.nvim',
-    config = function()
-      require'tabline'.setup {
-        -- Defaults configuration options
-        enable = true,
-        options = {
-        -- If lualine is installed tabline will use separators configured in lualine by default.
-        -- These options can be used to override those settings.
-          section_separators = {'', ''},
-          component_separators = {'', ''},
-          max_bufferline_percent = 66, -- set to nil by default, and it uses vim.o.columns * 2/3
-          show_tabs_always = false, -- this shows tabs only when there are more than one tab or if the first tab is named
-          show_all_buffers = false, -- Ony shows visible buffers in sections aka tabs
-          show_devicons = true, -- this shows devicons in buffer section
-          show_bufnr = false, -- this appends [bufnr] to buffer section,
-          show_filename_only = false, -- shows base filename only instead of relative path in filename
-        }
-      }
-      vim.cmd[[
-        set guioptions-=e " Use showtabline in gui vim
-        set sessionoptions+=tabpages,globals " store tabpages and globals in session
-      ]]
-    end,
-    requires = { { 'hoob3rt/lualine.nvim', opt=true }, {'kyazdani42/nvim-web-devicons', opt = true} }
-  }
+  --[===[
+  use { -- A neovim tabline plugin.
+		'romgrk/barbar.nvim',
+		config = [[ require('plugins/barbar_nvim') ]]
+	}
+  --]===]
+
+  -- use {
+  --   'kdheepak/tabline.nvim',
+  --   config = function()
+  --     require'tabline'.setup {
+  --       -- Defaults configuration options
+  --       enable = true,
+  --       options = {
+  --       -- If lualine is installed tabline will use separators configured in lualine by default.
+  --       -- These options can be used to override those settings.
+  --         section_separators = {'', ''},
+  --         component_separators = {'', ''},
+  --         max_bufferline_percent = 66, -- set to nil by default, and it uses vim.o.columns * 2/3
+  --         show_tabs_always = false, -- this shows tabs only when there are more than one tab or if the first tab is named
+  --         show_all_buffers = false, -- Ony shows visible buffers in sections aka tabs
+  --         show_devicons = true, -- this shows devicons in buffer section
+  --         show_bufnr = false, -- this appends [bufnr] to buffer section,
+  --         show_filename_only = true, -- shows base filename only instead of relative path in filename
+  --       }
+  --     }
+  --     vim.cmd[[
+  --       set guioptions-=e " Use showtabline in gui vim
+  --       set sessionoptions+=tabpages,globals " store tabpages and globals in session
+  --     ]]
+  --   end,
+  --   requires = { { 'hoob3rt/lualine.nvim', opt=true }, {'kyazdani42/nvim-web-devicons', opt = true} }
+  -- }
 
 
   -- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ --
@@ -1012,6 +1081,16 @@ return require('packer').startup({function(use)
     'powerman/vim-plugin-AnsiEsc'
   }
 
+  -- use {
+  --   -- Vim Sidebar
+  --   'sidebar-nvim/sidebar.nvim',
+  --   config = function()
+  --     local sidebar = require("sidebar-nvim")
+  --     local opts = {open = true}
+  --     sidebar.setup(opts)
+  --   end
+  -- }
+
   -- ============================================================================ "
   -- ===                                 Unicode.                             === "
   -- ============================================================================ "
@@ -1091,7 +1170,7 @@ return require('packer').startup({function(use)
           --]]
       'rafamadriz/neon',
       config = function()
-        vim.cmd 'colorscheme neon'
+        -- vim.cmd 'colorscheme neon'
       end
     }
 
@@ -1112,6 +1191,12 @@ return require('packer').startup({function(use)
     }
     use {
       'phanviet/vim-monokai-pro'
+    }
+    use {
+      'LunarVim/onedarker.nvim',
+      config = function()
+        vim.cmd 'colorscheme onedarker'
+      end
     }
     use {
       'dracula/vim',
