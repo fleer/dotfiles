@@ -19,13 +19,13 @@ function setup_git() {
 }
 
 function setup_nvim() {
-  # Install ltex language server
+  Install ltex language server
   mkdir -p $HOME/.local/bin
   curl -sL https://github.com/valentjn/ltex-ls/releases/download/15.0.0/ltex-ls-15.0.0-linux-x64.tar.gz | tar xvz -C $HOME/.local;
   ln -s "$HOME/.local/ltex-ls-15.0.0/bin/ltex-cli" $HOME/.local/bin/ltex-cli
   ln -s "$HOME/.local/ltex-ls-15.0.0/bin/ltex-ls" $HOME/.local/bin/ltex-ls
 
-  npm install -g pyright typescript typescript-language-server @angular/language-server @latest@angular/language-service eslint_d prettier neovim tree-sitter tree-sitter-cli vscode-langservers-extracted;
+  npm install -g pyright typescript typescript-language-server @angular/language-server @angular/language-service eslint_d prettier neovim tree-sitter tree-sitter-cli vscode-langservers-extracted;
   npm install -g yarn ;
   npm install -g dockerfile-language-server-nodejs;
   yarn global add yaml-language-server;
@@ -56,7 +56,6 @@ function setup_utils() {
   # oh-my-zsh
   # [ ! -d "~/.oh-my-zsh/" ] && sh -c "$(wget -O- https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh)";
   # [ ! -f "~/.zshrc.pre-oh-my-zsh" ] && mv ~/.zshrc.pre-oh-my-zsh ~/.zshrc;
-  >>>> 0fced1750593b81accb8b5099b708224517c68a6
   # Powerlin10k
   # [ ! -d "${ZSH_CUSTOM:-$HOME/.oh-my-zsh/custom}/themes/powerlevel10k" ] && git clone --depth=1 https://github.com/romkatv/powerlevel10k.git ${ZSH_CUSTOM:-$HOME/.oh-my-zsh/custom}/themes/powerlevel10k
   # syntax highlighting
