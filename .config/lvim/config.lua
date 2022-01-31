@@ -158,6 +158,10 @@ lvim.builtin.treesitter.highlight.enabled = true
 lvim.plugins = {
     {"folke/tokyonight.nvim"},
 
+    { -- repeat plugin maps with "."
+      'tpope/vim-repeat'
+    },
+
     {
       'pwntester/octo.nvim',
       config = function()

@@ -13,9 +13,6 @@ alias ls="ls -FHG"
 # Set date and time
 alias sdate="sudo date -s '$(wget -qSO- --max-redirect=0 google.com 2>&1 | grep Date: | cut -d' ' -f5-8)Z'"
 
-# display images in terminal
-alias icat="kitty +kitten icat"
-
 # For git config
 alias config='/usr/bin/git --git-dir=$HOME/.cfg/ --work-tree=$HOME'
 
