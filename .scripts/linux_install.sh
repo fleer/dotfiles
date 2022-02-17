@@ -1,5 +1,5 @@
 sudo apt update && sudo apt upgrade -q -y ;
-sudo apt install -q -y  ranger zsh git tmux curl wget ;
+sudo apt install -q -y  ranger zsh git tmux curl wget shellcheck;
 
 # Github CLI
 curl -fsSL https://cli.github.com/packages/githubcli-archive-keyring.gpg | sudo dd of=/usr/share/keyrings/githubcli-archive-keyring.gpg
@@ -20,12 +20,14 @@ sudo apt install -q -y  rustc python3 python3-dev ;
 
 # Install go
 # Export path to check
-if [ -f "/usr/local/go/bin/go" ] ; then
-  echo "Go already installed"
-else
+
+which go &> /dev/null
+if [[ "$?" == 1 ]]; then
   wget https://golang.org/dl/go1.17.3.linux-amd64.tar.gz ;
   sudo tar -xvf go1.17.3.linux-amd64.tar.gz ;
   sudo mv go /usr/local ;
+else
+  echo "Go already installed"
 fi
 
 # Requirements for installing R && R language server

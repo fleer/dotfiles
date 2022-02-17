@@ -19,19 +19,54 @@ function setup_git() {
 }
 
 function setup_nvim() {
-  Install ltex language server
+  # Install ltex language server
   mkdir -p $HOME/.local/bin
   curl -sL https://github.com/valentjn/ltex-ls/releases/download/15.0.0/ltex-ls-15.0.0-linux-x64.tar.gz | tar xvz -C $HOME/.local;
   ln -s "$HOME/.local/ltex-ls-15.0.0/bin/ltex-cli" $HOME/.local/bin/ltex-cli
   ln -s "$HOME/.local/ltex-ls-15.0.0/bin/ltex-ls" $HOME/.local/bin/ltex-ls
 
   npm install -g pyright typescript typescript-language-server @angular/language-server @angular/language-service eslint_d prettier neovim tree-sitter tree-sitter-cli vscode-langservers-extracted;
+  npm install -g sql-language-server;
+  npm install -g fixjson
+  npm install -g shfmt;
   npm install -g yarn ;
+  # Markdown
+  npm install -g write-good;
   npm install -g dockerfile-language-server-nodejs;
   yarn global add yaml-language-server;
-  Rscript -e 'install.packages("languageserver")';
-  # efm language server
-  go install github.com/mattn/efm-langserver@latest
+
+  which go &> /dev/null
+  if [[ "$?" == 1 ]]; then
+    printf "\t\033[41mPlease install go\033[0m"
+  else
+    # efm language server
+    # go install github.com/mattn/efm-langserver@latest
+    go install mvdan.cc/sh/v3/cmd/shfmt@latest
+  fi
+
+  which Rscript &> /dev/null
+  if [[ "$?" == 1 ]]; then
+    printf "\t\033[41mPlease install R\033[0m"
+  else
+    Rscript -e 'install.packages("languageserver")';
+  fi
+
+  which cargo &> /dev/null
+  if [[ "$?" == 1 ]]; then
+    printf "\t\033[41mPlease install rust\033[0m"
+  else
+    cargo install stylua
+  fi
+
+  ###############################################
+  ##                   python packages         ##
+  ###############################################
+  which pip &> /dev/null
+  if [[ "$?" == 1 ]]; then
+    printf "\t\033[41mPlease install python and pip\033[0m"
+  else
+    pip install flake8 pyright pytest pynvim pipenv black isort flake8-docstrings pipenv
+  fi
 }
 
 function setup_utils() {
@@ -71,10 +106,6 @@ function setup_utils() {
   ###############################################
   [ ! -d "~/.config/ranger/plugins/ranger_devicons" ] && git clone https://github.com/alexanderjeurissen/ranger_devicons ~/.config/ranger/plugins/ranger_devicons && echo "default_linemode devicons" >> $HOME/.config/ranger/rc.conf
 
-  ###############################################
-  ##                   python packages         ##
-  ###############################################
-  pip install flake8 pyright pytest pynvim pipenv
 }
 
 setup_git;

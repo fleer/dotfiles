@@ -1,0 +1,47 @@
+#!/bin/bash
+cd ./backend-app
+pipenv run python -m black .
+pipenv run python -m flake8 --docstring-convention google . &&
+DB_TEST='' pipenv run python -m pytest tests --doctest-modules --doctest-modules --cov=db_fetcher
+
+
+cd ..
+STAGED_FILES=$(git diff --cached --name-only --diff-filter=ACM | grep ".ts\{0,1\}$")
+
+if [[ "$STAGED_FILES" = "" ]]; then
+  exit 0
+fi
+
+PASS=true
+
+printf "\nValidating Typescript:\n"
+
+# Check for eslint
+which eslint_d &> /dev/null
+if [[ "$?" == 1 ]]; then
+  printf "\t\033[41mPlease install ESlint_d\033[0m"
+  exit 1
+fi
+
+for FILE in $STAGED_FILES
+do
+  eslint_d "$FILE"
+
+  if [[ "$?" == 0 ]]; then
+    printf "\t\033[32mESLint Passed: $FILE\033[0m"
+  else
+    printf "\t\033[41mESLint Failed: $FILE\033[0m"
+    PASS=false
+  fi
+done
+
+printf "\nTypescript validation completed!\n"
+
+if ! $PASS; then
+  printf "\033[41mCOMMIT FAILED:\033[0m Your commit contains files that should pass ESLint but do not. Please fix the ESLint errors and try again.\n"
+  exit 1
+else
+  printf "\033[42mCOMMIT SUCCEEDED\033[0m\n"
+fi
+
+exit $?
