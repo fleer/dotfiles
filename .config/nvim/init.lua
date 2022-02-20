@@ -162,6 +162,11 @@ map('', '<leader>q', '<cmd>call setqflist([])<cr>')
 
 -- Command for formating json
 api.nvim_command(':command JSONFORMAT %!python -m json.tool')
+
+-- Create nice PDF from Markdown using eisvogel template
+-- https://github.com/Wandmalfarbe/pandoc-latex-template
+api.nvim_command(':command Md2pdf !pandoc % -o %:r.pdf --from markdown --template eisvogel --listings')
+
 -- api.nvim_commant(':command languageserver_capabilities :lua print(vim.inspect(vim.lsp.buf_get_clients()[1].resolved_capabilities))')
 
 
