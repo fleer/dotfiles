@@ -60,18 +60,19 @@ function M.setup(opts)
   nls.setup {
     -- debug = true,
     debounce = 150,
-    save_after_format = true,
+    save_after_format = false,
     sources = sources,
-    on_attach = function(client)
-        if client.resolved_capabilities.document_formatting then
-            vim.cmd([[
-            augroup LspFormatting
-                autocmd! * <buffer>
-                autocmd BufWritePre <buffer> lua vim.lsp.buf.formatting_sync()
-            augroup END
-            ]])
-        end
-    end,
+    on_attach = opts.on_attach
+    -- on_attach = function(client)
+    --     if client.resolved_capabilities.document_formatting then
+    --         vim.cmd([[
+    --         augroup LspFormatting
+    --             autocmd! * <buffer>
+    --             autocmd BufWritePre <buffer> lua vim.lsp.buf.formatting_sync()
+    --         augroup END
+    --         ]])
+    --     end
+    -- end,
     -- root_dir = nls_utils.root_pattern ".git",
   }
 end

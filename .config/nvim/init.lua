@@ -366,12 +366,12 @@ return require('packer').startup({function(use)
           -- General Purpose langserver (alternative to efm)
           'jose-elias-alvarez/null-ls.nvim',
           -- LSP Progress
-          {
-            "j-hui/fidget.nvim",
-            config = function()
-              require("fidget").setup {}
-            end,
-          },
+          -- {
+          --   "j-hui/fidget.nvim",
+          --   config = function()
+          --     require("fidget").setup {}
+          --   end,
+          -- },
         },
         config = function()
 
@@ -422,9 +422,9 @@ return require('packer').startup({function(use)
                 -- require'snippy'.expand_snippet(args.body) -- For `snippy` users.
               end,
             },
-            formatting = {
-              format = lspkind.cmp_format(),
-            },
+            -- formatting = {
+            --   format = lspkind.cmp_format(),
+            -- },
             mapping = {
                 ['<C-p>'] = cmp.mapping.select_prev_item(),
                 ['<C-n>'] = cmp.mapping.select_next_item(),
@@ -485,6 +485,32 @@ return require('packer').startup({function(use)
           -- Setup lspconfig.
           local capabilities = require('cmp_nvim_lsp').update_capabilities(vim.lsp.protocol.make_client_capabilities())
 
+          local function on_attach(client, bufnr)
+            -- Enable completion triggered by <C-X><C-O>
+            -- See `:help omnifunc` and `:help ins-completion` for more information.
+            vim.api.nvim_buf_set_option(bufnr, "omnifunc", "v:lua.vim.lsp.omnifunc")
+
+            -- Use LSP as the handler for formatexpr.
+            -- See `:help formatexpr` for more information.
+            vim.api.nvim_buf_set_option(0, "formatexpr", "v:lua.vim.lsp.formatexpr()")
+
+            -- Configure key mappings
+            -- require("config.lsp.keymaps").setup(client, bufnr)
+
+            -- Configure highlighting
+            require("config.lsp.highlighter").setup(client)
+
+            -- Configure formatting
+            require("config.lsp.null-ls.formatters").setup(client, bufnr)
+          end
+
+          local opts = {
+            on_attach = on_attach,
+            capabilities = capabilities,
+            flags = {
+              debounce_text_changes = 150,
+            },
+          }
 
           -- null-ls
           require("config.lsp.null-ls").setup(opts)
@@ -572,7 +598,11 @@ return require('packer').startup({function(use)
           })
 
           nvim_lsp.pyright.setup {
-            -- on_attach = on_attach,
+            on_attach = function(client)
+                -- Resolve null-ls eslint formating conflict
+                client.resolved_capabilities.document_formatting = false
+                client.resolved_capabilities.document_range_formatting = false
+              end,
             capabilities = capabilities
             -- before_init = function(client)
             --     client.config.settings.python.pythonPath = get_python_path(client.config.root_dir)
@@ -960,40 +990,50 @@ return require('packer').startup({function(use)
   -- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ --
   -- ━━━━━━━━━━━━━━━━━❰ status/bufferline ❱━━━━━━━━━━━━━━━━━━━ --
 
-	use {
-		'hoob3rt/lualine.nvim',
-		requires = {'kyazdani42/nvim-web-devicons', opt = true},
-		config = function()
-      require'lualine'.setup {
-        options = {
-          icons_enabled = true,
-          theme = 'auto',
-          component_separators = { left = '', right = ''},
-          section_separators = { left = '', right = ''},
-          disabled_filetypes = {},
-          always_divide_middle = true,
-        },
-        sections = {
-          lualine_a = {'mode'},
-          lualine_b = {'branch', 'diff', 'diagnostics'},
-          lualine_c = {'filename'},
-          lualine_x = {'encoding', 'fileformat', 'filetype'},
-          lualine_y = {'progress'},
-          lualine_z = {'location'}
-        },
-        inactive_sections = {
-          lualine_a = {},
-          lualine_b = {},
-          lualine_c = {'filename'},
-          lualine_x = {'location'},
-          lualine_y = {},
-          lualine_z = {}
-        },
-        tabline = {},
-        extensions = {}
-      }
-    end
-	}
+
+  -- Status line
+  use {
+    "nvim-lualine/lualine.nvim",
+    after = "nvim-treesitter",
+    config = function()
+      require("config.lualine").setup()
+    end,
+    wants = "nvim-web-devicons",
+  }
+	-- use {
+	-- 	'hoob3rt/lualine.nvim',
+	-- 	requires = {'kyazdani42/nvim-web-devicons', opt = true},
+	-- 	config = function()
+      -- require'lualine'.setup {
+        -- options = {
+          -- icons_enabled = true,
+          -- theme = 'auto',
+          -- component_separators = { left = '', right = ''},
+          -- section_separators = { left = '', right = ''},
+          -- disabled_filetypes = {},
+          -- always_divide_middle = true,
+        -- },
+        -- sections = {
+          -- lualine_a = {'mode'},
+          -- lualine_b = {'branch', 'diff', 'diagnostics'},
+          -- lualine_c = {'filename'},
+          -- lualine_x = {'encoding', 'fileformat', 'filetype'},
+          -- lualine_y = {'progress'},
+          -- lualine_z = {'location'}
+        -- },
+        -- inactive_sections = {
+          -- lualine_a = {},
+          -- lualine_b = {},
+          -- lualine_c = {'filename'},
+          -- lualine_x = {'location'},
+          -- lualine_y = {},
+          -- lualine_z = {}
+        -- },
+        -- tabline = {},
+        -- extensions = {}
+      -- }
+    -- end
+	-- }
 
   --[===[
   use { -- A neovim tabline plugin.
