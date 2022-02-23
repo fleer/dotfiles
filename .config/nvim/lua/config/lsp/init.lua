@@ -3,9 +3,40 @@ local M = {}
 local servers = {
   gopls = {},
   html = {},
-  jsonls = {},
+  jsonls = {
+    settings = {
+      json = {
+        schemas = require("schemastore").json.schemas(),
+      },
+    },
+  },
+  yamlls = {
+    settings = {
+      yaml = {
+        schemaStore = {
+          url = "https://www.schemastore.org/api/json/catalog.json",
+          enable = true,
+        },
+        schemas = {
+          ["https://raw.githubusercontent.com/instrumenta/kubernetes-json-schema/master/master-standalone-strict/all.json"] = '/*-k8s.yaml',
+      }
+      }
+    }
+  },
   pyright = {},
-  rust_analyzer = {},
+  dockerls = {},
+  -- r_language_server = {},
+  -- rust_analyzer = {
+  --   settings = {
+  --     ["rust-analyzer"] = {
+  --       cargo = { allFeatures = true },
+  --       checkOnSave = {
+  --         command = "clippy",
+  --         extraArgs = { "--no-deps" },
+  --       },
+  --     },
+  --   },
+  -- },
   sumneko_lua = {
     settings = {
       Lua = {
@@ -30,6 +61,7 @@ local servers = {
     },
   },
   tsserver = {},
+  angularls = {},
   vimls = {},
 }
 
@@ -51,16 +83,24 @@ local function on_attach(client, bufnr)
   vim.api.nvim_buf_set_option(0, "formatexpr", "v:lua.vim.lsp.formatexpr()")
 
   -- Configure key mappings
+  -- TODO: Implement: https://github.com/alpha2phi/neovim-for-beginner
   -- require("config.lsp.keymaps").setup(client, bufnr)
 
   -- Configure highlighting
-  require("config.lsp.highlighter").setup(client)
+  -- require("config.lsp.highlighter").setup(client)
 
   -- Configure formatting
   require("config.lsp.null-ls.formatters").setup(client, bufnr)
+
+  -- Configure for Typescript
+  if client.name == "tsserver" then
+    require("config.lsp.ts-utils").setup(client)
+  end
 end
 
 local capabilities = vim.lsp.protocol.make_client_capabilities()
+capabilities.textDocument.completion.completionItem.snippetSupport = true
+
 if PLUGINS.nvim_cmp.enabled then
   capabilities = require("cmp_nvim_lsp").update_capabilities(capabilities) -- for nvim-cmp
 end

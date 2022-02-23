@@ -24,8 +24,10 @@ local sources = {
   b.formatting.eslint_d,
   b.formatting.shfmt,
   b.formatting.fixjson,
+  -- b.formatting.black.with { extra_args = { "--fast" } },
   b.formatting.black.with { extra_args = { "--fast" } },
   b.formatting.isort,
+  -- b.formatting.ngnix_beautifier,
   with_root_file(b.formatting.stylua, "stylua.toml"),
 
   -- diagnostics
@@ -35,6 +37,8 @@ local sources = {
   b.diagnostics.eslint_d,
   b.diagnostics.flake8,
   b.diagnostics.tsc,
+  b.diagnostics.mypy,
+
   -- with_root_file(b.diagnostics.selene, "selene.toml"),
   -- with_diagnostics_code(b.diagnostics.shellcheck),
   b.diagnostics.shellcheck.with({ filetypes = { "sh", "zsh" } }),
