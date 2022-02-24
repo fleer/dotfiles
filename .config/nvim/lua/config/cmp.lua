@@ -39,6 +39,12 @@ function M.setup()
   local luasnip = require "luasnip"
   local cmp = require "cmp"
 
+  require "cmp_nvim_lsp"
+  require "cmp_buffer"
+  require "cmp_nvim_lsp"
+  require "cmp_nvim_lua"
+  require "cmp_calc"
+
   cmp.setup {
     completion = { completeopt = "menu,menuone,noinsert", keyword_length = 1 },
     experimental = { native_menu = false, ghost_text = false },
@@ -120,7 +126,7 @@ function M.setup()
       { name = "nvim_lsp_signature_help" },
       -- { name = "spell" },
       -- { name = "emoji" },
-      -- { name = "calc" },
+      { name = "calc" },
     },
     documentation = {
       border = { "╭", "─", "╮", "│", "╯", "─", "╰", "│" },

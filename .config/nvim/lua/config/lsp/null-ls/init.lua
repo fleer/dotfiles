@@ -24,7 +24,6 @@ local sources = {
   b.formatting.eslint_d,
   b.formatting.shfmt,
   b.formatting.fixjson,
-  -- b.formatting.black.with { extra_args = { "--fast" } },
   b.formatting.black.with { extra_args = { "--fast" } },
   b.formatting.isort,
   -- b.formatting.ngnix_beautifier,
@@ -66,7 +65,7 @@ function M.setup(opts)
     debounce = 150,
     save_after_format = false,
     sources = sources,
-    on_attach = opts.on_attach
+    on_attach = opts.on_attach,
     -- on_attach = function(client)
     --     if client.resolved_capabilities.document_formatting then
     --         vim.cmd([[
@@ -77,7 +76,7 @@ function M.setup(opts)
     --         ]])
     --     end
     -- end,
-    -- root_dir = nls_utils.root_pattern ".git",
+    -- root_dir = nls_utils.root_pattern(".null-ls-root",".git"),
   }
 end
 

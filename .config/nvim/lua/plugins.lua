@@ -144,6 +144,7 @@ function M.setup()
 
   ---- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ --
   ---- ━━━━━━━━━━━━━━━━━━━━━━━━━━❰ LSP & Tree Sitter❱━━━ --
+  --TODO: Outsource to own config file
     use {
         'nvim-treesitter/nvim-treesitter',
         -- requires = {
@@ -202,11 +203,11 @@ function M.setup()
       end,
       wants = { "LuaSnip", "nvim-autopairs" },
       requires = {
-        "hrsh7th/cmp-nvim-lsp",
-        "hrsh7th/cmp-path",
-        "hrsh7th/cmp-buffer",
-        "hrsh7th/cmp-calc",
-        "hrsh7th/cmp-nvim-lua",
+      { "hrsh7th/cmp-buffer", module = "cmp_buffer" },
+      { "hrsh7th/cmp-path", module = "cmp_path" },
+      { "hrsh7th/cmp-nvim-lsp", module = "cmp_nvim_lsp" },
+      { "hrsh7th/cmp-nvim-lua", module = "cmp_nvim_lua" },
+      { "hrsh7th/cmp-calc", module = "cmp_calc" },
         "ray-x/cmp-treesitter",
         "hrsh7th/cmp-cmdline",
         "saadparwaiz1/cmp_luasnip",
@@ -292,33 +293,16 @@ function M.setup()
       }
     end
 
-    --use {
-    --  'ray-x/navigator.lua',
-    --  requires = {'ray-x/guihua.lua',
-				--'nvim-treesitter/nvim-treesitter',
-				--'nvim-treesitter/nvim-treesitter-refactor',
-				--run = 'cd lua/fzy && make'},
-    --  config = function()
-    --    require'navigator'.setup({
-    --      width = 0.75, -- max width ratio (number of cols for the floating window) / (window width)
-    --      height = 0.3, -- max list window height, 0.3 by default
-    --      preview_height = 0.35, -- max height of preview windows
-    --      border = {"╭", "─", "╮", "│", "╯", "─", "╰", "│"}, -- border style, can be one of 'none', 'single', 'double',
-    --                                                         -- 'shadow', or a list of chars which defines the border
-    --      icons = {
-    --        diagnostic_info = [[⚡]],
-    --        diagnostic_hint = [[⚠]],
-    --      },
-					--default_mapping = true,  -- set to false if you will remap every key
-    --      keymaps = {
-						---- {key = "gK", func = "declaration()"}, -- a list of key maps
-						--{key = "gs", func = "require('navigator.treesitter').buf_ts()"}
-					--}, -- a list of key maps
-    --    })
-    --  end
-    --}
-
-
+    -- lspsaga.nvim
+    -- https://github.com/glepnir/lspsaga.nvim
+    -- TODO: Define keymaps
+    use {
+      "tami5/lspsaga.nvim",
+      cmd = { "Lspsaga" },
+      config = function()
+        require("lspsaga").setup {}
+      end,
+    }
   ---- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ --
   ---- ━━━━━━━━━━━━━━━━━❰ LaTEX ❱━━━━━━━━━━━━━━━━━━━━━━━━ --
     --use {
@@ -700,6 +684,7 @@ function M.setup()
     end
   }
 
+  -- TODO: Replace by neogen
   use {
     'kkoomen/vim-doge',
     run = ':call doge#install()',
@@ -742,24 +727,24 @@ function M.setup()
   ---- ============================================================================ "
   ---- ===                                 Unicode.                             === "
   ---- ============================================================================ "
-    use {
-      'chrisbra/unicode.vim',
-      config = function()
-        vim.g.Unicode_ShowPreviewWindow = 1
-        vim.api.nvim_set_keymap(
-            'n',
-            'ga',
-            '<Plug>(UnicodeGA)',
-            {noremap = true, silent = true}
-        )
-        vim.api.nvim_set_keymap(
-            'n',
-            '<leader>fu',
-            '<Plug>(UnicodeFuzzy)',
-            {noremap = true, silent = true}
-        )
-      end
-    }
+    -- use {
+    --   'chrisbra/unicode.vim',
+    --   config = function()
+    --     vim.g.Unicode_ShowPreviewWindow = 1
+    --     vim.api.nvim_set_keymap(
+    --         'n',
+    --         'ga',
+    --         '<Plug>(UnicodeGA)',
+    --         {noremap = true, silent = true}
+    --     )
+    --     vim.api.nvim_set_keymap(
+    --         'n',
+    --         '<leader>fu',
+    --         '<Plug>(UnicodeFuzzy)',
+    --         {noremap = true, silent = true}
+    --     )
+    --   end
+    -- }
 
 
   -- ============================================================================ "

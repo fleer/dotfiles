@@ -25,15 +25,17 @@ function setup_nvim() {
   ln -s "$HOME/.local/ltex-ls-15.0.0/bin/ltex-cli" $HOME/.local/bin/ltex-cli
   ln -s "$HOME/.local/ltex-ls-15.0.0/bin/ltex-ls" $HOME/.local/bin/ltex-ls
 
-  npm install -g pyright typescript typescript-language-server @angular/language-server @angular/language-service eslint_d prettier neovim tree-sitter tree-sitter-cli vscode-langservers-extracted;
-  npm install -g sql-language-server;
+  # npm install -g pyright typescript typescript-language-server @angular/language-server @angular/language-service eslint_d prettier neovim tree-sitter tree-sitter-cli vscode-langservers-extracted
+  npm install -g eslint_d prettier neovim
+  # npm install -g sql-language-server;
+  npm install -g nginxbeautifier
   npm install -g fixjson
   npm install -g shfmt;
   npm install -g yarn ;
   # Markdown
   npm install -g write-good;
-  npm install -g dockerfile-language-server-nodejs;
-  yarn global add yaml-language-server;
+  # npm install -g dockerfile-language-server-nodejs;
+  # yarn global add yaml-language-server;
 
   which go &> /dev/null
   if [[ "$?" == 1 ]]; then
