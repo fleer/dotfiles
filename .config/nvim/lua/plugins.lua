@@ -63,10 +63,28 @@ function M.setup()
 			'nathom/filetype.nvim'
 		}
 
+    use { "nvim-lua/plenary.nvim", module = "plenary" }
+
+    use { -- lua `fork` of vim-web-devicons for neovim
+          'kyazdani42/nvim-web-devicons',
+          config = function() require('nvim-web-devicons') end
+        }
+
+    -- Notification
+    use {
+      "rcarriga/nvim-notify",
+      event = "VimEnter",
+      config = function()
+        vim.notify = require "notify"
+      end,
+    }
 
     use { -- repeat plugin maps with "."
       'tpope/vim-repeat'
     }
+
+    -- Better Netrw
+    use { "tpope/vim-vinegar" }
 
     -- use { -- Indent Guides
     --   'lukas-reineke/indent-blankline.nvim',
@@ -83,49 +101,24 @@ function M.setup()
     use { --Toggle terminal with ctrl-t
       "akinsho/toggleterm.nvim",
       config = function()
-        require('toggleterm').setup{
-          -- size can be a number or function which is passed the current terminal
-          -- size = 20 | function(term)
-          --   if term.direction == "horizontal" then
-          --     return 15
-          --   elseif term.direction == "vertical" then
-          --     return vim.o.columns * 0.4
-          --   end
-          -- end,
-          open_mapping = [[<c-t>]],
-          -- hide_numbers = true, -- hide the number column in toggleterm buffers
-          -- shade_filetypes = {},
-          shade_terminals = true,
-          -- shading_factor = '<number>', -- the degree by which to darken to terminal colour, default: 1 for dark backgrounds, 3 for light
-          -- start_in_insert = true,
-          -- insert_mappings = true, -- whether or not the open mapping applies in insert mode
-          -- persist_size = true,
-          -- direction = 'vertical' | 'horizontal' | 'window' | 'float',
-          direction = 'float',
-          -- close_on_exit = true, -- close the terminal window when the process exits
-          -- shell = vim.o.shell, -- change the default shell
-          -- This field is only relevant if direction is set to 'float'
-          float_opts = {
-            -- The border key is *almost* the same as 'nvim_open_win'
-            -- see :h nvim_open_win for details on borders however
-            -- the 'curved' border is a custom border type
-            -- not natively supported but implemented in this plugin.
-            -- border = 'single' | 'double' | 'shadow' | 'curved' | ... other options supported by win open
-            border = 'curved',
-            -- width = <value>,
-            -- height = <value>,
-            winblend = 3,
-            -- highlights = {
-            --   border = "Normal",
-            --   background = "Normal",
-          }
-        }
+        require('config.toggleterm').setup()
       end
+    }
+
+
+    -- WhichKey
+    use {
+      "folke/which-key.nvim",
+      event = "VimEnter",
+      config = function()
+        require("config.whichkey").setup()
+      end,
     }
 
     use {
       'folke/todo-comments.nvim',
-      requires = "nvim-lua/plenary.nvim",
+      wants = "plenary.nvim",
+      requires = { "nvim-lua/plenary.nvim" },
       config = function()
         require("todo-comments").setup {
         -- your configuration comes here
@@ -142,57 +135,135 @@ function M.setup()
       end
     }
 
+    ---- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ --
+    ---- ━━━━━━━━━━━━━━━━━❰ Editing ❱━━━━━━━━━━━━━━━━━━━━━ --
+
+    -- Better Comment
+    use {
+      "numToStr/Comment.nvim",
+      keys = { "gc", "gcc", "gbc" },
+      config = function()
+        require("config.comment").setup()
+      end,
+    }
+
+    -- use {
+    --   -- Use gcc to comment out a line (takes a count),
+    --   -- gc to comment out the target of a motion (for example,
+    --   -- gcap to comment out a paragraph), gc in visual mode to comment out the selection,
+    --   -- and gc in operator pending mode to target a comment.
+    --   'tpope/vim-commentary'
+    -- }
+
+    use {
+      --[[
+      Surround.vim is all about 'surroundings': parentheses, brackets, quotes, XML tags, and more.
+      The plugin provides mappings to easily delete, change and add such surroundings in pairs.
+      It's easiest to explain with examples. Press cs"' inside
+       Hello world!"
+      to change it to
+       'Hello world!'
+      Now press cs'<q> to change it to
+       <q>Hello world!</q>
+      ]]--
+      'tpope/vim-surround', event = "InsertEnter"
+    }
+
+    use {
+      -- Vim plugin that provides additional text objects
+      -- To change the text in the next pair of parentheses, use the cin) command
+      'wellle/targets.vim', event = "CursorMoved"
+    }
+
+    use {
+      --[[
+        Usage example for the base features
+        <cursor>Lorem ipsum dolor sit amet.
+        Type <Leader><Leader>w(<Plug>(easymotion-w)) to trigger the word motion w.
+        When the motion is triggered, the text is updated (no braces are actually
+        added, the text is highlighted in red by default):
+
+        <cursor>Lorem {a}psum {b}olor {c}it {d}met.
+        Press c to jump to the beginning of the word 'sit\:
+
+        Lorem ipsum dolor <cursor>sit amet.
+        Similarly, if you're looking for an 'o', you can use the f motion. Type
+        <Leader><Leader>fo, and all 'o' characters are highlighted:
+
+        <cursor>L{a}rem ipsum d{b}l{c}r sit amet.
+        Press b to jump to the second 'o':
+
+        Lorem ipsum d<cursor>olor sit amet.
+      --]]
+      'easymotion/vim-easymotion'
+    }
+    use { "andymass/vim-matchup", event = "CursorMoved" }
+
+    use {
+      -- Quick navigation through quickfix list
+      'tpope/vim-unimpaired'
+    }
+
+    use {
+      -- Multi Cursor
+      'mg979/vim-visual-multi'
+    }
+
+     use {
+       -- An always-on highlight for a unique character in every word on a line to help you use f, F and family.
+       'unblevable/quick-scope',
+       config = function()
+         -- Trigger a highlight in the appropriate direction only when pressing these keys:
+         vim.g.qs_highlight_on_keys = {'f', 'F', 't', 'T'}
+       end
+     }
+
+    -- Buffer
+    use { "kazhala/close-buffers.nvim", cmd = { "BDelete", "BWipeout" } }
+
   ---- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ --
   ---- ━━━━━━━━━━━━━━━━━━━━━━━━━━❰ LSP & Tree Sitter❱━━━ --
-  --TODO: Outsource to own config file
+  --
     use {
         'nvim-treesitter/nvim-treesitter',
-        -- requires = {
-        --   'p00f/nvim-ts-rainbow'
-        -- },
+        opt = true,
+        event = "BufRead",
         run = ':TSUpdate',
         config = function()
-          require'nvim-treesitter.configs'.setup {
-            highlight = {
-              enable = true,
-              disable = {},
-            },
-            -- Section for nvim-ts-rainbow
-            -- rainbow = {
-            --   enable = true,
-            --   -- disable = { "jsx", "cpp" }, list of languages you want to disable the plugin for
-            --   extended_mode = true, -- Also highlight non-bracket delimiters like html tags, boolean or table: lang -> boolean
-            --   max_file_lines = nil, -- Do not enable for files with more than n lines, int
-            --   -- colors = {}, -- table of hex strings
-            --   -- termcolors = {} -- table of colour name strings
-            -- },
-            indent = {
-              enable = false,
-              disable = {},
-            },
-            ensure_installed = {
-              "tsx",
-              "toml",
-              "php",
-              "json",
-              "yaml",
-              "html",
-              "python",
-              "dockerfile",
-              "r",
-              "bash",
-              "regex",
-              "vim",
-              "bibtex",
-              "latex",
-              "lua"
-            },
-          }
+          require'config.treesitter'.setup()
+        end,
 
-          local parser_config = require "nvim-treesitter.parsers".get_parser_configs()
-          parser_config.tsx.used_by = { "javascript", "typescript.tsx" }
-        end
-    }
+      requires = {
+        { "nvim-treesitter/nvim-treesitter-textobjects" },
+        "windwp/nvim-ts-autotag",
+        -- TODO: Activate
+        --   'p00f/nvim-ts-rainbow'
+        "JoosepAlviste/nvim-ts-context-commentstring",
+        },
+      }
+
+    -- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ --
+    -- ━━━━━━━━━━━━━━━━━❰ telescope ❱━━━━━━━━━━━━━━━━━━━ --
+
+    use { -- Find, Filter, Preview, Pick. All lua, all the time.
+        'nvim-telescope/telescope.nvim',
+          opt = true,
+          config = function()
+            require("config.telescope").setup()
+          end,
+          cmd = { "Telescope" },
+          module = { "telescope", "telescope.builtin" },
+          wants = {
+            "plenary.nvim",
+            "popup.nvim",
+            "telescope-fzf-native.nvim",
+          },
+          requires = {
+            {'nvim-lua/popup.nvim'},
+            {'nvim-lua/plenary.nvim'},
+            {'nvim-telescope/telescope-fzf-native.nvim', run = 'make'} -- FZF sorter for telescope written in c
+          },
+        }
 
     use {
       "hrsh7th/nvim-cmp",
@@ -203,16 +274,16 @@ function M.setup()
       end,
       wants = { "LuaSnip", "nvim-autopairs" },
       requires = {
-      { "hrsh7th/cmp-buffer", module = "cmp_buffer" },
-      { "hrsh7th/cmp-path", module = "cmp_path" },
-      { "hrsh7th/cmp-nvim-lsp", module = "cmp_nvim_lsp" },
-      { "hrsh7th/cmp-nvim-lua", module = "cmp_nvim_lua" },
-      { "hrsh7th/cmp-calc", module = "cmp_calc" },
+        "hrsh7th/cmp-buffer",
+        "hrsh7th/cmp-path",
+        "hrsh7th/cmp-nvim-lua",
         "ray-x/cmp-treesitter",
         "hrsh7th/cmp-cmdline",
         "saadparwaiz1/cmp_luasnip",
+        "hrsh7th/cmp-nvim-lsp",
         "hrsh7th/cmp-nvim-lsp-signature-help",
         -- "onsails/lspkind-nvim",
+        -- "hrsh7th/cmp-calc",
         -- "f3fora/cmp-spell",
         -- "hrsh7th/cmp-emoji",
         {
@@ -224,7 +295,6 @@ function M.setup()
         },
         "rafamadriz/friendly-snippets",
       },
-      disable = not PLUGINS.nvim_cmp.enabled,
     }
 
 		-- Auto pairs
@@ -256,42 +326,40 @@ function M.setup()
     }
 
     -- LSP
-    if PLUGINS.nvim_cmp.enabled then
-      use {
-        "neovim/nvim-lspconfig",
-        opt = true,
-        -- event = "VimEnter",
-        event = { "BufReadPre" },
-        -- wants = { "nvim-lsp-installer", "lsp_signature.nvim", "cmp-nvim-lsp" },
-        wants = {
-          "nvim-lsp-installer",
-          "cmp-nvim-lsp",
-          "lua-dev.nvim",
-          "vim-illuminate",
-          "null-ls.nvim",
-          "schemastore.nvim",
-          "nvim-lsp-ts-utils",
+    use {
+      "neovim/nvim-lspconfig",
+      opt = true,
+      -- event = "VimEnter",
+      event = { "BufReadPre" },
+      -- wants = { "nvim-lsp-installer", "lsp_signature.nvim", "cmp-nvim-lsp" },
+      wants = {
+        "nvim-lsp-installer",
+        "cmp-nvim-lsp",
+        "lua-dev.nvim",
+        "vim-illuminate",
+        "null-ls.nvim",
+        "schemastore.nvim",
+        "nvim-lsp-ts-utils",
+      },
+      config = function()
+        require("config.lsp").setup()
+      end,
+      requires = {
+        "williamboman/nvim-lsp-installer",
+        "folke/lua-dev.nvim",
+        "RRethy/vim-illuminate",
+        "jose-elias-alvarez/null-ls.nvim",
+        {
+          "j-hui/fidget.nvim",
+          config = function()
+            require("fidget").setup {}
+          end,
         },
-        config = function()
-          require("config.lsp").setup()
-        end,
-        requires = {
-          "williamboman/nvim-lsp-installer",
-          "folke/lua-dev.nvim",
-          "RRethy/vim-illuminate",
-          "jose-elias-alvarez/null-ls.nvim",
-          -- {
-          --   "j-hui/fidget.nvim",
-          --   config = function()
-          --     require("fidget").setup {}
-          --   end,
-          -- },
-          "b0o/schemastore.nvim",
-          "jose-elias-alvarez/nvim-lsp-ts-utils",
-          -- "ray-x/lsp_signature.nvim",
-        },
-      }
-    end
+        "b0o/schemastore.nvim",
+        "jose-elias-alvarez/nvim-lsp-ts-utils",
+        -- "ray-x/lsp_signature.nvim",
+      },
+    }
 
     -- lspsaga.nvim
     -- https://github.com/glepnir/lspsaga.nvim
@@ -337,9 +405,8 @@ function M.setup()
 
     use { -- Git signs written in pure lua
         'lewis6991/gitsigns.nvim',
-        requires = {
-          'nvim-lua/plenary.nvim'
-        },
+        wants = "plenary.nvim",
+        requires = { "nvim-lua/plenary.nvim" },
         -- tag = 'release', -- To use the latest release
         config = function()
           require('gitsigns').setup {
@@ -399,198 +466,25 @@ function M.setup()
       end
     }
 
-    use { 'tpope/vim-fugitive' }
+    use {
+      "tpope/vim-fugitive",
+      cmd = { "Git", "GBrowse", "Gdiffsplit", "Gvdiffsplit" },
+      requires = { "tpope/vim-rhubarb" },
+      -- wants = { "vim-rhubarb" },
+    }
 
     use {
       -- Better git diff view
       'sindrets/diffview.nvim',
       requires = {'nvim-lua/plenary.nvim',
-		              'kyazdani42/nvim-web-devicons'
+		           'kyazdani42/nvim-web-devicons'
                 },
+        wants = "plenary.nvim",
     }
 
-    -- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ --
-    -- ━━━━━━━━━━━━━━━━━❰ telescope ❱━━━━━━━━━━━━━━━━━━━ --
 
-    use { -- Find, Filter, Preview, Pick. All lua, all the time.
-        'nvim-telescope/telescope.nvim',
-          requires = {
-            {'nvim-lua/popup.nvim'},
-            {'nvim-lua/plenary.nvim'},
-            -- {'nvim-telescope/telescope-project.nvim'},
-            {'nvim-telescope/telescope-fzf-native.nvim', run = 'make'} -- FZF sorter for telescope written in c
-          },
-          config = function()
-            require('telescope').setup{
-              defaults = {
-                vimgrep_arguments = {
-                  'rg',
-                  '--color=never',
-                  '--no-heading',
-                  '--with-filename',
-                  '--line-number',
-                  '--column',
-                  '--smart-case'
-                },
-                prompt_prefix = "> ",
-                selection_caret = "> ",
-                entry_prefix = "  ",
-                initial_mode = "insert",
-                selection_strategy = "reset",
-                sorting_strategy = "descending",
-                layout_strategy = "horizontal",
-                layout_config = {
-                  horizontal = {
-                    mirror = false,
-                  },
-                  vertical = {
-                    mirror = false,
-                  },
-                },
-                file_sorter =  require'telescope.sorters'.get_fuzzy_file,
-                file_ignore_patterns = {},
-                generic_sorter =  require'telescope.sorters'.get_generic_fuzzy_sorter,
-                winblend = 0,
-                border = {},
-                borderchars = { '─', '│', '─', '│', '╭', '╮', '╯', '╰' },
-                color_devicons = true,
-                use_less = true,
-                path_display = {},
-                set_env = { ['COLORTERM'] = 'truecolor' }, -- default = nil,
-                file_previewer = require'telescope.previewers'.vim_buffer_cat.new,
-                grep_previewer = require'telescope.previewers'.vim_buffer_vimgrep.new,
-                qflist_previewer = require'telescope.previewers'.vim_buffer_qflist.new,
-                -- Developer configurations: Not meant for general override
-                buffer_previewer_maker = require'telescope.previewers'.buffer_previewer_maker
-              },
-              extensions = {
-              }
-            }
-            vim.api.nvim_set_keymap(
-                'n',
-                '<leader>fp',
-                ":lua require'telescope'.extensions.project.project{}<CR>",
-                {noremap = true, silent = true}
-            )
-            vim.api.nvim_set_keymap(
-                'n',
-                '<leader>ff',
-                '<cmd>Telescope find_files<cr>',
-                {noremap = true, silent = true}
-            )
-            vim.api.nvim_set_keymap(
-                'n',
-                '<leader>fg',
-                '<cmd>Telescope live_grep<cr>',
-                {noremap = true, silent = true}
-            )
-            vim.api.nvim_set_keymap(
-                'n',
-                '<leader>fb',
-                '<cmd>Telescope buffers<cr>',
-                {noremap = true, silent = true}
-            )
-            vim.api.nvim_set_keymap(
-                'n',
-                '<leader>fh',
-                '<cmd>Telescope help_tags<cr>',
-                {noremap = true, silent = true}
-            )
-            vim.api.nvim_set_keymap(
-                'n',
-                '<leader>fs',
-                '<cmd>Telescope lsp_document_symbols<cr>',
-                {noremap = true, silent = true}
-            )
-            vim.api.nvim_set_keymap(
-                'n',
-                '<leader>fw',
-                '<cmd>Telescope lsp_dynamic_workspace_symbols<cr>',
-                {noremap = true, silent = true}
-            )
-          end
-        }
 
-    ---- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ --
-    ---- ━━━━━━━━━━━━━━━━━❰ Editing ❱━━━━━━━━━━━━━━━━━━━━━ --
 
-    use {
-      -- Use gcc to comment out a line (takes a count),
-      -- gc to comment out the target of a motion (for example,
-      -- gcap to comment out a paragraph), gc in visual mode to comment out the selection,
-      -- and gc in operator pending mode to target a comment.
-      'tpope/vim-commentary'
-    }
-
-    use {
-      --[[
-      Surround.vim is all about 'surroundings': parentheses, brackets, quotes, XML tags, and more.
-      The plugin provides mappings to easily delete, change and add such surroundings in pairs.
-      It's easiest to explain with examples. Press cs"' inside
-       Hello world!"
-      to change it to
-       'Hello world!'
-      Now press cs'<q> to change it to
-       <q>Hello world!</q>
-      ]]--
-      'tpope/vim-surround'
-    }
-
-    use {
-      -- Vim plugin that provides additional text objects
-      -- To change the text in the next pair of parentheses, use the cin) command
-      'wellle/targets.vim'
-    }
-
-    use {
-      --[[
-        Usage example for the base features
-        <cursor>Lorem ipsum dolor sit amet.
-        Type <Leader><Leader>w(<Plug>(easymotion-w)) to trigger the word motion w.
-        When the motion is triggered, the text is updated (no braces are actually
-        added, the text is highlighted in red by default):
-
-        <cursor>Lorem {a}psum {b}olor {c}it {d}met.
-        Press c to jump to the beginning of the word 'sit\:
-
-        Lorem ipsum dolor <cursor>sit amet.
-        Similarly, if you're looking for an 'o', you can use the f motion. Type
-        <Leader><Leader>fo, and all 'o' characters are highlighted:
-
-        <cursor>L{a}rem ipsum d{b}l{c}r sit amet.
-        Press b to jump to the second 'o':
-
-        Lorem ipsum d<cursor>olor sit amet.
-      --]]
-      'easymotion/vim-easymotion'
-    }
-
-    use {
-      -- Quick navigation through quickfix list
-      'tpope/vim-unimpaired'
-    }
-
-    use {
-      -- Multi Cursor
-      'mg979/vim-visual-multi'
-    }
-
-     use {
-       -- An always-on highlight for a unique character in every word on a line to help you use f, F and family.
-       'unblevable/quick-scope',
-       config = function()
-         -- Trigger a highlight in the appropriate direction only when pressing these keys:
-         vim.g.qs_highlight_on_keys = {'f', 'F', 't', 'T'}
-       end
-     }
-
-    ---- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ --
-    ---- ━━━━━━━━━━━━━━━━━❰ Misc ❱━━━━━━━━━━━━━━━━━━━━━━━━ --
-
-    use { -- lua `fork` of vim-web-devicons for neovim
-          'kyazdani42/nvim-web-devicons',
-          config = function() require('nvim-web-devicons') end
-        }
 
 
   ---- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ --
@@ -600,6 +494,7 @@ function M.setup()
   -- Status line
    use {
      "nvim-lualine/lualine.nvim",
+     event = "VimEnter",
      after = "nvim-treesitter",
      config = function()
        require("config.lualine").setup()
@@ -684,13 +579,31 @@ function M.setup()
     end
   }
 
-  -- TODO: Replace by neogen
+  -- use {
+  --   'kkoomen/vim-doge',
+  --   run = ':call doge#install()',
+  --   config = function()
+  --     vim.g.doge_doc_standard_python = 'google'
+  --   end
+  -- }
+
+  -- Code documentation
+  -- TODO: configuration
   use {
-    'kkoomen/vim-doge',
-    run = ':call doge#install()',
+    "danymat/neogen",
     config = function()
-      vim.g.doge_doc_standard_python = 'google'
-    end
+      require("neogen").setup {
+        input_after_comment = true, -- (default: true) automatic jump (with insert mode) on inserted annotation
+        languages = {
+            python = {
+                template = {
+                    annotation_convention = "google_docstrings"
+                    }
+            },
+        }
+      }
+    end,
+    cmd = { "Neogen" },
   }
 
   use {
@@ -719,14 +632,15 @@ function M.setup()
      end
    }
 
-  use {
-    --Improved AnsiEsc.vim
-  'powerman/vim-plugin-AnsiEsc'
-  }
 
   ---- ============================================================================ "
   ---- ===                                 Unicode.                             === "
   ---- ============================================================================ "
+
+    --Improved AnsiEsc.vim
+    -- use {
+    -- 'powerman/vim-plugin-AnsiEsc'
+    -- }
     -- use {
     --   'chrisbra/unicode.vim',
     --   config = function()
@@ -748,8 +662,18 @@ function M.setup()
 
 
   -- ============================================================================ "
-  -- ===                                 Pandoc.                              === "
+  -- ===                                 Markdown.                              === "
   -- ============================================================================ "
+  --
+    -- Markdown
+    use {
+      "iamcco/markdown-preview.nvim",
+      run = function()
+        vim.fn["mkdp#util#install"]()
+      end,
+      ft = "markdown",
+      cmd = { "MarkdownPreview" },
+    }
     -- use {
     --   'vim-pandoc/vim-pandoc',
     --   requires = {
@@ -846,6 +770,20 @@ function M.setup()
         -- ]])
       end
     }
+
+
+    use {
+      "sainnhe/everforest",
+    }
+    use {
+      "sainnhe/gruvbox-material",
+    }
+
+    -- Bootstrap Neovim
+    if packer_bootstrap then
+      print "Restart Neovim required after installation!"
+      require("packer").sync()
+    end
   end
 
   -- Automatically set up your configuration after cloning packer.nvim

@@ -83,7 +83,6 @@ local function on_attach(client, bufnr)
   vim.api.nvim_buf_set_option(0, "formatexpr", "v:lua.vim.lsp.formatexpr()")
 
   -- Configure key mappings
-  -- TODO: Implement: https://github.com/alpha2phi/neovim-for-beginner
   require("config.lsp.keymaps").setup(client, bufnr)
 
   -- Configure highlighting

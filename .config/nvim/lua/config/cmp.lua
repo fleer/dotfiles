@@ -39,12 +39,6 @@ function M.setup()
   local luasnip = require "luasnip"
   local cmp = require "cmp"
 
-  require "cmp_nvim_lsp"
-  require "cmp_buffer"
-  require "cmp_nvim_lsp"
-  require "cmp_nvim_lua"
-  require "cmp_calc"
-
   cmp.setup {
     completion = { completeopt = "menu,menuone,noinsert", keyword_length = 1 },
     experimental = { native_menu = false, ghost_text = false },
@@ -77,16 +71,16 @@ function M.setup()
       ["<C-f>"] = cmp.mapping(cmp.mapping.scroll_docs(4), { "i", "c" }),
       ["<C-Space>"] = cmp.mapping(cmp.mapping.complete(), { "i", "c" }),
       ["<C-e>"] = cmp.mapping { i = cmp.mapping.close(), c = cmp.mapping.close() },
-      -- ["<CR>"] = cmp.mapping {
-      --   i = cmp.mapping.confirm { behavior = cmp.ConfirmBehavior.Replace, select = false },
-      --   c = function(fallback)
-      --     if cmp.visible() then
-      --       cmp.confirm { behavior = cmp.ConfirmBehavior.Replace, select = false }
-      --     else
-      --       fallback()
-      --     end
-      --   end,
-      -- },
+      ["<CR>"] = cmp.mapping {
+        i = cmp.mapping.confirm { behavior = cmp.ConfirmBehavior.Replace, select = false },
+        c = function(fallback)
+          if cmp.visible() then
+            cmp.confirm { behavior = cmp.ConfirmBehavior.Replace, select = false }
+          else
+            fallback()
+          end
+        end,
+      },
       ["<Tab>"] = cmp.mapping(function(fallback)
         if cmp.visible() then
           cmp.select_next_item()
@@ -126,7 +120,7 @@ function M.setup()
       { name = "nvim_lsp_signature_help" },
       -- { name = "spell" },
       -- { name = "emoji" },
-      { name = "calc" },
+      -- { name = "calc" },
     },
     documentation = {
       border = { "╭", "─", "╮", "│", "╯", "─", "╰", "│" },
@@ -145,11 +139,9 @@ function M.setup()
   cmp.setup.cmdline(":", {
     sources = cmp.config.sources({
       { name = "path" },
-    }
-    -- {
-    --   { name = "cmdline" },
-    -- }
-    ),
+    }, {
+      { name = "cmdline" },
+    }),
   })
 
   -- Auto pairs
