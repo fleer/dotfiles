@@ -364,13 +364,13 @@ function M.setup()
     -- lspsaga.nvim
     -- https://github.com/glepnir/lspsaga.nvim
     -- TODO: Define keymaps
-    use {
-      "tami5/lspsaga.nvim",
-      cmd = { "Lspsaga" },
-      config = function()
-        require("lspsaga").setup {}
-      end,
-    }
+    -- use {
+    --   "tami5/lspsaga.nvim",
+    --   cmd = { "Lspsaga" },
+    --   config = function()
+    --     require("config.lspsaga").setup()
+    --   end,
+    -- }
   ---- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ --
   ---- ━━━━━━━━━━━━━━━━━❰ LaTEX ❱━━━━━━━━━━━━━━━━━━━━━━━━ --
     --use {
@@ -468,7 +468,7 @@ function M.setup()
 
     use {
       "tpope/vim-fugitive",
-      cmd = { "Git", "GBrowse", "Gdiffsplit", "Gvdiffsplit" },
+      -- cmd = { "Git", "GBrowse", "Gdiffsplit", "Gvdiffsplit" },
       requires = { "tpope/vim-rhubarb" },
       -- wants = { "vim-rhubarb" },
     }

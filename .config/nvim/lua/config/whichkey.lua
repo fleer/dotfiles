@@ -35,8 +35,7 @@ local function normal_keymap()
   if PLUGINS.telescope.enabled then
     keymap_f = {
       name = "Find",
-      f = { "<cmd>lua require('utils.finder').find_files()<cr>", "Files" },
-      d = { "<cmd>lua require('utils.finder').find_dotfiles()<cr>", "Dotfiles" },
+      f = { "<cmd>Telescope find_files<cr>", "Files" },
       b = { "<cmd>Telescope buffers<cr>", "Buffers" },
       h = { "<cmd>Telescope help_tags<cr>", "Help" },
       o = { "<cmd>Telescope oldfiles<cr>", "Old Files" },
@@ -44,7 +43,6 @@ local function normal_keymap()
       c = { "<cmd>Telescope commands<cr>", "Commands" },
       r = { "<cmd>Telescope file_browser<cr>", "Browser" },
       w = { "<cmd>Telescope current_buffer_fuzzy_find<cr>", "Current Buffer" },
-      e = { "<cmd>NvimTreeToggle<cr>", "Explorer" },
     }
 
     -- keymap_p = {
@@ -70,6 +68,8 @@ local function normal_keymap()
       name = "Code",
       g = { "<cmd>Neogen func<Cr>", "Generate Func Doc" },
       G = { "<cmd>Neogen class<Cr>", "Generate Class Doc" },
+      r = { "<cmd>Lspsaga rename<cr>", "Rename" },
+      l = { "<cmd>Lspsaga lsp_finder<cr>", "Find References" },
       x = "Swap Next Parameter",
       X = "Swap Prev Parameter",
       f = "Select Outer Function",

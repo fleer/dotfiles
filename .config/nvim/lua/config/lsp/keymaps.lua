@@ -24,9 +24,8 @@ local function keymappings(client, bufnr)
       R = { "<cmd>Trouble lsp_references<cr>", "Trouble References" },
       a = { "<cmd>Telescope lsp_code_actions<CR>", "Code Action" },
       d = { "<cmd>Telescope diagnostics<CR>", "Diagnostics" },
-      f = { "<cmd>Lspsaga lsp_finder<CR>", "Finder" },
       i = { "<cmd>LspInfo<CR>", "Lsp Info" },
-      n = { "<cmd>Lspsaga rename<CR>", "Rename" },
+      n = { "<cmd>lua vim.lsp.buf.rename()<CR>", "Rename" },
       r = { "<cmd>Telescope lsp_references<CR>", "Diagnostics" },
       s = { "<cmd>Telescope lsp_document_symbols<CR>", "Diagnostics" },
       t = { "<cmd>TroubleToggle<CR>", "Trouble" },
@@ -44,7 +43,8 @@ local function keymappings(client, bufnr)
     D = { "<Cmd>lua vim.lsp.buf.declaration()<CR>", "Declaration" },
     s = { "<cmd>lua vim.lsp.buf.signature_help()<CR>", "Signature Help" },
     I = { "<cmd>Telescope lsp_implementations<CR>", "Goto Implementation" },
-    t = { "<cmd>lua vim.lsp.buf.type_definition()<CR>", "Goto Type Definition" },
+    r = { "<cmd>lua vim.lsp.buf.references()<CR>", "References" },
+    -- t = { "<cmd>lua vim.lsp.buf.type_definition()<CR>", "Goto Type Definition" },
   }
   whichkey.register(keymap_l, { buffer = bufnr, prefix = "<leader>" })
   whichkey.register(keymap_g, { buffer = bufnr, prefix = "g" })
