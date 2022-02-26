@@ -236,8 +236,7 @@ function M.setup()
       requires = {
         { "nvim-treesitter/nvim-treesitter-textobjects" },
         "windwp/nvim-ts-autotag",
-        -- TODO: Activate
-        --   'p00f/nvim-ts-rainbow'
+        "p00f/nvim-ts-rainbow",
         "JoosepAlviste/nvim-ts-context-commentstring",
         },
       }
