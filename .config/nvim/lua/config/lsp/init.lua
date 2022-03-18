@@ -3,6 +3,7 @@ local M = {}
 local servers = {
   gopls = {},
   html = {},
+  r_language_server = {},
   jsonls = {
     settings = {
       json = {

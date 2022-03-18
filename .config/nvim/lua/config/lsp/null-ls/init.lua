@@ -30,7 +30,7 @@ local sources = {
   with_root_file(b.formatting.stylua, "stylua.toml"),
 
   -- diagnostics
-  b.diagnostics.write_good,
+  b.diagnostics.write_good.with({ filetypes = { "markdown", "markdown.pandoc", "vimwiki" } }),
   b.diagnostics.eslint_d,
   -- b.diagnostics.markdownlint,
   b.diagnostics.eslint_d,
