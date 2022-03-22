@@ -18,9 +18,9 @@ opt.cursorline = true
 opt.clipboard = 'unnamedplus'
 
 -- -- WSL yank support
--- api.nvim_command([[
---  autocmd TextYankPost * if v:event.operator ==# 'y' | call system('/mnt/c/Windows/System32/clip.exe',@0) | endif
--- ]])
+api.nvim_command([[
+ autocmd TextYankPost * if v:event.operator ==# 'y' | call system('/mnt/c/Windows/System32/clip.exe',@0) | endif
+]])
 -- api.nvim_command([[
 --   let s:clip = '/mnt/c/Windows/System32/clip.exe'
 --   if executable(s:clip)
