@@ -19,16 +19,25 @@ function M.setup(servers, options)
         --   local coq = require "coq"
         --   opts = coq.lsp_ensure_capabilities(opts)
         -- end
+        --
+        -- https://github.com/williamboman/nvim-lsp-installer/tree/main/lua/nvim-lsp-installer/servers/arduino_language_server
+        if server.name == "arduino_language_server" then
+          opts.on_new_config = function (config, root_dir)
+            local partial_cmd = server:get_default_options().cmd
+            local MY_FQBN = "esp8266:esp8266:d1_mini"
+            config.cmd = vim.list_extend(partial_cmd, { "-fqbn", MY_FQBN })
+          end
+        end
 
         -- https://github.com/williamboman/nvim-lsp-installer/wiki/Rust
-        -- if server.name == "rust_analyzer" then
-        --   require("rust-tools").setup {
-        --     server = vim.tbl_deep_extend("force", server:get_default_options(), opts),
-        --   }
-        --   server:attach_buffers()
-        -- else
+        if server.name == "rust_analyzer" then
+          require("rust-tools").setup {
+            server = vim.tbl_deep_extend("force", server:get_default_options(), opts),
+          }
+          server:attach_buffers()
+        else
           server:setup(opts)
-        -- end
+        end
       end)
 
       if not server:is_installed() then

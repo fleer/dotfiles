@@ -3,6 +3,7 @@ local M = {}
 local servers = {
   gopls = {},
   html = {},
+  arduino_language_server = {},
   r_language_server = {},
   jsonls = {
     settings = {
@@ -26,18 +27,17 @@ local servers = {
   },
   pyright = {},
   dockerls = {},
-  -- r_language_server = {},
-  -- rust_analyzer = {
-  --   settings = {
-  --     ["rust-analyzer"] = {
-  --       cargo = { allFeatures = true },
-  --       checkOnSave = {
-  --         command = "clippy",
-  --         extraArgs = { "--no-deps" },
-  --       },
-  --     },
-  --   },
-  -- },
+  rust_analyzer = {
+    settings = {
+      ["rust-analyzer"] = {
+        cargo = { allFeatures = true },
+        checkOnSave = {
+          command = "clippy",
+          extraArgs = { "--no-deps" },
+        },
+      },
+    },
+  },
   sumneko_lua = {
     settings = {
       Lua = {
