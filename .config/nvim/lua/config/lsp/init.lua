@@ -3,7 +3,7 @@ local M = {}
 local servers = {
   gopls = {},
   html = {},
-  arduino_language_server = {},
+  -- arduino_language_server = {},
   r_language_server = {},
   jsonls = {
     settings = {
@@ -21,7 +21,7 @@ local servers = {
         },
         schemas = {
           ["https://raw.githubusercontent.com/instrumenta/kubernetes-json-schema/master/master-standalone-strict/all.json"] = '/*-k8s.yaml',
-      }
+        }
       }
     }
   },

@@ -66,7 +66,7 @@ local function normal_keymap()
 
     c = {
       name = "Code",
-      g = { "<cmd>DogeGenerate<Cr>", "Generate Doc" },
+      d = { "<cmd>DogeGenerate<Cr>", "Generate Doc" },
       -- g = { "<cmd>Neogen func<Cr>", "Generate Func Doc" },
       -- G = { "<cmd>Neogen class<Cr>", "Generate Class Doc" },
       r = { "<cmd>Lspsaga rename<cr>", "Rename" },

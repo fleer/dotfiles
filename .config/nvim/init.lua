@@ -1,8 +1,8 @@
-local cmd = vim.cmd  -- to execute Vim commands e.g. cmd('pwd')
-local fn = vim.fn    -- to call Vim functions e.g. fn.bufnr()
-local g = vim.g      -- a table to access global variables
-local opt = vim.opt  -- to opt.options
-local api = vim.api  -- to execute vim api
+local cmd = vim.cmd -- to execute Vim commands e.g. cmd('pwd')
+local fn = vim.fn -- to call Vim functions e.g. fn.bufnr()
+local g = vim.g -- a table to access global variables
+local opt = vim.opt -- to opt.options
+local api = vim.api -- to execute vim api
 
 -- ============================================================================ "
 -- ===                            General Config                            === "
@@ -81,8 +81,8 @@ opt.autoread = true
 -- No swap file
 opt.swapfile = false
 
-opt.number = true                   -- Show line numbers
-opt.relativenumber = true						-- Show relative numbers
+opt.number = true -- Show line numbers
+opt.relativenumber = true -- Show relative numbers
 
 api.nvim_command('augroup numbertoggle')
 api.nvim_command('autocmd!')
@@ -104,7 +104,7 @@ api.nvim_command('augroup END')
 -- ============================================================================ "
 
 -- Enable true color support
-opt.termguicolors = true            -- True color support
+opt.termguicolors = true -- True color support
 
 -- Set floating window to be slightly transparent
 opt.winbl = 10
@@ -115,7 +115,7 @@ opt.winbl = 10
 -- ============================================================================ "
 
 local function map(mode, lhs, rhs, opts)
-  local options = {noremap = true}
+  local options = { noremap = true }
   if opts then options = vim.tbl_extend('force', options, opts) end
   vim.api.nvim_set_keymap(mode, lhs, rhs, options)
 end
@@ -130,8 +130,8 @@ map('', '<leader>h', ':%s###<left><left>')
 map('', '<leader>/', ':nohlsearch<CR>')
 
 -- === Inser one single character in normal mode ===
--- map('', '<C-i>', ':exec "normal i".nr2char(getchar())."\e"<CR>')
--- map('', '<C-s>', ':exec "normal a".nr2char(getchar())."\e"<CR>')
+-- map('', '<C-i>', ':exec "normal i".nr2char(getchar())."\\e"<CR>')
+map('', '<C-a>', ':exec "normal a".nr2char(getchar())."\\e"<CR>')
 
 
 -- ============================================================================ "
