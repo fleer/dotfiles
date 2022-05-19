@@ -729,7 +729,7 @@ function M.setup()
       "xiyaowong/nvim-transparent",
       config = function()
         require("transparent").setup({
-          enable = true, -- boolean: enable transparent
+          enable = false, -- boolean: enable transparent
           extra_groups = { -- table/string: additional groups that should be cleared
             -- In particular, when you set it to 'all', that means all available groups
 
@@ -800,7 +800,7 @@ function M.setup()
     use {
       'LunarVim/onedarker.nvim',
       config = function()
-        vim.cmd 'colorscheme onedarker'
+        -- vim.cmd 'colorscheme onedarker'
       end
     }
     use {
@@ -816,6 +816,7 @@ function M.setup()
         --       autocmd User PlugLoaded ++nested colorscheme dracula
         --   augroup end
         -- ]])
+        vim.cmd 'colorscheme onedarker'
       end
     }
 
