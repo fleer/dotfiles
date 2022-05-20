@@ -695,7 +695,7 @@ function M.setup()
     use {
       "iamcco/markdown-preview.nvim",
       run = function()
-        vim.fn { "mkdp#util#install" } ()
+        vim.fn["mkdp#util#install"]()
       end,
       ft = "md",
       cmd = { "MarkdownPreview" },
