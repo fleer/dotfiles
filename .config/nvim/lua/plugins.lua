@@ -515,6 +515,15 @@ function M.setup()
       wants = "nvim-web-devicons",
     }
 
+    -- Use nvim-gps to show current scope
+    use {
+      "SmiteshP/nvim-gps",
+      requires = "nvim-treesitter/nvim-treesitter",
+      module = "nvim-gps",
+      config = function()
+        require("nvim-gps").setup()
+      end,
+    }
     ----[===[
     --use { -- A neovim tabline plugin.
     --'romgrk/barbar.nvim',
@@ -698,7 +707,7 @@ function M.setup()
         vim.fn { "mkdp#util#install" } ()
       end,
       ft = "md",
-      cmd = { "MarkdownPreview" },
+      -- cmd = { "MarkdownPreview" },
     }
 
     use {
