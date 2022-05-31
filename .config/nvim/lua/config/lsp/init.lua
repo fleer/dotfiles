@@ -21,6 +21,7 @@ local servers = {
         },
         schemas = {
           ["https://raw.githubusercontent.com/instrumenta/kubernetes-json-schema/master/master-standalone-strict/all.json"] = '/*-k8s.yaml',
+          ["https://raw.githubusercontent.com/argoproj/argo-workflows/master/api/jsonschema/schema.json"] = '*-argo.yaml',
         }
       }
     }

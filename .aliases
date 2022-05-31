@@ -9,6 +9,9 @@ alias wetter="curl wttr.in/Lemgo"
 # Prettify ls
 alias ls="ls -FHG"
 
+# k9s
+alias k9s="docker run --rm -it -v ~/.kube/config:/root/.kube/config quay.io/derailed/k9s"
+
 # WSL
 # Set date and time
 alias sdate="sudo date -s '$(wget -qSO- --max-redirect=0 google.com 2>&1 | grep Date: | cut -d' ' -f5-8)Z'"

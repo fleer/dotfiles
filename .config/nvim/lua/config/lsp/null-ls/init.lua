@@ -67,7 +67,7 @@ function M.setup(opts)
     sources = sources,
     on_attach = opts.on_attach,
     -- on_attach = function(client)
-    --     if client.resolved_capabilities.document_formatting then
+    --     if client.server_capabilities.document_formatting then
     --         vim.cmd([[
     --         augroup LspFormatting
     --             autocmd! * <buffer>

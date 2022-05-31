@@ -33,7 +33,7 @@ local function keymappings(client, bufnr)
       l = { "<cmd>lua vim.lsp.codelens.run()<CR>", "Run CodeLens" },
     },
   }
-  if client.resolved_capabilities.document_formatting then
+  if client.server_capabilities.document_formatting then
     keymap_l.l.F = { "<cmd>lua vim.lsp.buf.formatting()<CR>", "Format Document" }
   end
 
@@ -51,7 +51,7 @@ local function keymappings(client, bufnr)
 end
 
 local function signature_help(client, bufnr)
-  local trigger_chars = client.resolved_capabilities.signature_help_trigger_characters
+  local trigger_chars = client.server_capabilities.signature_help_trigger_characters
   for _, char in ipairs(trigger_chars) do
     vim.keymap.set("i", char, function()
       vim.defer_fn(function()
