@@ -120,7 +120,7 @@ function M.setup()
       { name = "nvim_lsp" },
       { name = "treesitter" },
       { name = "buffer" },
-      { name = "luasnip" },
+      -- { name = "luasnip" },
       { name = "nvim_lua" },
       { name = "path" },
       { name = "nvim_lsp_signature_help" },
@@ -142,9 +142,9 @@ function M.setup()
     sources = cmp.config.sources({
       { name = "path" },
     },
-    {
-      { name = "cmdline" },
-    }
+      {
+        { name = "cmdline" },
+      }
     ),
   })
 
