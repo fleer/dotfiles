@@ -81,10 +81,11 @@ end
 -- end
 
 function M.setup()
-  -- local gps = require "nvim-gps"
+  local gps = require "nvim-gps"
 
   require("lualine").setup {
     options = {
+      globalstatus = true,
       icons_enabled = true,
       theme = "auto",
       component_separators = { left = "", right = "" },
@@ -107,6 +108,11 @@ function M.setup()
       lualine_c = {
         { separator },
         { lsp_client, icon = " ", color = { fg = colors.violet, gui = "bold" } },
+        {
+          gps.get_location,
+          cond = gps.is_available,
+          color = { fg = "#f3ca28" },
+        },
         -- { lsp_progress },
         -- {
         --   gps.get_location,
