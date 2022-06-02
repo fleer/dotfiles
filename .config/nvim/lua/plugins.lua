@@ -222,6 +222,14 @@ function M.setup()
     -- Buffer
     use { "kazhala/close-buffers.nvim", cmd = { "BDelete", "BWipeout" } }
 
+    -- Better Marks and Bookmarks
+    use { "chentoast/marks.nvim",
+      event = "BufReadPre",
+      config = function()
+        require("marks").setup {}
+      end,
+    }
+
     ---- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ --
     ---- ━━━━━━━━━━━━━━━━━━━━━━━━━━❰ LSP & Tree Sitter❱━━━ --
     --
@@ -612,6 +620,8 @@ function M.setup()
       end
     }
 
+    use { 'tools-life/taskwiki' }
+
     use {
       'kkoomen/vim-doge',
       run = ':call doge#install()',
@@ -672,10 +682,10 @@ function M.setup()
     ---- ===                                 Unicode.                             === "
     ---- ============================================================================ "
 
-    --Improved AnsiEsc.vim
-    -- use {
-    -- 'powerman/vim-plugin-AnsiEsc'
-    -- }
+    -- Improved AnsiEsc.vim
+    use {
+      'powerman/vim-plugin-AnsiEsc'
+    }
     -- use {
     --   'chrisbra/unicode.vim',
     --   config = function()
@@ -707,7 +717,7 @@ function M.setup()
         vim.fn["mkdp#util#install"]()
       end,
       ft = "md",
-      -- cmd = { "MarkdownPreview" },
+      cmd = { "MarkdownPreview" },
     }
 
     use {
