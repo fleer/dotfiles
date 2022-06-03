@@ -20,6 +20,7 @@ local function separator()
 end
 
 local function lsp_client(msg)
+
   msg = msg or ""
   local buf_clients = vim.lsp.buf_get_clients()
   if next(buf_clients) == nil then
@@ -54,7 +55,18 @@ local function lsp_client(msg)
   local supported_hovers = hovers.list_registered(buf_ft)
   vim.list_extend(buf_client_names, supported_hovers)
 
-  return "[" .. table.concat(buf_client_names, ", ") .. "]"
+  -- Remove duplicates as some clients are formatter and linter
+  local hash = {}
+  local res_buf_client_names = {}
+
+  for _, v in ipairs(buf_client_names) do
+    if (not hash[v]) then
+      res_buf_client_names[#res_buf_client_names + 1] = v -- you could print here instead of saving to result table if you wanted
+      hash[v] = true
+    end
+  end
+
+  return "[" .. table.concat(res_buf_client_names, ", ") .. "]"
 end
 
 -------- use fidget.nvim ------
