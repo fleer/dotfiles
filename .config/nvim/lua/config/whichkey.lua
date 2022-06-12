@@ -35,21 +35,25 @@ local function normal_keymap()
   if PLUGINS.telescope.enabled then
     keymap_f = {
       name = "Find",
-      f = { "<cmd>Telescope find_files<cr>", "Files" },
-      b = { "<cmd>Telescope buffers<cr>", "Buffers" },
-      h = { "<cmd>Telescope help_tags<cr>", "Help" },
-      o = { "<cmd>Telescope oldfiles<cr>", "Old Files" },
-      g = { "<cmd>Telescope live_grep<cr>", "Live Grep" },
-      c = { "<cmd>Telescope commands<cr>", "Commands" },
-      r = { "<cmd>Telescope file_browser<cr>", "Browser" },
-      w = { "<cmd>Telescope current_buffer_fuzzy_find<cr>", "Current Buffer" },
+      f = { "<cmd>lua require('utils.finder').find_files()<cr>", "Files" },
+      -- TODO: Fix Dotfile path in utils.finder
+      d = { "<cmd>lua require('utils.finder').find_dotfiles()<cr>", "Dotfiles" },
+      b = { "<cmd>lua require('telescope.builtin').buffers()<cr>", "Buffers" },
+      h = { "<cmd>lua require('telescope.builtin').help_tags()<cr>", "Help" },
+      m = { "<cmd>lua require('telescope.builtin').marks()<cr>", "Marks" },
+      o = { "<cmd>lua require('telescope.builtin').oldfiles()<cr>", "Old Files" },
+      g = { "<cmd>lua require('telescope.builtin').live_grep()<cr>", "Live Grep" },
+      s = { "<cmd>lua require('telescope.builtin').lsp_document_symbols()<cr>", "Functions" },
+      t = { "<cmd>TodoTelescope<cr>", "TODO" },
+      r = { "<cmd>lua require('utils.finder').file_browser()<cr>", "Browser" },
+      w = { "<cmd>lua require('utils.finder').current_buffer_fuzzy_find()<cr>", "Current Buffer" },
     }
 
-    -- keymap_p = {
-    --   name = "Project",
-    --   p = { "<cmd>lua require'telescope'.extensions.project.project{}<cr>", "List" },
-    --   s = { "<cmd>Telescope repo list<cr>", "Search" },
-    -- }
+    keymap_p = {
+      name = "Project",
+      p = { "<cmd>lua require'telescope'.extensions.project.project{}<cr>", "List" },
+      -- s = { "<cmd>Telescope repo list<cr>", "Search" },
+    }
   end
 
   local keymap = {
@@ -70,7 +74,7 @@ local function normal_keymap()
       -- g = { "<cmd>Neogen func<Cr>", "Generate Func Doc" },
       -- G = { "<cmd>Neogen class<Cr>", "Generate Class Doc" },
       r = { "<cmd>Lspsaga rename<cr>", "Rename" },
-      l = { "<cmd>Lspsaga lsp_finder<cr>", "Find References" },
+      l = { "<cmd>lua require('telescope.builtin').lsp_references()<cr>", "Find References" },
       x = "Swap Next Parameter",
       X = "Swap Prev Parameter",
       f = "Select Outer Function",
@@ -79,6 +83,7 @@ local function normal_keymap()
 
     d = {
       name = "Debug",
+      s = { "<cmd>lua require('telescope.builtin').spell_suggest()<cr>", "List Spelle Corrections" },
     },
 
     f = keymap_f,
@@ -93,6 +98,7 @@ local function normal_keymap()
       S = { "<cmd>PackerStatus<cr>", "Status" },
       u = { "<cmd>PackerUpdate<cr>", "Update" },
       x = { "<cmd>cd %:p:h<cr>", "Change Directory" },
+      l = { "<cmd>lua require('telescope.builtin').colorscheme()<cr>", "Switch Colorscheme" },
     },
 
   }

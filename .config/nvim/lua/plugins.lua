@@ -121,19 +121,10 @@ function M.setup()
       wants = "plenary.nvim",
       requires = { "nvim-lua/plenary.nvim" },
       config = function()
-        require("todo-comments").setup {
-          -- your configuration comes here
-          -- or leave it empty to use the default settings
-          -- refer to the configuration section below
-        }
-
-        vim.api.nvim_set_keymap(
-          'n',
-          '<leader>ft',
-          '<cmd>:TodoTelescope<cr>',
-          { noremap = true, silent = true }
-        )
-      end
+        -- require("config.todocomments").setup { }
+        require("todo-comments").setup {}
+      end,
+      cmd = { "TodoQuickfix", "TodoTrouble", "TodoTelescope" },
     }
 
     ---- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ --
@@ -265,11 +256,23 @@ function M.setup()
         "plenary.nvim",
         "popup.nvim",
         "telescope-fzf-native.nvim",
+        "telescope-smart-history.nvim",
+        "telescope-project.nvim",
+        -- "project.nvim",
       },
       requires = {
         { 'nvim-lua/popup.nvim' },
         { 'nvim-lua/plenary.nvim' },
-        { 'nvim-telescope/telescope-fzf-native.nvim', run = 'make' } -- FZF sorter for telescope written in c
+        { 'nvim-telescope/telescope-fzf-native.nvim', run = 'make' }, -- FZF sorter for telescope written in c
+        { "nvim-telescope/telescope-smart-history.nvim" },
+        { 'nvim-telescope/telescope-project.nvim' },
+
+        -- {
+        --   "ahmedkhalf/project.nvim",
+        --   config = function()
+        --     require("config.project").setup()
+        --   end,
+        -- },
       },
     }
 
@@ -528,6 +531,7 @@ function M.setup()
       "SmiteshP/nvim-gps",
       requires = "nvim-treesitter/nvim-treesitter",
       module = "nvim-gps",
+      wants = "nvim-treesitter",
       config = function()
         require("nvim-gps").setup()
       end,
@@ -580,6 +584,26 @@ function M.setup()
 
     -- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ --
     -- ━━━━━━━━━━━━━━━━━❰ utilities ❱━━━━━━━━━━━━━━━━━━━━━━━━━━━ --
+
+    -- Focus on one code region
+    use {
+      "hoschi/yode-nvim",
+      cmd = { "YodeCreateSeditorFloating", "YodeFloatToMainWindow", "YodeCloneCurrentIntoFloat" },
+      config = function()
+        require("yode-nvim").setup {}
+      end,
+    }
+
+    -- Legendary
+    -- User CTRL-P to get available commands
+    use {
+      "mrjones2014/legendary.nvim",
+      keys = { [[<C-p>]] },
+      config = function()
+        require("config.legendary").setup()
+      end,
+      requires = { "stevearc/dressing.nvim" },
+    }
 
     use { -- Vimwiki
       'vimwiki/vimwiki',
@@ -741,6 +765,19 @@ function M.setup()
       end
     }
 
+
+    -- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ --
+    -- ━━━━━━━━━━━━━━━━━❰ Startup Screen ❱━━━━━━━━━━━━━━━━━━━━━━━━ --
+    --
+    use {
+      'goolord/alpha-nvim',
+      requires = { 'kyazdani42/nvim-web-devicons' },
+      config = function()
+        -- require 'alpha'.setup(require 'alpha.themes.startify'.config)
+        require('config.alpha')
+      end
+    }
+
     -- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ --
     -- ━━━━━━━━━━━━━━━━━❰ color/colorschemes ❱━━━━━━━━━━━━━━━━━━━━━━━━ --
     --
@@ -819,7 +856,7 @@ function M.setup()
     use {
       'LunarVim/onedarker.nvim',
       config = function()
-        -- vim.cmd 'colorscheme onedarker'
+        vim.cmd 'colorscheme onedarker'
       end
     }
     use {
@@ -835,7 +872,6 @@ function M.setup()
         --       autocmd User PlugLoaded ++nested colorscheme dracula
         --   augroup end
         -- ]])
-        vim.cmd 'colorscheme onedarker'
       end
     }
 
@@ -843,8 +879,53 @@ function M.setup()
     use {
       "sainnhe/everforest",
     }
+
     use {
       "sainnhe/gruvbox-material",
+    }
+
+    use {
+      "folke/tokyonight.nvim",
+    }
+
+    use {
+      "catppuccin/nvim",
+    }
+
+    use {
+      "sainnhe/edge",
+    }
+
+    use {
+      "sainnhe/sonokai",
+    }
+
+    use {
+      "bluz71/vim-nightfly-guicolors",
+    }
+
+    use {
+      "fenetikm/falcon",
+    }
+
+    use {
+      "shaunsingh/nord.nvim",
+    }
+
+    use {
+      "marko-cerovac/material.nvim",
+    }
+
+    use {
+      "rebelot/kanagawa.nvim",
+    }
+
+    use {
+      "EdenEast/nightfox.nvim",
+    }
+
+    use {
+      "projekt0n/github-nvim-theme",
     }
 
     -- Bootstrap Neovim

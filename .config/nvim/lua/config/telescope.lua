@@ -1,7 +1,8 @@
 local M = {}
 
 function M.setup()
-  require('telescope').setup{
+  local telescope = require "telescope"
+  telescope.setup {
     defaults = {
       vimgrep_arguments = {
         'rg',
@@ -27,9 +28,9 @@ function M.setup()
           mirror = false,
         },
       },
-      file_sorter =  require'telescope.sorters'.get_fuzzy_file,
+      file_sorter = require 'telescope.sorters'.get_fuzzy_file,
       file_ignore_patterns = {},
-      generic_sorter =  require'telescope.sorters'.get_generic_fuzzy_sorter,
+      generic_sorter = require 'telescope.sorters'.get_generic_fuzzy_sorter,
       winblend = 0,
       border = {},
       borderchars = { '─', '│', '─', '│', '╭', '╮', '╯', '╰' },
@@ -37,57 +38,65 @@ function M.setup()
       use_less = true,
       path_display = {},
       set_env = { ['COLORTERM'] = 'truecolor' }, -- default = nil,
-      file_previewer = require'telescope.previewers'.vim_buffer_cat.new,
-      grep_previewer = require'telescope.previewers'.vim_buffer_vimgrep.new,
-      qflist_previewer = require'telescope.previewers'.vim_buffer_qflist.new,
+      file_previewer = require 'telescope.previewers'.vim_buffer_cat.new,
+      grep_previewer = require 'telescope.previewers'.vim_buffer_vimgrep.new,
+      qflist_previewer = require 'telescope.previewers'.vim_buffer_qflist.new,
       -- Developer configurations: Not meant for general override
-      buffer_previewer_maker = require'telescope.previewers'.buffer_previewer_maker
+      buffer_previewer_maker = require 'telescope.previewers'.buffer_previewer_maker
     },
     extensions = {
+      -- project = {
+      --   hidden_files = false,
+      --   theme = "dropdown",
+      -- },
     }
   }
+
+  telescope.load_extension "project" -- telescope-project.nvim
+
   -- vim.api.nvim_set_keymap(
-  --     'n',
-  --     '<leader>fp',
-  --     ":lua require'telescope'.extensions.project.project{}<CR>",
-  --     {noremap = true, silent = true}
+  --   'n',
+  --   '<leader>pp',
+  --   ":lua require'telescope'.extensions.project.project{display_type = 'full'}<CR>",
+  --   { noremap = true, silent = true }
   -- )
-  vim.api.nvim_set_keymap(
-      'n',
-      '<leader>ff',
-      '<cmd>Telescope find_files<cr>',
-      {noremap = true, silent = true}
-  )
-  vim.api.nvim_set_keymap(
-      'n',
-      '<leader>fg',
-      '<cmd>Telescope live_grep<cr>',
-      {noremap = true, silent = true}
-  )
-  vim.api.nvim_set_keymap(
-      'n',
-      '<leader>fb',
-      '<cmd>Telescope buffers<cr>',
-      {noremap = true, silent = true}
-  )
-  vim.api.nvim_set_keymap(
-      'n',
-      '<leader>fh',
-      '<cmd>Telescope help_tags<cr>',
-      {noremap = true, silent = true}
-  )
-  vim.api.nvim_set_keymap(
-      'n',
-      '<leader>fs',
-      '<cmd>Telescope lsp_document_symbols<cr>',
-      {noremap = true, silent = true}
-  )
-  vim.api.nvim_set_keymap(
-      'n',
-      '<leader>fw',
-      '<cmd>Telescope lsp_dynamic_workspace_symbols<cr>',
-      {noremap = true, silent = true}
-  )
+  --
+  -- vim.api.nvim_set_keymap(
+  --   'n',
+  --   '<leader>ff',
+  --   '<cmd>Telescope find_files<cr>',
+  --   { noremap = true, silent = true }
+  -- )
+  -- vim.api.nvim_set_keymap(
+  --   'n',
+  --   '<leader>fg',
+  --   '<cmd>Telescope live_grep<cr>',
+  --   { noremap = true, silent = true }
+  -- )
+  -- vim.api.nvim_set_keymap(
+  --   'n',
+  --   '<leader>fb',
+  --   '<cmd>Telescope buffers<cr>',
+  --   { noremap = true, silent = true }
+  -- )
+  -- vim.api.nvim_set_keymap(
+  --   'n',
+  --   '<leader>fh',
+  --   '<cmd>Telescope help_tags<cr>',
+  --   { noremap = true, silent = true }
+  -- )
+  -- vim.api.nvim_set_keymap(
+  --   'n',
+  --   '<leader>fs',
+  --   '<cmd>Telescope lsp_document_symbols<cr>',
+  --   { noremap = true, silent = true }
+  -- )
+  -- vim.api.nvim_set_keymap(
+  --   'n',
+  --   '<leader>fw',
+  --   '<cmd>Telescope lsp_dynamic_workspace_symbols<cr>',
+  --   { noremap = true, silent = true }
+  -- )
 end
 
 return M
