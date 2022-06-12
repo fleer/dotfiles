@@ -32,29 +32,27 @@ local function normal_keymap()
   local keymap_f = nil -- File search
   local keymap_p = nil -- Project search
 
-  if PLUGINS.telescope.enabled then
-    keymap_f = {
-      name = "Find",
-      f = { "<cmd>lua require('utils.finder').find_files()<cr>", "Files" },
-      -- TODO: Fix Dotfile path in utils.finder
-      d = { "<cmd>lua require('utils.finder').find_dotfiles()<cr>", "Dotfiles" },
-      b = { "<cmd>lua require('telescope.builtin').buffers()<cr>", "Buffers" },
-      h = { "<cmd>lua require('telescope.builtin').help_tags()<cr>", "Help" },
-      m = { "<cmd>lua require('telescope.builtin').marks()<cr>", "Marks" },
-      o = { "<cmd>lua require('telescope.builtin').oldfiles()<cr>", "Old Files" },
-      g = { "<cmd>lua require('telescope.builtin').live_grep()<cr>", "Live Grep" },
-      s = { "<cmd>lua require('telescope.builtin').lsp_document_symbols()<cr>", "Functions" },
-      t = { "<cmd>TodoTelescope<cr>", "TODO" },
-      r = { "<cmd>lua require('utils.finder').file_browser()<cr>", "Browser" },
-      w = { "<cmd>lua require('utils.finder').current_buffer_fuzzy_find()<cr>", "Current Buffer" },
-    }
+  keymap_f = {
+    name = "Find",
+    f = { "<cmd>lua require('utils.finder').find_files()<cr>", "Files" },
+    -- TODO: Fix Dotfile path in utils.finder
+    d = { "<cmd>lua require('utils.finder').find_dotfiles()<cr>", "Dotfiles" },
+    b = { "<cmd>lua require('telescope.builtin').buffers()<cr>", "Buffers" },
+    h = { "<cmd>lua require('telescope.builtin').help_tags()<cr>", "Help" },
+    m = { "<cmd>lua require('telescope.builtin').marks()<cr>", "Marks" },
+    o = { "<cmd>lua require('telescope.builtin').oldfiles()<cr>", "Old Files" },
+    g = { "<cmd>lua require('telescope.builtin').live_grep()<cr>", "Live Grep" },
+    s = { "<cmd>lua require('telescope.builtin').lsp_document_symbols()<cr>", "Functions" },
+    t = { "<cmd>TodoTelescope<cr>", "TODO" },
+    r = { "<cmd>lua require('utils.finder').file_browser()<cr>", "Browser" },
+    w = { "<cmd>lua require('utils.finder').current_buffer_fuzzy_find()<cr>", "Current Buffer" },
+  }
 
-    keymap_p = {
-      name = "Project",
-      p = { "<cmd>lua require'telescope'.extensions.project.project{}<cr>", "List" },
-      -- s = { "<cmd>Telescope repo list<cr>", "Search" },
-    }
-  end
+  keymap_p = {
+    name = "Project",
+    p = { "<cmd>lua require'telescope'.extensions.project.project{}<cr>", "List" },
+    -- s = { "<cmd>Telescope repo list<cr>", "Search" },
+  }
 
   local keymap = {
     ["w"] = { "<cmd>update!<CR>", "Save" },
