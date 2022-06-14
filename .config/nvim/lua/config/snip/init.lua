@@ -1,5 +1,6 @@
 local M = {}
 
+local snippets_folder = vim.fn.stdpath "config" .. "/lua/config/snip/snippets/"
 local ls = require "luasnip"
 
 local s = ls.snippet
@@ -36,19 +37,25 @@ function M.setup()
   ls.config.set_config {
     history = true,
     updateevents = "TextChanged,TextChangedI",
-    enable_autosnippets = true,
+    enable_autosnippets = false,
+    store_selection_keys = "<C-q>",
 
     ext_opts = {
       [types.choiceNode] = {
         active = {
-          virt_text = { { "<-", "Error" } },
+          virt_text = { { "●", "GruvboxOrange" } },
+        },
+      },
+      [types.insertNode] = {
+        active = {
+          virt_text = { { "●", "GruvboxBlue" } },
         },
       },
     },
   }
 
   -- Load snippets
-  require("luasnip/loaders/from_vscode").load()
+  require("luasnip.loaders.from_vscode").lazy_load { paths = { "./snippets/angular" } }
 
   -- Create new snippets
   create_snippets()
