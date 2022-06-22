@@ -19,7 +19,8 @@ end
 
 function M.format()
   if M.autoformat then
-    vim.lsp.buf.format(nil, 2000)
+    -- Set timout for autoformatting to 5 Seconds
+    vim.lsp.buf.format({ timeout_ms = 5000 })
   end
 end
 
