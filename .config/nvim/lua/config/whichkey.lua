@@ -43,6 +43,7 @@ local function normal_keymap()
     o = { "<cmd>lua require('telescope.builtin').oldfiles()<cr>", "Old Files" },
     g = { "<cmd>lua require('telescope.builtin').live_grep()<cr>", "Live Grep" },
     s = { "<cmd>lua require('telescope.builtin').lsp_document_symbols()<cr>", "Functions" },
+    S = { "<cmd>lua require('telescope.builtin').lsp_dynamic_workspace_symbols()<cr>", "Workspace Functions" },
     t = { "<cmd>TodoTelescope<cr>", "TODO" },
     r = { "<cmd>lua require('utils.finder').file_browser()<cr>", "Browser" },
     w = { "<cmd>lua require('utils.finder').current_buffer_fuzzy_find()<cr>", "Current Buffer" },
