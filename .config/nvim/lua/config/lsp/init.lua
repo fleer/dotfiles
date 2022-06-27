@@ -97,6 +97,12 @@ local function on_attach(client, bufnr)
   if client.name == "tsserver" then
     require("config.lsp.ts-utils").setup(client)
   end
+
+  -- nvim-navic for window bar
+  if client.server_capabilities.documentSymbolProvider then
+    local navic = require "nvim-navic"
+    navic.attach(client, bufnr)
+  end
 end
 
 local capabilities = vim.lsp.protocol.make_client_capabilities()

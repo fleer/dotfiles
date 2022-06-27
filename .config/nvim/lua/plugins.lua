@@ -354,7 +354,9 @@ function M.setup()
         "vim-illuminate",
         "null-ls.nvim",
         "schemastore.nvim",
+        "typescript.nvim",
         "nvim-lsp-ts-utils",
+        "nvim-navic",
       },
       config = function()
         require("config.lsp").setup()
@@ -372,6 +374,13 @@ function M.setup()
         },
         "b0o/schemastore.nvim",
         "jose-elias-alvarez/nvim-lsp-ts-utils",
+        "jose-elias-alvarez/typescript.nvim",
+        {
+          "SmiteshP/nvim-navic",
+          config = function()
+            require("nvim-navic").setup {}
+          end,
+        },
         -- "ray-x/lsp_signature.nvim",
       },
     }
@@ -530,15 +539,10 @@ function M.setup()
       wants = "nvim-web-devicons",
     }
 
-    -- Use nvim-gps to show current scope
+    -- Use nvim-navic to show current scope
     use {
-      "SmiteshP/nvim-gps",
-      requires = "nvim-treesitter/nvim-treesitter",
-      module = "nvim-gps",
-      wants = "nvim-treesitter",
-      config = function()
-        require("nvim-gps").setup()
-      end,
+      "SmiteshP/nvim-navic",
+      requires = "neovim/nvim-lspconfig"
     }
     ----[===[
     --use { -- A neovim tabline plugin.
@@ -782,6 +786,26 @@ function M.setup()
       end
     }
 
+
+    -- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ --
+    -- ━━━━━━━━━━━━━━━━━━━━━━━❰ UI ❱━━━━━━━━━━━━━━━━━━━━━━━━━━━━ --
+    --
+
+    -- Nice select and input interfaces
+    use {
+      "stevearc/dressing.nvim",
+      event = "BufReadPre",
+      config = function()
+        require("dressing").setup {
+          input = { relative = "editor" },
+          select = {
+            backend = { "telescope", "fzf", "builtin" },
+          },
+        }
+      end,
+      disable = false,
+    }
+
     -- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ --
     -- ━━━━━━━━━━━━━━━━━❰ color/colorschemes ❱━━━━━━━━━━━━━━━━━━━━━━━━ --
     --
@@ -833,10 +857,10 @@ function M.setup()
             Customizable colorscheme with excellent italic and bold support,
             dark and light variants. Made to work and look good with Tree-sitter.
           --]]
-    'rafamadriz/neon',
-    config = function()
-      -- vim.cmd 'colorscheme neon'
-    end
+      'rafamadriz/neon',
+      config = function()
+        -- vim.cmd 'colorscheme neon'
+      end
     }
 
     use {
