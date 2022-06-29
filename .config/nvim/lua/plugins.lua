@@ -438,6 +438,37 @@ function M.setup()
       'simrat39/rust-tools.nvim'
     }
     ---- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ --
+    ---- ━━━━━━━━━━━━━━━━━❰ testing ❱━━━━━━━━━━━━━━━━━━━━━━ --
+    use {
+      "nvim-neotest/neotest",
+      opt = true,
+      wants = {
+        "plenary.nvim",
+        "nvim-treesitter",
+        "FixCursorHold.nvim",
+        "neotest-python",
+        "neotest-plenary",
+        "neotest-go",
+        "neotest-jest",
+        "neotest-vim-test",
+      },
+      requires = {
+        "nvim-lua/plenary.nvim",
+        "nvim-treesitter/nvim-treesitter",
+        "antoinemadec/FixCursorHold.nvim",
+        "nvim-neotest/neotest-python",
+        "nvim-neotest/neotest-plenary",
+        "nvim-neotest/neotest-go",
+        "haydenmeade/neotest-jest",
+        "nvim-neotest/neotest-vim-test",
+        "vim-test/vim-test"
+      },
+      module = { "neotest" },
+      config = function()
+        require("config.neotest").setup()
+      end,
+    }
+    ---- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ --
     ---- ━━━━━━━━━━━━━━━━━━━━━━━━━━❰ git ❱━━━━━━━━━━━━━━━━ --
 
     use { -- Git signs written in pure lua
