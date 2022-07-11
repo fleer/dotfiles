@@ -468,6 +468,27 @@ function M.setup()
         require("config.neotest").setup()
       end,
     }
+
+    ---- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ --
+    ---- ━━━━━━━━━━━━━━━❰ folding ❱━━━━━━━━━━━━━━━━━━━━━━━ --
+
+    use {
+      "kevinhwang91/nvim-ufo",
+      opt = true,
+      event = { "BufReadPre" },
+      wants = { "promise-async" },
+      requires = "kevinhwang91/promise-async",
+      config = function()
+        require("ufo").setup {
+          provider_selector = function(bufnr, filetype)
+            return { "lsp", "treesitter", "indent" }
+          end,
+        }
+        vim.keymap.set("n", "zR", require("ufo").openAllFolds)
+        vim.keymap.set("n", "zM", require("ufo").closeAllFolds)
+      end,
+    }
+
     ---- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ --
     ---- ━━━━━━━━━━━━━━━━━━━━━━━━━━❰ git ❱━━━━━━━━━━━━━━━━ --
 
@@ -493,7 +514,7 @@ function M.setup()
             -- Default keymap options
             noremap = true,
           },
-          watch_index                       = {
+          watch_gitdir                      = {
             interval = 1000,
             follow_files = true
           },
@@ -519,7 +540,9 @@ function M.setup()
             row = 0,
             col = 1
           },
-          use_internal_diff                 = true, -- If vim.diff or luajit is present
+          diff_opts                         = {
+            internal = true, -- If vim.diff or luajit is present
+          },
           yadm                              = {
             enable = false
           },
@@ -914,9 +937,9 @@ function M.setup()
     }
     use {
       'LunarVim/onedarker.nvim',
-      config = function()
-        vim.cmd 'colorscheme onedarker'
-      end
+      -- config = function()
+      --   vim.cmd 'colorscheme onedarker'
+      -- end
     }
     use {
       'dracula/vim',
@@ -937,6 +960,9 @@ function M.setup()
 
     use {
       "sainnhe/everforest",
+      config = function()
+        vim.cmd 'colorscheme everforest'
+      end
     }
 
     use {
