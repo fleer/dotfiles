@@ -751,6 +751,22 @@ function M.setup()
 
     }
 
+    ---- ============================================================================ "
+    ---- ===                           File Brwosing.                             === "
+    ---- ============================================================================ "
+
+    -- nvim-tree
+    use {
+      "kyazdani42/nvim-tree.lua",
+      opt = true,
+      wants = "nvim-web-devicons",
+      cmd = { "NvimTreeToggle", "NvimTreeClose" },
+      -- module = "nvim-tree",
+      config = function()
+        require("config.nvimtree").setup()
+      end,
+    }
+
     use {
       'francoiscabrol/ranger.vim',
       requires = {
