@@ -97,8 +97,6 @@ api.nvim_command('augroup END')
 -- augroup END
 -- ]])
 
-
-
 -- ============================================================================ "
 -- ===                                UI                                    === "
 -- ============================================================================ "
@@ -131,7 +129,7 @@ map('', '<leader>/', ':nohlsearch<CR>')
 
 -- === Inser one single character in normal mode ===
 -- map('', '<C-i>', ':exec "normal i".nr2char(getchar())."\\e"<CR>')
-map('', '<C-a>', ':exec "normal a".nr2char(getchar())."\\e"<CR>')
+-- map('', '<C-a>', ':exec "normal a".nr2char(getchar())."\\e"<CR>')
 
 
 -- ============================================================================ "
@@ -176,6 +174,7 @@ api.nvim_command(':command Md2pdf !pandoc % -o %:r.pdf --from markdown --templat
 -- ===                              Plugins                                 === "
 -- ============================================================================ "
 
+cmd 'colorscheme nord'
 require("config")
 require("utils")
 require("plugins").setup()

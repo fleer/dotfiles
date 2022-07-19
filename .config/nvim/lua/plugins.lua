@@ -1009,8 +1009,12 @@ function M.setup()
       "fenetikm/falcon",
     }
 
+    -- use {
+    --   "shaunsingh/nord.nvim",
+    -- }
+
     use {
-      "shaunsingh/nord.nvim",
+      "arcticicestudio/nord-vim"
     }
 
     use {
