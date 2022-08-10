@@ -348,7 +348,10 @@ function M.setup()
       event = { "BufReadPre" },
       -- wants = { "nvim-lsp-installer", "lsp_signature.nvim", "cmp-nvim-lsp" },
       wants = {
-        "nvim-lsp-installer",
+        -- "nvim-lsp-installer",
+        "mason.nvim",
+        "mason-lspconfig.nvim",
+        "mason-tool-installer.nvim",
         "cmp-nvim-lsp",
         "lua-dev.nvim",
         "vim-illuminate",
@@ -362,7 +365,10 @@ function M.setup()
         require("config.lsp").setup()
       end,
       requires = {
-        "williamboman/nvim-lsp-installer",
+        -- "williamboman/nvim-lsp-installer",
+        "williamboman/mason.nvim",
+        "williamboman/mason-lspconfig.nvim",
+        "WhoIsSethDaniel/mason-tool-installer.nvim",
         "folke/lua-dev.nvim",
         "RRethy/vim-illuminate",
         "jose-elias-alvarez/null-ls.nvim",
@@ -451,8 +457,12 @@ function M.setup()
         "neotest-go",
         "neotest-jest",
         "neotest-vim-test",
+        "neotest-rust",
+        "vim-test",
+        "overseer.nvim",
       },
       requires = {
+        "vim-test/vim-test",
         "nvim-lua/plenary.nvim",
         "nvim-treesitter/nvim-treesitter",
         "antoinemadec/FixCursorHold.nvim",
@@ -461,33 +471,81 @@ function M.setup()
         "nvim-neotest/neotest-go",
         "haydenmeade/neotest-jest",
         "nvim-neotest/neotest-vim-test",
-        "vim-test/vim-test"
+        "rouge8/neotest-rust",
       },
-      module = { "neotest" },
+      module = { "neotest", "neotest.async" },
+      cmd = {
+        "TestNearest",
+        "TestFile",
+        "TestSuite",
+        "TestLast",
+        "TestVisit",
+      },
       config = function()
         require("config.neotest").setup()
       end,
     }
 
-    ---- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ --
-    ---- ━━━━━━━━━━━━━━━❰ folding ❱━━━━━━━━━━━━━━━━━━━━━━━ --
-
+    -- Debugging
     use {
-      "kevinhwang91/nvim-ufo",
+      "mfussenegger/nvim-dap",
       opt = true,
-      event = { "BufReadPre" },
-      wants = { "promise-async" },
-      requires = "kevinhwang91/promise-async",
+      event = "BufReadPre",
+      module = { "dap" },
+      wants = { "nvim-dap-virtual-text", "dap-buddy.nvim", "nvim-dap-ui", "nvim-dap-python", "which-key.nvim" },
+      requires = {
+        "Pocco81/dap-buddy.nvim",
+        "theHamsta/nvim-dap-virtual-text",
+        "rcarriga/nvim-dap-ui",
+        "mfussenegger/nvim-dap-python",
+        "nvim-telescope/telescope-dap.nvim",
+        { "leoluz/nvim-dap-go", module = "dap-go" },
+        { "jbyuki/one-small-step-for-vimkind", module = "osv" },
+      },
       config = function()
-        require("ufo").setup {
-          provider_selector = function(bufnr, filetype)
-            return { "lsp", "treesitter", "indent" }
-          end,
-        }
-        vim.keymap.set("n", "zR", require("ufo").openAllFolds)
-        vim.keymap.set("n", "zM", require("ufo").closeAllFolds)
+        require("config.dap").setup()
       end,
     }
+
+    -- Task runner
+    use {
+      "stevearc/overseer.nvim",
+      opt = true,
+      cmd = {
+        "OverseerToggle",
+        "OverseerOpen",
+        "OverseerRun",
+        "OverseerBuild",
+        "OverseerClose",
+        "OverseerLoadBundle",
+        "OverseerSaveBundle",
+        "OverseerDeleteBundle",
+        "OverseerRunCmd",
+        "OverseerQuickAction",
+        "OverseerTaskAction",
+      },
+      config = function()
+        require("overseer").setup()
+      end,
+    }
+        ---- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ --
+    ---- ━━━━━━━━━━━━━━━❰ folding ❱━━━━━━━━━━━━━━━━━━━━━━━ --
+
+    -- use {
+    --   "kevinhwang91/nvim-ufo",
+    --   opt = true,
+    --   event = { "BufReadPre" },
+    --   wants = { "promise-async" },
+    --   requires = "kevinhwang91/promise-async",
+    --   config = function()
+    --     require("ufo").setup {
+    --       provider_selector = function(bufnr, filetype)
+    --         return { "lsp", "treesitter", "indent" }
+    --       end,
+    --     }
+    --     vim.keymap.set("n", "zR", require("ufo").openAllFolds)
+    --     vim.keymap.set("n", "zM", require("ufo").closeAllFolds)
+    --   endwq-- }
 
     ---- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ --
     ---- ━━━━━━━━━━━━━━━━━━━━━━━━━━❰ git ❱━━━━━━━━━━━━━━━━ --
@@ -927,10 +985,10 @@ function M.setup()
             Customizable colorscheme with excellent italic and bold support,
             dark and light variants. Made to work and look good with Tree-sitter.
           --]]
-      'rafamadriz/neon',
-      config = function()
-        -- vim.cmd 'colorscheme neon'
-      end
+    'rafamadriz/neon',
+    config = function()
+      -- vim.cmd 'colorscheme neon'
+    end
     }
 
     use {

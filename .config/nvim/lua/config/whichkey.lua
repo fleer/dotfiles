@@ -59,7 +59,7 @@ local function normal_keymap()
   local keymap = {
     ["w"] = { "<cmd>update!<CR>", "Save" },
     ["q"] = { "<cmd>q!<CR>", "Quit" },
-    ["t"] = { "<cmd>ToggleTerm<CR>", "Terminal" },
+    -- ["t"] = { "<cmd>ToggleTerm<CR>", "Terminal" },
 
     b = {
       name = "Buffer",
@@ -86,8 +86,8 @@ local function normal_keymap()
       s = { "<cmd>lua require('telescope.builtin').spell_suggest()<cr>", "List Spelle Corrections" },
     },
 
-    n = {
-      name = "Neotest",
+    t = {
+      name = "Test",
       a = { "<cmd>lua require('neotest').run.attach()<cr>", "Attach" },
       f = { "<cmd>lua require('neotest').run.run(vim.fn.expand('%'))<cr>", "Run File" },
       F = { "<cmd>lua require('neotest').run.run({vim.fn.expand('%'), strategy = 'dap'})<cr>", "Debug File" },
@@ -98,6 +98,24 @@ local function normal_keymap()
       o = { "<cmd>lua require('neotest').output.open({ enter = true })<cr>", "Output" },
       S = { "<cmd>lua require('neotest').run.stop()<cr>", "Stop" },
       s = { "<cmd>lua require('neotest').summary.toggle()<cr>", "Summary" },
+      p = { "<Plug>PlenaryTestFile", "PlenaryTestFile" },
+      v = { "<cmd>TestVisit<cr>", "Visit" },
+      x = { "<cmd>TestSuite<cr>", "Suite" },
+    },
+
+    o = {
+      name = "Overseer",
+      C = { "<cmd>OverseerClose<cr>", "OverseerClose" },
+      a = { "<cmd>OverseerTaskAction<cr>", "OverseerTaskAction" },
+      b = { "<cmd>OverseerBuild<cr>", "OverseerBuild" },
+      c = { "<cmd>OverseerRunCmd<cr>", "OverseerRunCmd" },
+      d = { "<cmd>OverseerDeleteBundle<cr>", "OverseerDeleteBundle" },
+      l = { "<cmd>OverseerLoadBundle<cr>", "OverseerLoadBundle" },
+      o = { "<cmd>OverseerOpen!<cr>", "OverseerOpen" },
+      q = { "<cmd>OverseerQuickAction<cr>", "OverseerQuickAction" },
+      r = { "<cmd>OverseerRun<cr>", "OverseerRun" },
+      s = { "<cmd>OverseerSaveBundle<cr>", "OverseerSaveBundle" },
+      t = { "<cmd>OverseerToggle!<cr>", "OverseerToggle" },
     },
 
     f = keymap_f,
