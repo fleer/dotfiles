@@ -94,6 +94,8 @@ end
 
 function M.setup()
 
+  local winbar = require "config.winbar"
+
   require("lualine").setup {
     options = {
       globalstatus = true,
@@ -101,7 +103,23 @@ function M.setup()
       theme = "auto",
       component_separators = { left = "", right = "" },
       section_separators = { left = " ", right = "" },
-      disabled_filetypes = {},
+      disabled_filetypes = {
+        statusline = {},
+        winbar = {
+          "help",
+          "startify",
+          "dashboard",
+          "packer",
+          "neogitstatus",
+          "NvimTree",
+          "Trouble",
+          "alpha",
+          "lir",
+          "Outline",
+          "spectre_panel",
+          "toggleterm",
+        },
+      },
       always_divide_middle = true,
     },
     sections = {
@@ -135,6 +153,22 @@ function M.setup()
     },
     tabline = {},
     extensions = {},
+    winbar = {
+      lualine_a = { "diagnostics" },
+      lualine_b = {},
+      lualine_c = {},
+      lualine_x = { winbar.get_winbar },
+      lualine_y = {},
+      lualine_z = {},
+    },
+    inactive_winbar = {
+      lualine_a = {},
+      lualine_b = {},
+      lualine_c = {},
+      lualine_x = {},
+      lualine_y = {},
+      lualine_z = {},
+    },
   }
 end
 

@@ -24,13 +24,13 @@ M.winbar_filetype_exclude = {
   "toggleterm",
 }
 
-local excludes = function()
-  if vim.tbl_contains(M.winbar_filetype_exclude, vim.bo.filetype) then
-    vim.opt_local.winbar = nil
-    return true
-  end
-  return false
-end
+-- local excludes = function()
+--   if vim.tbl_contains(M.winbar_filetype_exclude, vim.bo.filetype) then
+--     vim.opt_local.winbar = nil
+--     return true
+--   end
+--   return false
+-- end
 
 local function get_modified()
   if utils.get_buf_option "mod" then
@@ -49,9 +49,10 @@ local function get_location()
 end
 
 function M.get_winbar()
-  if excludes() then
-    return ""
-  end
+  -- Use lualine to disable file types
+  -- if excludes() then
+  --   return ""
+  -- end
   if navic.is_available() then
     return "%#WinBarSeparator#"
         .. "%="

@@ -1,6 +1,7 @@
 local opt = vim.opt
 
-opt.winbar = "%{%v:lua.require'config.winbar'.get_winbar()%}"
+-- Changed to use to lualine
+-- opt.winbar = "%{%v:lua.require'config.winbar'.get_winbar()%}"
 
 -- Treesitter based folding
 -- opt.foldlevel = 20
