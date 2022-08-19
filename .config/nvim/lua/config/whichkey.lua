@@ -118,6 +118,12 @@ local function normal_keymap()
       t = { "<cmd>OverseerToggle!<cr>", "OverseerToggle" },
     },
 
+    g = {
+      name = "Git",
+      c = { "<cmd>lua require('utils.term').git_commit_toggle()<CR>", "Conventional Commits" },
+    },
+
+
     f = keymap_f,
     p = keymap_p,
 
