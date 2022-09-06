@@ -121,7 +121,9 @@ local function normal_keymap()
     g = {
       name = "Git",
       c = { "<cmd>lua require('utils.term').git_commit_toggle()<CR>", "Conventional Commits" },
-      s = { "<cmd>Git<CR>", "Git Status" },
+      s = { "<cmd>Git<CR>", "Status" },
+      p = { "<cmd>Git push<CR>", "Push" },
+      b = { "<cmd>Git blame<CR>", "Blame" },
     },
 
 

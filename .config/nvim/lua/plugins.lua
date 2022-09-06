@@ -936,6 +936,18 @@ function M.setup()
       disable = false,
     }
 
+    -- zen-mode
+    use {
+      "folke/zen-mode.nvim",
+      config = function()
+        require("zen-mode").setup {
+          -- your configuration comes here
+          -- or leave it empty to use the default settings
+          -- refer to the configuration section below
+        }
+      end
+    }
+
     -- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ --
     -- ━━━━━━━━━━━━━━━━━❰ color/colorschemes ❱━━━━━━━━━━━━━━━━━━━━━━━━ --
     --
@@ -1036,9 +1048,9 @@ function M.setup()
 
     use {
       "sainnhe/everforest",
-      config = function()
-        vim.cmd 'colorscheme everforest'
-      end
+      --[[ config = function() ]]
+      --[[   vim.cmd 'colorscheme everforest' ]]
+      --[[ end ]]
     }
 
     use {
@@ -1069,13 +1081,16 @@ function M.setup()
       "fenetikm/falcon",
     }
 
-    -- use {
-    --   "shaunsingh/nord.nvim",
-    -- }
-
     use {
-      "arcticicestudio/nord-vim"
+      "shaunsingh/nord.nvim",
+      config = function()
+        vim.cmd 'colorscheme nord'
+      end
     }
+
+    --[[ use { ]]
+    --[[   "arcticicestudio/nord-vim" ]]
+    --[[ } ]]
 
     use {
       "marko-cerovac/material.nvim",
