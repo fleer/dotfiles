@@ -807,6 +807,9 @@ function M.setup()
           '<cmd>:StripWhitespace<cr>',
           { noremap = true, silent = true }
         )
+        vim.cmd([[
+          let g:better_whitespace_filetypes_blacklist=['startify', 'packer', 'toggleterm', 'diff', 'git', 'gitcommit', 'unite', 'qf', 'help', 'markdown', 'fugitive']
+        ]])
       end
 
     }
