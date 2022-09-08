@@ -131,6 +131,11 @@ map('', '<leader>/', ':nohlsearch<CR>')
 -- map('', '<C-i>', ':exec "normal i".nr2char(getchar())."\\e"<CR>')
 -- map('', '<C-a>', ':exec "normal a".nr2char(getchar())."\\e"<CR>')
 
+-- === Move selection up or down ===
+api.nvim_command([[
+vnoremap J :m '>+1<cr>gv=gv'
+vnoremap K :m '>-2<cr>gv=gv'
+]])
 
 -- ============================================================================ "
 -- ===                                 Quickfix List                              === "
@@ -166,7 +171,7 @@ api.nvim_command(':command JSONFORMAT %!python -m json.tool')
 
 -- Create nice PDF from Markdown using eisvogel template
 -- https://github.com/Wandmalfarbe/pandoc-latex-template
-api.nvim_command(':command Md2pdf !pandoc % -o %:r.pdf --from markdown --template eisvogel --listings')
+api.nvim_command(':command Md2pdf !pandoc % -o %:r.pdf --from markdown --template eisvogel --listings --pdf-engine=xelatex')
 
 -- api.nvim_commant(':command languageserver_capabilities :lua print(vim.inspect(vim.lsp.buf_get_clients()[1].resolved_capabilities))')
 
@@ -174,7 +179,7 @@ api.nvim_command(':command Md2pdf !pandoc % -o %:r.pdf --from markdown --templat
 -- ===                              Plugins                                 === "
 -- ============================================================================ "
 
-cmd 'colorscheme nord'
+-- cmd 'colorscheme nord'
 require("config")
 require("utils")
 require("plugins").setup()
