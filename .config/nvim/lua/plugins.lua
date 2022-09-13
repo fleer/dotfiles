@@ -809,6 +809,7 @@ function M.setup()
         )
         vim.cmd([[
           let g:better_whitespace_filetypes_blacklist=['startify', 'packer', 'toggleterm', 'diff', 'git', 'gitcommit', 'unite', 'qf', 'help', 'markdown', 'fugitive']
+          let g:better_whitespace_operator=''
         ]])
       end
 

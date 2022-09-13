@@ -130,6 +130,14 @@ local function normal_keymap()
     f = keymap_f,
     p = keymap_p,
 
+    --  o = { [[ <Esc><Cmd>lua require('spectre').open()<CR>]], "Open" },
+    s = {
+      name = "Search",
+      c = { [[ <Esc><Cmd>lua require('utils.cht').cht_input()<CR>]], "cht.sh" },
+      s = { [[ <Esc><Cmd>lua require('utils.term').so()<CR>]], "Stack Overflow" },
+      w = { [[ <Esc><Cmd>lua require("telescope").extensions.arecibo.websearch()<CR>]], "Web" },
+    },
+
     z = {
       name = "System",
       c = { "<cmd>PackerCompile<cr>", "Compile" },

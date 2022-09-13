@@ -13,3 +13,6 @@ opt.foldexpr = "nvim_treesitter#foldexpr()"
 --[[ opt.foldlevel = 99 ]]
 --[[ opt.foldlevelstart = -1 ]]
 --[[ opt.foldenable = true ]]
+
+-- Set scrollback size
+opt.scrollback = 100000

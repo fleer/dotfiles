@@ -22,7 +22,7 @@ local sources = {
   -- formatting
   b.formatting.prettier,
   b.formatting.eslint_d,
-  b.formatting.sqlfluff.with({ extra_args = { "--dialect", "postgres" } }),
+  --[[ b.formatting.sqlfluff.with({ extra_args = { "--dialect", "postgres" } }), ]]
   b.formatting.shfmt,
   b.formatting.fixjson,
   b.formatting.black.with { extra_args = { "--fast" } },
@@ -38,7 +38,7 @@ local sources = {
   b.diagnostics.flake8,
   b.diagnostics.tsc,
   b.diagnostics.mypy,
-  b.diagnostics.sqlfluff.with({ extra_args = { "--dialect", "postgres" } }),
+  --[[ b.diagnostics.sqlfluff.with({ extra_args = { "--dialect", "postgres" } }), ]]
 
   -- with_root_file(b.diagnostics.selene, "selene.toml"),
   -- with_diagnostics_code(b.diagnostics.shellcheck),
