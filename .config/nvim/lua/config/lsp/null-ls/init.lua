@@ -34,7 +34,6 @@ local sources = {
   b.diagnostics.write_good.with({ filetypes = { "md", "markdown", "markdown.pandoc", "vimwiki" } }),
   b.diagnostics.eslint_d,
   -- b.diagnostics.markdownlint,
-  b.diagnostics.eslint_d,
   b.diagnostics.flake8,
   b.diagnostics.tsc,
   b.diagnostics.mypy,

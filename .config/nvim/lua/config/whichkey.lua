@@ -124,6 +124,7 @@ local function normal_keymap()
       s = { "<cmd>Git<CR>", "Status" },
       p = { "<cmd>Git push<CR>", "Push" },
       b = { "<cmd>Git blame<CR>", "Blame" },
+      d = { "<cmd>DiffviewOpen<cr>", "Diffview" },
     },
 
 

@@ -238,12 +238,24 @@ function M.setup()
       end,
 
       requires = {
-        { "nvim-treesitter/nvim-treesitter-textobjects" },
-        "windwp/nvim-ts-autotag",
-        "p00f/nvim-ts-rainbow",
-        "JoosepAlviste/nvim-ts-context-commentstring",
+        { "nvim-treesitter/nvim-treesitter-textobjects", event = "BufReadPre" },
+        { "windwp/nvim-ts-autotag", event = "InsertEnter" },
+        { "JoosepAlviste/nvim-ts-context-commentstring", event = "BufReadPre" },
+        { "p00f/nvim-ts-rainbow", event = "BufReadPre" },
+        { "RRethy/nvim-treesitter-textsubjects", event = "BufReadPre" },
+        { "nvim-treesitter/playground", cmd = { "TSPlaygroundToggle" } },
+        -- Enable semantic highlight to highlight arguments definitions and usages,
+        -- asynchronously, using Treesitter
+        {
+          "m-demare/hlargs.nvim",
+          config = function()
+            require("config.hlargs").setup()
+          end,
+          disable = false,
+        },
       },
     }
+
 
     -- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ --
     -- ━━━━━━━━━━━━━━━━━❰ telescope ❱━━━━━━━━━━━━━━━━━━━ --
@@ -362,12 +374,12 @@ function M.setup()
         "typescript.nvim",
         "nvim-lsp-ts-utils",
         "nvim-navic",
+        "inlay-hints.nvim",
       },
       config = function()
         require("config.lsp").setup()
       end,
       requires = {
-        -- "williamboman/nvim-lsp-installer",
         "williamboman/mason.nvim",
         "williamboman/mason-lspconfig.nvim",
         "WhoIsSethDaniel/mason-tool-installer.nvim",
@@ -389,8 +401,21 @@ function M.setup()
             require("nvim-navic").setup {}
           end,
         },
-        -- "ray-x/lsp_signature.nvim",
-      },
+        {
+          "simrat39/inlay-hints.nvim",
+          config = function()
+            require("inlay-hints").setup()
+          end,
+        },
+        -- Support for semantic tokens for Neovim is still under development.
+        {
+          "theHamsta/nvim-semantic-tokens",
+          config = function()
+            require("config.semantictokens").setup()
+          end,
+          disable = false,
+        },
+    },
     }
 
     -- lspsaga.nvim
@@ -445,6 +470,13 @@ function M.setup()
     use {
       'simrat39/rust-tools.nvim'
     }
+
+    ---- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ --
+    ---- ━━━━━━━━━━━━━━━━━❰ Quarto ❱━━━━━━━━━━━━━━━━━━━━━━ --
+    use { 'quarto-dev/quarto-nvim',
+      requires = {'neovim/nvim-lspconfig'},
+    }
+
     ---- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ --
     ---- ━━━━━━━━━━━━━━━━━❰ testing ❱━━━━━━━━━━━━━━━━━━━━━━ --
     use {
@@ -808,7 +840,7 @@ function M.setup()
           { noremap = true, silent = true }
         )
         vim.cmd([[
-          let g:better_whitespace_filetypes_blacklist=['startify', 'packer', 'toggleterm', 'diff', 'git', 'gitcommit', 'unite', 'qf', 'help', 'markdown', 'fugitive']
+          let g:better_whitespace_filetypes_blacklist=['startify', 'packer', 'toggleterm', 'diff', 'git', 'gitcommit', 'unite', 'qf', 'help', 'markdown', 'fugitive', 'ranger', '']
           let g:better_whitespace_operator=''
         ]])
       end

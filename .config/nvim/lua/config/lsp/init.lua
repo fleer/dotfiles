@@ -1,7 +1,17 @@
 local M = {}
 
 local servers = {
-  gopls = {},
+  gopls = {
+ hints = {
+        assignVariableTypes = true,
+        compositeLiteralFields = true,
+        compositeLiteralTypes = true,
+        constantValues = true,
+        functionTypeParameters = true,
+        parameterNames = true,
+        rangeVariableTypes = true,
+      },
+  },
   html = {},
   -- arduino_language_server = {},
   r_language_server = {},
@@ -59,10 +69,40 @@ local servers = {
             [vim.fn.expand "$VIMRUNTIME/lua/vim/lsp"] = true,
           },
         },
+      hint = {
+        enable = true,
+      },
       },
     },
   },
-  tsserver = {},
+  tsserver = {
+    disable_formatting = true,
+    settings = {
+      javascript = {
+        inlayHints = {
+          includeInlayEnumMemberValueHints = true,
+          includeInlayFunctionLikeReturnTypeHints = true,
+          includeInlayFunctionParameterTypeHints = true,
+          includeInlayParameterNameHints = "all", -- 'none' | 'literals' | 'all';
+          includeInlayParameterNameHintsWhenArgumentMatchesName = true,
+          includeInlayPropertyDeclarationTypeHints = true,
+          includeInlayVariableTypeHints = true,
+        },
+      },
+      typescript = {
+        inlayHints = {
+          includeInlayEnumMemberValueHints = true,
+          includeInlayFunctionLikeReturnTypeHints = true,
+          includeInlayFunctionParameterTypeHints = true,
+          includeInlayParameterNameHints = "all", -- 'none' | 'literals' | 'all';
+          includeInlayParameterNameHintsWhenArgumentMatchesName = true,
+          includeInlayPropertyDeclarationTypeHints = true,
+          includeInlayVariableTypeHints = true,
+        },
+      },
+    },
+
+  },
   angularls = {},
   vimls = {},
 }
@@ -76,6 +116,8 @@ local servers = {
 -- }
 
 local function on_attach(client, bufnr)
+  local caps = client.server_capabilities
+
   -- Enable completion triggered by <C-X><C-O>
   -- See `:help omnifunc` and `:help ins-completion` for more information.
   vim.api.nvim_buf_set_option(bufnr, "omnifunc", "v:lua.vim.lsp.omnifunc")
@@ -102,6 +144,24 @@ local function on_attach(client, bufnr)
   if client.server_capabilities.documentSymbolProvider then
     local navic = require "nvim-navic"
     navic.attach(client, bufnr)
+  end
+
+  -- inlay-hints
+  local ih = require "inlay-hints"
+  ih.on_attach(client, bufnr)
+
+  -- semantic highlighting
+  if caps.semanticTokensProvider and caps.semanticTokensProvider.full then
+    local augroup = vim.api.nvim_create_augroup("SemanticTokens", {})
+    vim.api.nvim_create_autocmd("TextChanged", {
+      group = augroup,
+      buffer = bufnr,
+      callback = function()
+        vim.lsp.buf.semantic_tokens_full()
+      end,
+    })
+    -- fire it first time on load as well
+    vim.lsp.buf.semantic_tokens_full()
   end
 end
 
