@@ -9,8 +9,20 @@ alias wetter="curl wttr.in/Lemgo"
 # Prettify ls
 alias ls="ls -FHG"
 
-# k9s
+# Kubernetes
+## k9s
+
 alias k9s="docker run --rm -it -v ~/.kube/config:/root/.kube/config quay.io/derailed/k9s"
+
+# Minio Client
+
+alias mc="docker run -it  -p 9002:9002 --entrypoint=/bin/sh minio/mc"
+
+## kubectl
+
+# Remove all pods that are not running
+alias kubepodclean="kubectl delete pod --field-selector=status.phase!=Running"
+
 
 # WSL
 # Set date and time
