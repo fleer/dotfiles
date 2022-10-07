@@ -15,6 +15,7 @@ function M.setup()
       },
       require "neotest-rust",
     },
+    icons = {passed = "✔", failed = "❌", skipped = "⚡", running = "⏳", unknown = "❔"},
     -- overseer.nvim
     consumers = {
       overseer = require "neotest.consumers.overseer",
