@@ -104,7 +104,7 @@ function M.setup()
 
     use { --Toggle terminal with ctrl-t
       "akinsho/toggleterm.nvim",
-      tag = 'v1.*',
+      tag = '*',
       config = function()
         require('config.toggleterm').setup()
       end
