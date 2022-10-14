@@ -146,22 +146,28 @@ local function on_attach(client, bufnr)
     navic.attach(client, bufnr)
   end
 
-  -- inlay-hints
-  local ih = require "inlay-hints"
-  ih.on_attach(client, bufnr)
+  if client.name ~= "null-ls" then
 
-  -- semantic highlighting
-  if caps.semanticTokensProvider and caps.semanticTokensProvider.full then
-    local augroup = vim.api.nvim_create_augroup("SemanticTokens", {})
-    vim.api.nvim_create_autocmd("TextChanged", {
-      group = augroup,
-      buffer = bufnr,
-      callback = function()
-        vim.lsp.buf.semantic_tokens_full()
-      end,
-    })
-    -- fire it first time on load as well
-    vim.lsp.buf.semantic_tokens_full()
+    -- aerial.nvim
+    require("aerial").on_attach(client, bufnr)
+
+    -- inlay-hints
+    local ih = require "inlay-hints"
+    ih.on_attach(client, bufnr)
+
+    -- semantic highlighting
+    if caps.semanticTokensProvider and caps.semanticTokensProvider.full then
+      local augroup = vim.api.nvim_create_augroup("SemanticTokens", {})
+      vim.api.nvim_create_autocmd("TextChanged", {
+        group = augroup,
+        buffer = bufnr,
+        callback = function()
+          vim.lsp.buf.semantic_tokens_full()
+        end,
+      })
+      -- fire it first time on load as well
+      vim.lsp.buf.semantic_tokens_full()
+    end
   end
 end
 

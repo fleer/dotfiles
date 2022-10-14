@@ -46,7 +46,7 @@ local function normal_keymap()
     s = { "<cmd>lua require('telescope.builtin').lsp_document_symbols()<cr>", "Functions" },
     S = { "<cmd>lua require('telescope.builtin').lsp_dynamic_workspace_symbols()<cr>", "Workspace Functions" },
     t = { "<cmd>TodoTelescope<cr>", "TODO" },
-    r = { "<cmd>lua require('utils.finder').file_browser()<cr>", "Browser" },
+    r = { "<cmd>lua require'telescope'.extensions.file_browser.file_browser()<cr>", "File Browser"},
     w = { "<cmd>lua require('utils.finder').current_buffer_fuzzy_find()<cr>", "Current Buffer" },
   }
 
@@ -73,8 +73,9 @@ local function normal_keymap()
       d = { "<cmd>DogeGenerate<Cr>", "Generate Doc" },
       -- g = { "<cmd>Neogen func<Cr>", "Generate Func Doc" },
       -- G = { "<cmd>Neogen class<Cr>", "Generate Class Doc" },
-      r = { "<cmd>Lspsaga rename<cr>", "Rename" },
+      --[[ r = { "<cmd>Lspsaga rename<cr>", "Rename" }, ]]
       l = { "<cmd>lua require('telescope.builtin').lsp_references()<cr>", "Find References" },
+      o = { "<cmd>Telescope aerial<Cr>", "Outline" },
       x = "Swap Next Parameter",
       X = "Swap Prev Parameter",
       f = "Select Outer Function",

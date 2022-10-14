@@ -2,6 +2,7 @@ local M = {}
 
 local nls = require "null-ls"
 local nls_utils = require "null-ls.utils"
+local refurb = require "config.lsp.null-ls.diagnostics.refurb"
 local b = nls.builtins
 
 local with_diagnostics_code = function(builtin)
@@ -18,6 +19,7 @@ local with_root_file = function(builtin, file)
   }
 end
 
+-- TODO: create own file in ./diagnostics/ for all sources
 local sources = {
   -- formatting
   b.formatting.prettier,
@@ -58,6 +60,8 @@ local sources = {
 
   -- hover
   b.hover.dictionary,
+  -- Python 10 refurb
+  refurb,
 }
 
 function M.setup(opts)

@@ -25,11 +25,11 @@ dashboard.section.buttons.val = {
   button("SPC t o", "  Recently opened files"),
   button("SPC t f", "  Find file"),
   button("SPC t l", "  Find word"),
-  button("SPC t F", "  File browser"),
+  button("LEADER f r", "  File browser"),
   button("SPC t 1", "  Find repo"),
   button("SPC t s", "  Open session"),
   button("SPC c n", "  New file"),
-  button("SPC p u", "  Update plugins"),
+  button("LEADER z u", "  Update plugins"),
   button("q", "  Quit", "<Cmd>qa<CR>"),
 }
 

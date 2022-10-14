@@ -122,8 +122,6 @@ function M.setup()
 
     use {
       'folke/todo-comments.nvim',
-      wants = "plenary.nvim",
-      requires = { "nvim-lua/plenary.nvim" },
       config = function()
         -- require("config.todocomments").setup { }
         require("todo-comments").setup {}
@@ -274,6 +272,8 @@ function M.setup()
         "telescope-fzf-native.nvim",
         "telescope-smart-history.nvim",
         "telescope-project.nvim",
+        "aerial.nvim",
+        "telescope-file-browser.nvim",
         -- "project.nvim",
       },
       requires = {
@@ -282,6 +282,7 @@ function M.setup()
         { 'nvim-telescope/telescope-fzf-native.nvim', run = 'make' }, -- FZF sorter for telescope written in c
         { "nvim-telescope/telescope-smart-history.nvim" },
         { 'nvim-telescope/telescope-project.nvim' },
+     { "nvim-telescope/telescope-file-browser.nvim"},
 
         -- {
         --   "ahmedkhalf/project.nvim",
@@ -360,7 +361,6 @@ function M.setup()
       opt = true,
       -- event = "VimEnter",
       event = { "BufReadPre" },
-      -- wants = { "nvim-lsp-installer", "lsp_signature.nvim", "cmp-nvim-lsp" },
       wants = {
         -- "nvim-lsp-installer",
         "mason.nvim",
@@ -473,9 +473,27 @@ function M.setup()
 
     ---- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ --
     ---- ━━━━━━━━━━━━━━━━━❰ Quarto ❱━━━━━━━━━━━━━━━━━━━━━━ --
-    use { 'quarto-dev/quarto-nvim',
-      requires = {'neovim/nvim-lspconfig'},
-    }
+    --[[ use { 'quarto-dev/quarto-nvim', ]]
+    --[[   requires = {'neovim/nvim-lspconfig'}, ]]
+    --[[   opt = true, ]]
+    --[[   config = function() ]]
+    --[[     require'quarto'.setup{ ]]
+    --[[       closePreviewOnExit = true, -- close preview terminal on closing of qmd file buffer ]]
+    --[[       diagnostics = { ]]
+    --[[         enabled = true, -- enable diagnostics for embedded languages ]]
+    --[[         languages = {'r', 'python', 'julia'} ]]
+    --[[       } ]]
+    --[[     } ]]
+    --[[   end, ]]
+    --[[   cmd = {"QuartoPreview"} ]]
+    --[[ } ]]
+    use({
+       "quarto-dev/quarto-vim",
+       requires = {
+          {"vim-pandoc/vim-pandoc-syntax"},
+       },
+       ft = {"quarto"},
+    })
 
     ---- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ --
     ---- ━━━━━━━━━━━━━━━━━❰ testing ❱━━━━━━━━━━━━━━━━━━━━━━ --
@@ -984,6 +1002,15 @@ function M.setup()
       end
     }
 
+    --sidebar for code outline
+    use {
+      "stevearc/aerial.nvim",
+      config = function()
+        require("aerial").setup()
+      end,
+      module = { "aerial" },
+      cmd = { "AerialToggle" },
+    }
     -- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ --
     -- ━━━━━━━━━━━━━━━━━❰ color/colorschemes ❱━━━━━━━━━━━━━━━━━━━━━━━━ --
     --

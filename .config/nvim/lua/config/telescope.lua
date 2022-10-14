@@ -49,10 +49,15 @@ function M.setup()
       --   hidden_files = false,
       --   theme = "dropdown",
       -- },
+      aerial = {
+        show_nesting = true,
+      },
     }
   }
 
   telescope.load_extension "project" -- telescope-project.nvim
+  telescope.load_extension "aerial"
+  telescope.load_extension "file_browser"
 
   -- vim.api.nvim_set_keymap(
   --   'n',
