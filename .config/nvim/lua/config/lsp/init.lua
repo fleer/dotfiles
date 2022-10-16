@@ -178,7 +178,7 @@ capabilities.textDocument.foldingRange = {
   lineFoldingOnly = true,
 }
 
-M.capabilities = require("cmp_nvim_lsp").update_capabilities(capabilities) -- for nvim-cmp
+M.capabilities = require("cmp_nvim_lsp").default_capabilities(capabilities) -- for nvim-cmp
 
 local opts = {
   on_attach = on_attach,
