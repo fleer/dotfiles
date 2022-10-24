@@ -12,11 +12,11 @@ alias ls="ls -FHG"
 # Kubernetes
 ## k9s
 
-alias k9s="docker run --rm -it -v ~/.kube/config:/root/.kube/config quay.io/derailed/k9s"
+alias k9s="docker run --rm -it -v ~/.kube/config:/root/.kube/config derailed/k9s"
 
 # Minio Client
 
-alias mc="docker run -it  -p 9002:9002 --entrypoint=/bin/sh minio/mc"
+alias minio_cli="docker run -it  -p 9002:9002 --entrypoint=/bin/sh minio/mc"
 
 ## kubectl
 
