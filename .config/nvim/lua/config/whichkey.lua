@@ -70,9 +70,8 @@ local function normal_keymap()
 
     c = {
       name = "Code",
-      d = { "<cmd>DogeGenerate<Cr>", "Generate Doc" },
-      -- g = { "<cmd>Neogen func<Cr>", "Generate Func Doc" },
-      -- G = { "<cmd>Neogen class<Cr>", "Generate Class Doc" },
+      --[[ d = { "<cmd>DogeGenerate<Cr>", "Generate Doc" }, ]]
+      d = { "<cmd>Neogen<Cr>", "Generate Doc" },
       --[[ r = { "<cmd>Lspsaga rename<cr>", "Rename" }, ]]
       l = { "<cmd>lua require('telescope.builtin').lsp_references()<cr>", "Find References" },
       o = { "<cmd>Telescope aerial<Cr>", "Outline" },
@@ -183,6 +182,7 @@ local function code_keymap()
         name = "Code",
         r = { "<cmd>update<CR><cmd>exec '!python3' shellescape(@%, 1)<cr>", "Run" },
         m = { "<cmd>TermExec cmd='nodemon -e py %'<cr>", "Monitor" },
+        i = { "<cmd>cexpr system('refurb --quiet ' . shellescape(expand('%'))) | copen<cr>", "Inspect" },
       }
     elseif ft == "lua" then
       keymap = {
