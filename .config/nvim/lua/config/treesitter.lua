@@ -1,6 +1,10 @@
 local M = {}
 
 function M.setup()
+  -- use treesitter markdown parser with octo buffers
+  local ft_to_parser = require("nvim-treesitter.parsers").filetype_to_parsername
+  ft_to_parser.octo = "markdown"
+  -- general config
   require("nvim-treesitter.configs").setup {
     -- One of "all", "maintained" (parsers with maintainers), or a list of languages
     -- "maintained" deprecated

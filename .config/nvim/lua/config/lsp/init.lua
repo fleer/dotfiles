@@ -2,15 +2,15 @@ local M = {}
 
 local servers = {
   gopls = {
- hints = {
-        assignVariableTypes = true,
-        compositeLiteralFields = true,
-        compositeLiteralTypes = true,
-        constantValues = true,
-        functionTypeParameters = true,
-        parameterNames = true,
-        rangeVariableTypes = true,
-      },
+    hints = {
+      assignVariableTypes = true,
+      compositeLiteralFields = true,
+      compositeLiteralTypes = true,
+      constantValues = true,
+      functionTypeParameters = true,
+      parameterNames = true,
+      rangeVariableTypes = true,
+    },
   },
   html = {},
   -- arduino_language_server = {},
@@ -30,11 +30,11 @@ local servers = {
           enable = true,
         },
         schemas = {
-          ["https://raw.githubusercontent.com/instrumenta/kubernetes-json-schema/master/master-standalone-strict/all.json"] = '/*-k8s.yaml',
-          ["https://raw.githubusercontent.com/argoproj/argo-workflows/master/api/jsonschema/schema.json"] = '*-argo.yaml',
-        }
-      }
-    }
+          ["https://raw.githubusercontent.com/instrumenta/kubernetes-json-schema/master/master-standalone-strict/all.json"] = "/*-k8s.yaml",
+          ["https://raw.githubusercontent.com/argoproj/argo-workflows/master/api/jsonschema/schema.json"] = "*-argo.yaml",
+        },
+      },
+    },
   },
   pyright = {},
   dockerls = {},
@@ -69,9 +69,9 @@ local servers = {
             [vim.fn.expand "$VIMRUNTIME/lua/vim/lsp"] = true,
           },
         },
-      hint = {
-        enable = true,
-      },
+        hint = {
+          enable = true,
+        },
       },
     },
   },
@@ -101,10 +101,10 @@ local servers = {
         },
       },
     },
-
   },
   angularls = {},
   vimls = {},
+  julials = {},
 }
 
 -- local lsp_signature = require "lsp_signature"
@@ -147,9 +147,8 @@ local function on_attach(client, bufnr)
   end
 
   if client.name ~= "null-ls" then
-
     -- aerial.nvim
-    require("aerial").on_attach(client, bufnr)
+    --[[ require("aerial").on_attach(client, bufnr) ]]
 
     -- inlay-hints
     local ih = require "inlay-hints"

@@ -582,24 +582,6 @@ function M.setup()
         require("overseer").setup()
       end,
     }
-    ---- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ --
-    ---- ━━━━━━━━━━━━━━━❰ folding ❱━━━━━━━━━━━━━━━━━━━━━━━ --
-
-    -- use {
-    --   "kevinhwang91/nvim-ufo",
-    --   opt = true,
-    --   event = { "BufReadPre" },
-    --   wants = { "promise-async" },
-    --   requires = "kevinhwang91/promise-async",
-    --   config = function()
-    --     require("ufo").setup {
-    --       provider_selector = function(bufnr, filetype)
-    --         return { "lsp", "treesitter", "indent" }
-    --       end,
-    --     }
-    --     vim.keymap.set("n", "zR", require("ufo").openAllFolds)
-    --     vim.keymap.set("n", "zM", require("ufo").closeAllFolds)
-    --   endwq-- }
 
     ---- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ --
     ---- ━━━━━━━━━━━━━━━━━━━━━━━━━━❰ git ❱━━━━━━━━━━━━━━━━ --
@@ -707,39 +689,6 @@ function M.setup()
       "SmiteshP/nvim-navic",
       requires = "neovim/nvim-lspconfig",
     }
-    ----[===[
-    --use { -- A neovim tabline plugin.
-    --'romgrk/barbar.nvim',
-    --config = [[ require('plugins/barbar_nvim') ]]
-    --}
-    ----]===]
-
-    ---- use {
-    ----   'kdheepak/tabline.nvim',
-    ----   config = function()
-    ----     require'tabline'.setup {
-    ----       -- Defaults configuration options
-    ----       enable = true,
-    ----       options = {
-    ----       -- If lualine is installed tabline will use separators configured in lualine by default.
-    ----       -- These options can be used to override those settings.
-    ----         section_separators = {'', ''},
-    ----         component_separators = {'', ''},
-    ----         max_bufferline_percent = 66, -- set to nil by default, and it uses vim.o.columns * 2/3
-    ----         show_tabs_always = false, -- this shows tabs only when there are more than one tab or if the first tab is named
-    ----         show_all_buffers = false, -- Ony shows visible buffers in sections aka tabs
-    ----         show_devicons = true, -- this shows devicons in buffer section
-    ----         show_bufnr = false, -- this appends [bufnr] to buffer section,
-    ----         show_filename_only = true, -- shows base filename only instead of relative path in filename
-    ----       }
-    ----     }
-    ----     vim.cmd[[
-    ----       set guioptions-=e " Use showtabline in gui vim
-    ----       set sessionoptions+=tabpages,globals " store tabpages and globals in session
-    ----     ]]
-    ----   end,
-    ----   requires = { { 'hoob3rt/lualine.nvim', opt=true }, {'kyazdani42/nvim-web-devicons', opt = true} }
-    ---- }
 
     -- Buffer line
     --
@@ -755,15 +704,6 @@ function M.setup()
     -- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ --
     -- ━━━━━━━━━━━━━━━━━❰ utilities ❱━━━━━━━━━━━━━━━━━━━━━━━━━━━ --
 
-    -- Focus on one code region
-    use {
-      "hoschi/yode-nvim",
-      cmd = { "YodeCreateSeditorFloating", "YodeFloatToMainWindow", "YodeCloneCurrentIntoFloat" },
-      config = function()
-        require("yode-nvim").setup {}
-      end,
-    }
-
     -- Legendary
     -- User CTRL-P to get available commands
     use {
@@ -773,6 +713,7 @@ function M.setup()
         require("config.legendary").setup()
       end,
       requires = { "stevearc/dressing.nvim" },
+      disable = true,
     }
 
     use { -- Vimwiki
@@ -814,6 +755,7 @@ function M.setup()
         au BufRead,BufNewFile *.wiki set filetype=vimwiki
       ]]
       end,
+      disable = true,
     }
 
     -- Taskwarrior integration
@@ -886,24 +828,6 @@ function M.setup()
     use {
       "powerman/vim-plugin-AnsiEsc",
     }
-    -- use {
-    --   'chrisbra/unicode.vim',
-    --   config = function()
-    --     vim.g.Unicode_ShowPreviewWindow = 1
-    --     vim.api.nvim_set_keymap(
-    --         'n',
-    --         'ga',
-    --         '<Plug>(UnicodeGA)',
-    --         {noremap = true, silent = true}
-    --     )
-    --     vim.api.nvim_set_keymap(
-    --         'n',
-    --         '<leader>fu',
-    --         '<Plug>(UnicodeFuzzy)',
-    --         {noremap = true, silent = true}
-    --     )
-    --   end
-    -- }
 
     -- ============================================================================ "
     -- ===                                 Markdown.                              === "
@@ -912,11 +836,20 @@ function M.setup()
     -- Markdown
     use {
       "iamcco/markdown-preview.nvim",
+      opt = true,
       run = function()
         vim.fn["mkdp#util#install"]()
       end,
-      ft = "md",
+      ft = "markdown",
       cmd = { "MarkdownPreview" },
+      requires = { "zhaozg/vim-diagram", "aklt/plantuml-syntax" },
+    }
+    use {
+      "jakewvincent/mkdnflow.nvim",
+      config = function()
+        require("mkdnflow").setup {}
+      end,
+      ft = "markdown",
     }
 
     use {
@@ -980,6 +913,17 @@ function M.setup()
           -- refer to the configuration section below
         }
       end,
+    }
+
+    -- auto resize windows
+    use {
+      "beauwilliams/focus.nvim",
+      cmd = { "FocusEnable", "FocusMaxOrEqual" },
+      module = "focus",
+      config = function()
+        require("focus").setup { hybridnumber = true, excluded_filetypes = { "toggleterm", "NvimTree" } }
+      end,
+      disable = false,
     }
 
     --sidebar for code outline

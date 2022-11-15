@@ -5,6 +5,16 @@ function M.setup(servers, options)
   local icons = require "config.icons"
 
   require("mason").setup {
+
+    -- The provider implementations to use for resolving package metadata (latest version, available versions, etc.).
+    -- Accepts multiple entries, where later entries will be used as fallback should prior providers fail.
+    -- Builtin providers are:
+    --   - mason.providers.registry-api (default) - uses the https://api.mason-registry.dev API
+    --   - mason.providers.client                 - uses only client-side tooling to resolve metadata
+    providers = {
+      "mason.providers.registry-api",
+      "mason.providers.client",
+    },
     ui = {
       icons = {
         package_installed = icons.server_installed,
@@ -15,7 +25,19 @@ function M.setup(servers, options)
   }
 
   require("mason-tool-installer").setup {
-    ensure_installed = { "codelldb", "stylua", "shfmt", "shellcheck", "black", "isort", "prettierd", "flake8", "mypy", "debugpy" , "fixjson"},
+    ensure_installed = {
+      "codelldb",
+      "stylua",
+      "shfmt",
+      "shellcheck",
+      "black",
+      "isort",
+      "prettierd",
+      "flake8",
+      "mypy",
+      "debugpy",
+      "fixjson",
+    },
     auto_update = false,
     run_on_start = true,
   }
@@ -38,8 +60,8 @@ function M.setup(servers, options)
     end,
     ["sumneko_lua"] = function()
       local opts = vim.tbl_deep_extend("force", options, servers["sumneko_lua"] or {})
-      require("neodev").setup {  }
-      lspconfig.sumneko_lua.setup{opts}
+      require("neodev").setup {}
+      lspconfig.sumneko_lua.setup { opts }
     end,
     ["rust_analyzer"] = function()
       local opts = vim.tbl_deep_extend("force", options, servers["rust_analyzer"] or {})
@@ -65,7 +87,7 @@ function M.setup(servers, options)
           end,
           inlay_hints = {
             auto = false,
-          }
+          },
         },
         server = opts,
         dap = {
