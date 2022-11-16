@@ -129,6 +129,9 @@ local function normal_keymap()
       d = { "<cmd>DiffviewOpen<cr>", "Diffview" },
     },
 
+    r = {
+      name = "REPL",
+    },
 
     f = keymap_f,
     p = keymap_p,

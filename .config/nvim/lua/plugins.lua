@@ -110,6 +110,12 @@ function M.setup()
       end
     }
 
+    use {'hkupty/iron.nvim',
+      config = function()
+        require('config.iron').setup()
+      end
+    }
+
 
     -- WhichKey
     use {
