@@ -53,25 +53,27 @@ function M.setup()
 
 
     -- Packer can manage itself
-    use 'wbthomason/packer.nvim'
+    use "wbthomason/packer.nvim"
 
     -- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ --
     -- ━━━━━━━━━━━━━━❰ Misc ❱━━━━━━━━━━━━━━━━━━━━━━━━━━━ --
 
     --            Improve Start-UP time
     use { -- Speed up loading Lua modules in Neovim to improve startup time.
-      'lewis6991/impatient.nvim'
+      "lewis6991/impatient.nvim",
     }
 
     use { --  Easily speed up your neovim startup time!. A faster version of filetype.vim
-      'nathom/filetype.nvim'
+      "nathom/filetype.nvim",
     }
 
     use { "nvim-lua/plenary.nvim", module = "plenary" }
 
     use { -- lua `fork` of vim-web-devicons for neovim
-      'kyazdani42/nvim-web-devicons',
-      config = function() require('nvim-web-devicons') end
+      "kyazdani42/nvim-web-devicons",
+      config = function()
+        require "nvim-web-devicons"
+      end,
     }
 
     -- Notification
@@ -84,7 +86,7 @@ function M.setup()
     }
 
     use { -- repeat plugin maps with "."
-      'tpope/vim-repeat'
+      "tpope/vim-repeat",
     }
 
     -- Better Netrw
@@ -104,13 +106,13 @@ function M.setup()
 
     use { --Toggle terminal with ctrl-t
       "akinsho/toggleterm.nvim",
-      tag = '*',
+      tag = "*",
       config = function()
-        require('config.toggleterm').setup()
-      end
+        require("config.toggleterm").setup()
+      end,
     }
 
-    use {'hkupty/iron.nvim',
+    use {"hkupty/iron.nvim",
       config = function()
         require('config.iron').setup()
       end
@@ -127,7 +129,7 @@ function M.setup()
     }
 
     use {
-      'folke/todo-comments.nvim',
+      "folke/todo-comments.nvim",
       config = function()
         -- require("config.todocomments").setup { }
         require("todo-comments").setup {}
@@ -166,13 +168,13 @@ function M.setup()
       Now press cs'<q> to change it to
        <q>Hello world!</q>
       ]] --
-      'tpope/vim-surround', event = "InsertEnter"
+      "tpope/vim-surround", event = "InsertEnter",
     }
 
     use {
       -- Vim plugin that provides additional text objects
       -- To change the text in the next pair of parentheses, use the cin) command
-      'wellle/targets.vim', event = "CursorMoved"
+      "wellle/targets.vim", event = "CursorMoved",
     }
 
     use {
@@ -195,34 +197,35 @@ function M.setup()
 
         Lorem ipsum d<cursor>olor sit amet.
       --]]
-      'easymotion/vim-easymotion'
+      "easymotion/vim-easymotion",
     }
     use { "andymass/vim-matchup", event = "CursorMoved" }
 
     use {
       -- Quick navigation through quickfix list
-      'tpope/vim-unimpaired'
+      "tpope/vim-unimpaired",
     }
 
     use {
       -- Multi Cursor
-      'mg979/vim-visual-multi'
+      "mg979/vim-visual-multi",
     }
 
     use {
       -- An always-on highlight for a unique character in every word on a line to help you use f, F and family.
-      'unblevable/quick-scope',
+      "unblevable/quick-scope",
       config = function()
         -- Trigger a highlight in the appropriate direction only when pressing these keys:
-        vim.g.qs_highlight_on_keys = { 'f', 'F', 't', 'T' }
-      end
+        vim.g.qs_highlight_on_keys = { "f", "F", "t", "T" }
+      end,
     }
 
     -- Buffer
     use { "kazhala/close-buffers.nvim", cmd = { "BDelete", "BWipeout" } }
 
     -- Better Marks and Bookmarks
-    use { "chentoast/marks.nvim",
+    use {
+      "chentoast/marks.nvim",
       event = "BufReadPre",
       config = function()
         require("marks").setup {}
@@ -233,12 +236,12 @@ function M.setup()
     ---- ━━━━━━━━━━━━━━━━━━━━━━━━━━❰ LSP & Tree Sitter❱━━━ --
     --
     use {
-      'nvim-treesitter/nvim-treesitter',
+      "nvim-treesitter/nvim-treesitter",
       opt = true,
       event = "BufRead",
-      run = ':TSUpdate',
+      run = ":TSUpdate",
       config = function()
-        require 'config.treesitter'.setup()
+        require("config.treesitter").setup()
       end,
 
       requires = {
@@ -260,12 +263,11 @@ function M.setup()
       },
     }
 
-
     -- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ --
     -- ━━━━━━━━━━━━━━━━━❰ telescope ❱━━━━━━━━━━━━━━━━━━━ --
 
     use { -- Find, Filter, Preview, Pick. All lua, all the time.
-      'nvim-telescope/telescope.nvim',
+      "nvim-telescope/telescope.nvim",
       opt = true,
       config = function()
         require("config.telescope").setup()
@@ -283,12 +285,12 @@ function M.setup()
         -- "project.nvim",
       },
       requires = {
-        { 'nvim-lua/popup.nvim' },
-        { 'nvim-lua/plenary.nvim' },
-        { 'nvim-telescope/telescope-fzf-native.nvim', run = 'make' }, -- FZF sorter for telescope written in c
+        { "nvim-lua/popup.nvim" },
+        { "nvim-lua/plenary.nvim" },
+        { "nvim-telescope/telescope-fzf-native.nvim", run = "make" }, -- FZF sorter for telescope written in c
         { "nvim-telescope/telescope-smart-history.nvim" },
-        { 'nvim-telescope/telescope-project.nvim' },
-     { "nvim-telescope/telescope-file-browser.nvim"},
+        { "nvim-telescope/telescope-project.nvim" },
+        { "nvim-telescope/telescope-file-browser.nvim" },
 
         -- {
         --   "ahmedkhalf/project.nvim",
@@ -421,7 +423,7 @@ function M.setup()
           end,
           disable = false,
         },
-    },
+      },
     }
 
     -- lspsaga.nvim
@@ -450,31 +452,31 @@ function M.setup()
     ---- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ --
     ---- ━━━━━━━━━━━━━━━━━❰ Python ❱━━━━━━━━━━━━━━━━━━━━━━ --
     use {
-      'tmhedberg/SimpylFold',
+      "tmhedberg/SimpylFold",
       config = function()
         -- Preview docstring in fold text
         vim.g.SimpylFold_docstring_preview = 1
-      end
+      end,
     }
 
     ---- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ --
     ---- ━━━━━━━━━━━━━━━━━❰ R ❱━━━━━━━━━━━━━━━━━━━━━━ --
     use {
-      'jalvesaq/Nvim-R',
-      branch = 'stable'
+      "jalvesaq/Nvim-R",
+      branch = "stable",
     }
 
     ---- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ --
     ---- ━━━━━━━━━━━━━━━━━❰ julia ❱━━━━━━━━━━━━━━━━━━━━━━ --
     use {
-      'JuliaEditorSupport/julia-vim'
+      "JuliaEditorSupport/julia-vim",
     }
 
     ---- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ --
     ---- ━━━━━━━━━━━━━━━━━❰ rust ❱━━━━━━━━━━━━━━━━━━━━━━ --
     -- To enable more of the features of rust-analyzer, such as inlay hints and more!
     use {
-      'simrat39/rust-tools.nvim'
+      "simrat39/rust-tools.nvim",
     }
 
     ---- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ --
@@ -493,13 +495,13 @@ function M.setup()
     --[[   end, ]]
     --[[   cmd = {"QuartoPreview"} ]]
     --[[ } ]]
-    use({
-       "quarto-dev/quarto-vim",
-       requires = {
-          {"vim-pandoc/vim-pandoc-syntax"},
-       },
-       ft = {"quarto"},
-    })
+    use {
+      "quarto-dev/quarto-vim",
+      requires = {
+        { "vim-pandoc/vim-pandoc-syntax" },
+      },
+      ft = { "quarto" },
+    }
 
     ---- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ --
     ---- ━━━━━━━━━━━━━━━━━❰ testing ❱━━━━━━━━━━━━━━━━━━━━━━ --
@@ -586,91 +588,78 @@ function M.setup()
         require("overseer").setup()
       end,
     }
-        ---- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ --
-    ---- ━━━━━━━━━━━━━━━❰ folding ❱━━━━━━━━━━━━━━━━━━━━━━━ --
-
-    -- use {
-    --   "kevinhwang91/nvim-ufo",
-    --   opt = true,
-    --   event = { "BufReadPre" },
-    --   wants = { "promise-async" },
-    --   requires = "kevinhwang91/promise-async",
-    --   config = function()
-    --     require("ufo").setup {
-    --       provider_selector = function(bufnr, filetype)
-    --         return { "lsp", "treesitter", "indent" }
-    --       end,
-    --     }
-    --     vim.keymap.set("n", "zR", require("ufo").openAllFolds)
-    --     vim.keymap.set("n", "zM", require("ufo").closeAllFolds)
-    --   endwq-- }
 
     ---- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ --
     ---- ━━━━━━━━━━━━━━━━━━━━━━━━━━❰ git ❱━━━━━━━━━━━━━━━━ --
 
     use { -- Git signs written in pure lua
-      'lewis6991/gitsigns.nvim',
+      "lewis6991/gitsigns.nvim",
       wants = "plenary.nvim",
       requires = { "nvim-lua/plenary.nvim" },
       -- tag = 'release', -- To use the latest release
       config = function()
-        require('gitsigns').setup {
-          signs                             = {
-            add          = { hl = 'GitSignsAdd', text = '│', numhl = 'GitSignsAddNr', linehl = 'GitSignsAddLn' },
-            change       = { hl = 'GitSignsChange', text = '│', numhl = 'GitSignsChangeNr', linehl = 'GitSignsChangeLn' },
-            delete       = { hl = 'GitSignsDelete', text = '_', numhl = 'GitSignsDeleteNr', linehl = 'GitSignsDeleteLn' },
-            topdelete    = { hl = 'GitSignsDelete', text = '‾', numhl = 'GitSignsDeleteNr', linehl = 'GitSignsDeleteLn' },
-            changedelete = { hl = 'GitSignsChange', text = '~', numhl = 'GitSignsChangeNr', linehl = 'GitSignsChangeLn' },
+        require("gitsigns").setup {
+          signs = {
+            add = { hl = "GitSignsAdd", text = "│", numhl = "GitSignsAddNr", linehl = "GitSignsAddLn" },
+            change = { hl = "GitSignsChange", text = "│", numhl = "GitSignsChangeNr", linehl = "GitSignsChangeLn" },
+            delete = { hl = "GitSignsDelete", text = "_", numhl = "GitSignsDeleteNr", linehl = "GitSignsDeleteLn" },
+            topdelete = { hl = "GitSignsDelete", text = "‾", numhl = "GitSignsDeleteNr", linehl = "GitSignsDeleteLn" },
+            changedelete = {
+              hl = "GitSignsChange",
+              text = "~",
+              numhl = "GitSignsChangeNr",
+              linehl = "GitSignsChangeLn",
+            },
           },
-          signcolumn                        = true, -- Toggle with `:Gitsigns toggle_signs`
-          numhl                             = false, -- Toggle with `:Gitsigns toggle_numhl`
-          linehl                            = false, -- Toggle with `:Gitsigns toggle_linehl`
-          word_diff                         = false, -- Toggle with `:Gitsigns toggle_word_diff`
-          keymaps                           = {
+          signcolumn = true, -- Toggle with `:Gitsigns toggle_signs`
+          numhl = false, -- Toggle with `:Gitsigns toggle_numhl`
+          linehl = false, -- Toggle with `:Gitsigns toggle_linehl`
+          word_diff = false, -- Toggle with `:Gitsigns toggle_word_diff`
+          keymaps = {
             -- Default keymap options
             noremap = true,
           },
-          watch_gitdir                      = {
+          watch_gitdir = {
             interval = 1000,
-            follow_files = true
+            follow_files = true,
           },
-          attach_to_untracked               = true,
-          current_line_blame                = true, -- Toggle with `:Gitsigns toggle_current_line_blame`
-          current_line_blame_opts           = {
+          attach_to_untracked = true,
+          current_line_blame = true, -- Toggle with `:Gitsigns toggle_current_line_blame`
+          current_line_blame_opts = {
             virt_text = true,
-            virt_text_pos = 'eol', -- 'eol' | 'overlay' | 'right_align'
+            virt_text_pos = "eol", -- 'eol' | 'overlay' | 'right_align'
             delay = 1000,
           },
           current_line_blame_formatter_opts = {
-            relative_time = false
+            relative_time = false,
           },
-          sign_priority                     = 6,
-          update_debounce                   = 100,
-          status_formatter                  = nil, -- Use default
-          max_file_length                   = 40000,
-          preview_config                    = {
+          sign_priority = 6,
+          update_debounce = 100,
+          status_formatter = nil, -- Use default
+          max_file_length = 40000,
+          preview_config = {
             -- Options passed to nvim_open_win
-            border = 'single',
-            style = 'minimal',
-            relative = 'cursor',
+            border = "single",
+            style = "minimal",
+            relative = "cursor",
             row = 0,
-            col = 1
+            col = 1,
           },
-          diff_opts                         = {
+          diff_opts = {
             internal = true, -- If vim.diff or luajit is present
           },
-          yadm                              = {
-            enable = false
+          yadm = {
+            enable = false,
           },
         }
-      end
+      end,
     }
 
     use {
-      'pwntester/octo.nvim',
+      "pwntester/octo.nvim",
       config = function()
-        require('octo').setup {}
-      end
+        require("octo").setup {}
+      end,
     }
 
     use {
@@ -682,21 +671,13 @@ function M.setup()
 
     use {
       -- Better git diff view
-      'sindrets/diffview.nvim',
-      requires = { 'nvim-lua/plenary.nvim',
-        'kyazdani42/nvim-web-devicons'
-      },
+      "sindrets/diffview.nvim",
+      requires = { "nvim-lua/plenary.nvim", "kyazdani42/nvim-web-devicons" },
       wants = "plenary.nvim",
     }
 
-
-
-
-
-
     ---- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ --
     ---- ━━━━━━━━━━━━━━━━━❰ status/bufferline ❱━━━━━━━━━━━━━━━━━━━ --
-
 
     -- Status line
     use {
@@ -712,41 +693,8 @@ function M.setup()
     -- Use nvim-navic to show current scope
     use {
       "SmiteshP/nvim-navic",
-      requires = "neovim/nvim-lspconfig"
+      requires = "neovim/nvim-lspconfig",
     }
-    ----[===[
-    --use { -- A neovim tabline plugin.
-    --'romgrk/barbar.nvim',
-    --config = [[ require('plugins/barbar_nvim') ]]
-    --}
-    ----]===]
-
-    ---- use {
-    ----   'kdheepak/tabline.nvim',
-    ----   config = function()
-    ----     require'tabline'.setup {
-    ----       -- Defaults configuration options
-    ----       enable = true,
-    ----       options = {
-    ----       -- If lualine is installed tabline will use separators configured in lualine by default.
-    ----       -- These options can be used to override those settings.
-    ----         section_separators = {'', ''},
-    ----         component_separators = {'', ''},
-    ----         max_bufferline_percent = 66, -- set to nil by default, and it uses vim.o.columns * 2/3
-    ----         show_tabs_always = false, -- this shows tabs only when there are more than one tab or if the first tab is named
-    ----         show_all_buffers = false, -- Ony shows visible buffers in sections aka tabs
-    ----         show_devicons = true, -- this shows devicons in buffer section
-    ----         show_bufnr = false, -- this appends [bufnr] to buffer section,
-    ----         show_filename_only = true, -- shows base filename only instead of relative path in filename
-    ----       }
-    ----     }
-    ----     vim.cmd[[
-    ----       set guioptions-=e " Use showtabline in gui vim
-    ----       set sessionoptions+=tabpages,globals " store tabpages and globals in session
-    ----     ]]
-    ----   end,
-    ----   requires = { { 'hoob3rt/lualine.nvim', opt=true }, {'kyazdani42/nvim-web-devicons', opt = true} }
-    ---- }
 
     -- Buffer line
     --
@@ -759,18 +707,8 @@ function M.setup()
       end,
     }
 
-
     -- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ --
     -- ━━━━━━━━━━━━━━━━━❰ utilities ❱━━━━━━━━━━━━━━━━━━━━━━━━━━━ --
-
-    -- Focus on one code region
-    use {
-      "hoschi/yode-nvim",
-      cmd = { "YodeCreateSeditorFloating", "YodeFloatToMainWindow", "YodeCloneCurrentIntoFloat" },
-      config = function()
-        require("yode-nvim").setup {}
-      end,
-    }
 
     -- Legendary
     -- User CTRL-P to get available commands
@@ -781,31 +719,35 @@ function M.setup()
         require("config.legendary").setup()
       end,
       requires = { "stevearc/dressing.nvim" },
+      disable = true,
     }
 
     use { -- Vimwiki
-      'vimwiki/vimwiki',
+      "vimwiki/vimwiki",
       config = function()
         -- Only files in vimwiki folder are seen as vimwiki
         -- vim.g.vimwiki_ext2syntax = {}
-
 
         -- Ignore markdown files
         vim.g.vimwiki_global_ext = 0
         vim.g.vimwiki_auto_header = 1
         vim.g.vimwiki_markdown_link_ext = 1
-        vim.g.vimwiki_list = { { path = '~/vimwiki',
-          syntax = 'markdown',
-          ext = '.md',
-          nested_syntaxes = {
-            python = 'python',
-            js = 'javascript',
-            html = 'html',
-            bash = 'bash',
-            yaml = 'yaml',
-            dockerfile = 'dockerfile'
+        vim.g.vimwiki_list = {
+          {
+            path = "~/vimwiki",
+            syntax = "markdown",
+            ext = ".md",
+            nested_syntaxes = {
+              python = "python",
+              js = "javascript",
+              html = "html",
+              bash = "bash",
+              yaml = "yaml",
+              dockerfile = "dockerfile",
+            },
+            links_space_char = "_",
           },
-          links_space_char = '_' } }
+        }
         vim.cmd [[
         "pretty links
         hi VimwikiLink term=underline ctermfg=cyan guifg=cyan gui=underline
@@ -818,57 +760,42 @@ function M.setup()
 
         au BufRead,BufNewFile *.wiki set filetype=vimwiki
       ]]
-
-      end
-    }
-
-    use { 'tools-life/taskwiki' }
-
-    use {
-      'kkoomen/vim-doge',
-      run = ':call doge#install()',
-      config = function()
-        require("config.doge").setup()
       end,
-      cmd = { "DogeGenerate", "DogeCreateDocStandard" },
-      disable = false,
+      disable = true,
     }
+
+    -- Taskwarrior integration
+    --[[ use { "tools-life/taskwiki" } ]]
+
+    --[[ use { ]]
+    --[[   'kkoomen/vim-doge', ]]
+    --[[   run = ':call doge#install()', ]]
+    --[[   config = function() ]]
+    --[[     require("config.doge").setup() ]]
+    --[[   end, ]]
+    --[[   cmd = { "DogeGenerate", "DogeCreateDocStandard" }, ]]
+    --[[   disable = false, ]]
+    --[[ } ]]
 
     -- Code documentation
-    -- TODO: configuration
-    -- use {
-    --   "danymat/neogen",
-    --   config = function()
-    --     require("neogen").setup {
-    --       input_after_comment = true, -- (default: true) automatic jump (with insert mode) on inserted annotation
-    --       languages = {
-    --           python = {
-    --               template = {
-    --                   annotation_convention = "google_docstrings"
-    --                   }
-    --           },
-    --       }
-    --     }
-    --   end,
-    --   cmd = { "Neogen" },
-    -- }
+    use {
+      "danymat/neogen",
+      config = function()
+        require("config.neogen").setup()
+      end,
+      cmd = { "Neogen" },
+    }
 
     use {
-      'ntpeters/vim-better-whitespace',
+      "ntpeters/vim-better-whitespace",
       config = function()
         -- <leader>y - Automatically remove trailing whitespace
-        vim.api.nvim_set_keymap(
-          'n',
-          '<leader>y',
-          '<cmd>:StripWhitespace<cr>',
-          { noremap = true, silent = true }
-        )
-        vim.cmd([[
+        vim.api.nvim_set_keymap("n", "<leader>y", "<cmd>:StripWhitespace<cr>", { noremap = true, silent = true })
+        vim.cmd [[
           let g:better_whitespace_filetypes_blacklist=['startify', 'packer', 'toggleterm', 'diff', 'git', 'gitcommit', 'unite', 'qf', 'help', 'markdown', 'fugitive', 'ranger', '']
           let g:better_whitespace_operator=''
-        ]])
-      end
-
+        ]]
+      end,
     }
 
     ---- ============================================================================ "
@@ -888,17 +815,16 @@ function M.setup()
     }
 
     use {
-      'francoiscabrol/ranger.vim',
+      "francoiscabrol/ranger.vim",
       requires = {
-        'rbgrouleff/bclose.vim'
+        "rbgrouleff/bclose.vim",
       },
       config = function()
         -- Disable default mapping <leader>f
         vim.g.ranger_map_keys = 0
         -- let g:ranger_replace_netrw = 1 // open ranger when vim open a directory
-      end
+      end,
     }
-
 
     ---- ============================================================================ "
     ---- ===                                 Unicode.                             === "
@@ -906,27 +832,8 @@ function M.setup()
 
     -- Improved AnsiEsc.vim
     use {
-      'powerman/vim-plugin-AnsiEsc'
+      "powerman/vim-plugin-AnsiEsc",
     }
-    -- use {
-    --   'chrisbra/unicode.vim',
-    --   config = function()
-    --     vim.g.Unicode_ShowPreviewWindow = 1
-    --     vim.api.nvim_set_keymap(
-    --         'n',
-    --         'ga',
-    --         '<Plug>(UnicodeGA)',
-    --         {noremap = true, silent = true}
-    --     )
-    --     vim.api.nvim_set_keymap(
-    --         'n',
-    --         '<leader>fu',
-    --         '<Plug>(UnicodeFuzzy)',
-    --         {noremap = true, silent = true}
-    --     )
-    --   end
-    -- }
-
 
     -- ============================================================================ "
     -- ===                                 Markdown.                              === "
@@ -935,20 +842,28 @@ function M.setup()
     -- Markdown
     use {
       "iamcco/markdown-preview.nvim",
+      opt = true,
       run = function()
         vim.fn["mkdp#util#install"]()
       end,
-      ft = "md",
+      ft = "markdown",
       cmd = { "MarkdownPreview" },
+      requires = { "zhaozg/vim-diagram", "aklt/plantuml-syntax" },
+    }
+    use {
+      "jakewvincent/mkdnflow.nvim",
+      config = function()
+        require("mkdnflow").setup {}
+      end,
+      ft = "markdown",
     }
 
     use {
-      'vim-pandoc/vim-pandoc',
+      "vim-pandoc/vim-pandoc",
       requires = {
-        'vim-pandoc/vim-pandoc-syntax'
+        "vim-pandoc/vim-pandoc-syntax",
       },
       config = function()
-
         -- Command for creating reveal.js slides
         -- If you want your lists to display incrementally (one item at a time), use the -i option."
         -- With all HTML slide formats, the --self-contained option can be used to produce a single file that contains all of the data necessary to display the slide show, including linked scripts, stylesheets, images, and videos.
@@ -960,22 +875,20 @@ function M.setup()
           :command! CreateSlidesProd Pandoc revealjs -s --mathjax --self-contained -V theme=white -V revealjs-url=https://unpkg.com/reveal.js@3.9.2/
           ":command CreateSlides Pandoc slidy -s --mathjax
         ]]
-      end
+      end,
     }
-
 
     -- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ --
     -- ━━━━━━━━━━━━━━━━━❰ Startup Screen ❱━━━━━━━━━━━━━━━━━━━━━━━━ --
     --
     use {
-      'goolord/alpha-nvim',
-      requires = { 'kyazdani42/nvim-web-devicons' },
+      "goolord/alpha-nvim",
+      requires = { "kyazdani42/nvim-web-devicons" },
       config = function()
         -- require 'alpha'.setup(require 'alpha.themes.startify'.config)
-        require('config.alpha')
-      end
+        require "config.alpha"
+      end,
     }
-
 
     -- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ --
     -- ━━━━━━━━━━━━━━━━━━━━━━━❰ UI ❱━━━━━━━━━━━━━━━━━━━━━━━━━━━━ --
@@ -1005,7 +918,18 @@ function M.setup()
           -- or leave it empty to use the default settings
           -- refer to the configuration section below
         }
-      end
+      end,
+    }
+
+    -- auto resize windows
+    use {
+      "beauwilliams/focus.nvim",
+      cmd = { "FocusEnable", "FocusMaxOrEqual" },
+      module = "focus",
+      config = function()
+        require("focus").setup { hybridnumber = true, excluded_filetypes = { "toggleterm", "NvimTree" } }
+      end,
+      disable = false,
     }
 
     --sidebar for code outline
@@ -1023,7 +947,7 @@ function M.setup()
     use { -- The fastest Neovim colorizer.
       "xiyaowong/nvim-transparent",
       config = function()
-        require("transparent").setup({
+        require("transparent").setup {
           enable = false, -- boolean: enable transparent
           extra_groups = { -- table/string: additional groups that should be cleared
             -- In particular, when you set it to 'all', that means all available groups
@@ -1037,7 +961,7 @@ function M.setup()
             "BufferLineIndicatorSelected",
           },
           exclude = {}, -- table: groups you don't want to clear
-        })
+        }
       end,
     }
 
@@ -1057,50 +981,50 @@ function M.setup()
     }
 
     use { --  Show CSS Colors
-      'ap/vim-css-color'
+      "ap/vim-css-color",
     }
 
     use { --  colorscheme for (neo)vim written in lua specially made for roshnivim
-      'shaeinst/roshnivim-cs'
+      "shaeinst/roshnivim-cs",
     }
 
     use { --[[
             Customizable colorscheme with excellent italic and bold support,
             dark and light variants. Made to work and look good with Tree-sitter.
           --]]
-    'rafamadriz/neon',
-    config = function()
-      -- vim.cmd 'colorscheme neon'
-    end
+      "rafamadriz/neon",
+      config = function()
+        -- vim.cmd 'colorscheme neon'
+      end,
     }
 
     use {
-      'mhartington/oceanic-next'
+      "mhartington/oceanic-next",
     }
     use {
-      'NLKNguyen/papercolor-theme'
+      "NLKNguyen/papercolor-theme",
     }
     use {
-      'haishanh/night-owl.vim'
+      "haishanh/night-owl.vim",
     }
     use {
-      'morhetz/gruvbox'
+      "morhetz/gruvbox",
     }
     use {
-      'safv12/andromeda.vim'
+      "safv12/andromeda.vim",
     }
     use {
-      'phanviet/vim-monokai-pro'
+      "phanviet/vim-monokai-pro",
     }
     use {
-      'LunarVim/onedarker.nvim',
+      "LunarVim/onedarker.nvim",
       -- config = function()
       --   vim.cmd 'colorscheme onedarker'
       -- end
     }
     use {
-      'dracula/vim',
-      as = 'dracula',
+      "dracula/vim",
+      as = "dracula",
       config = function()
         -- vim.api.nvim_command([[
         --   augroup DraculaOverrides
@@ -1111,9 +1035,8 @@ function M.setup()
         --       autocmd User PlugLoaded ++nested colorscheme dracula
         --   augroup end
         -- ]])
-      end
+      end,
     }
-
 
     use {
       "sainnhe/everforest",
@@ -1153,8 +1076,8 @@ function M.setup()
     use {
       "shaunsingh/nord.nvim",
       config = function()
-        vim.cmd 'colorscheme nord'
-      end
+        vim.cmd "colorscheme nord"
+      end,
     }
 
     --[[ use { ]]
