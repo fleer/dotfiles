@@ -126,6 +126,7 @@ local function normal_keymap()
       b = { "<cmd>Git blame<CR>", "Blame" },
       h = { "<cmd>0Gclog<cr>", "File History" },
       d = { "<cmd>DiffviewOpen<cr>", "Diffview" },
+      l = { "<cmd>lua require('utils.term').git_client_toggle()<CR>", "Lazy Git" },
     },
 
     r = {
@@ -153,6 +154,8 @@ local function normal_keymap()
       u = { "<cmd>PackerUpdate<cr>", "Update" },
       x = { "<cmd>cd %:p:h<cr>", "Change Directory" },
       l = { "<cmd>lua require('telescope.builtin').colorscheme()<cr>", "Switch Colorscheme" },
+      d = { "<cmd>lua require('utils.term').docker_client_toggle()<CR>", "Lazy Docker" },
+
     },
 
   }

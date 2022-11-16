@@ -14,15 +14,18 @@ alias ls="ls -FHG"
 
 alias k9s="docker run --rm -it -v ~/.kube/config:/root/.kube/config derailed/k9s"
 
-# Minio Client
-
-alias minio_cli="docker run -it  -p 9002:9002 --entrypoint=/bin/sh minio/mc"
-
 ## kubectl
 
 # Remove all pods that are not running
 alias kubepodclean="kubectl delete pod --field-selector=status.phase!=Running"
 
+# Docker
+## lazy docker
+alias lazydocker='docker run --rm -it -v /var/run/docker.sock:/var/run/docker.sock -v ~/config:/.config/jesseduffield/lazydocker lazyteam/lazydocker'
+
+# Minio Client
+
+alias minio_cli="docker run -it  -p 9002:9002 --entrypoint=/bin/sh minio/mc"
 
 # WSL
 # Set date and time
