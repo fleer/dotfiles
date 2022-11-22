@@ -134,28 +134,28 @@ function M.setup()
         -- require("config.todocomments").setup { }
         require("todo-comments").setup {}
       end,
-      cmd = { "TodoQuickfix", "TodoTrouble", "TodoTelescope" },
+      --[[ cmd = { "TodoQuickfix", "TodoTrouble", "TodoTelescope" }, ]]
     }
 
     ---- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ --
     ---- ━━━━━━━━━━━━━━━━━❰ Editing ❱━━━━━━━━━━━━━━━━━━━━━ --
 
     -- Better Comment
-    use {
-      "numToStr/Comment.nvim",
-      keys = { "gc", "gcc", "gbc" },
-      config = function()
-        require("config.comment").setup()
-      end,
-    }
-
     -- use {
-    --   -- Use gcc to comment out a line (takes a count),
-    --   -- gc to comment out the target of a motion (for example,
-    --   -- gcap to comment out a paragraph), gc in visual mode to comment out the selection,
-    --   -- and gc in operator pending mode to target a comment.
-    --   'tpope/vim-commentary'
+    --   "numToStr/Comment.nvim",
+    --   keys = { "gc", "gcc", "gbc" },
+    --   config = function()
+    --     require("config.comment").setup()
+    --   end,
     -- }
+
+    use {
+      -- Use gcc to comment out a line (takes a count),
+      -- gc to comment out the target of a motion (for example,
+      -- gcap to comment out a paragraph), gc in visual mode to comment out the selection,
+      -- and gc in operator pending mode to target a comment.
+      'tpope/vim-commentary'
+    }
 
     use {
       --[[
