@@ -199,7 +199,10 @@ function M.setup()
       --]]
       "easymotion/vim-easymotion",
     }
-    use { "andymass/vim-matchup", event = "CursorMoved" }
+    -- FIXME: There are problems with julia
+    -- Has to be enabled in treesitter.lua
+    --highlight, navigate, and operate on sets of matching text
+    -- use { "andymass/vim-matchup", event = "CursorMoved" }
 
     use {
       -- Quick navigation through quickfix list

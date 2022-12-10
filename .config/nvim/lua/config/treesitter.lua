@@ -39,6 +39,7 @@ function M.setup()
 
     indent = { enable = true },
 
+
     -- vim-matchup
     -- matchup = {
     --   enable = true,
