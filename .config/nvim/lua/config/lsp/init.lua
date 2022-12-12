@@ -150,6 +150,16 @@ local function on_attach(client, bufnr)
     navic.attach(client, bufnr)
   end
 
+  if client.name == "julials" then
+    -- disable virtual text (recommended for julia)
+    vim.lsp.handlers["textDocument/publishDiagnostics"] = vim.lsp.with(vim.lsp.diagnostic.on_publish_diagnostics, {
+      virtual_text = false,
+      underline = false,
+      signs = true,
+      update_in_insert = false,
+    })
+  end
+
   if client.name ~= "null-ls" then
     -- aerial.nvim
     --[[ require("aerial").on_attach(client, bufnr) ]]
