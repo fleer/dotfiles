@@ -89,7 +89,7 @@ ZSH_THEME="powerlevel10k/powerlevel10k"
 # Example format: plugins=(rails git textmate ruby lighthouse)
 # Add wisely, as too many plugins slow down shell startup.
 # plugins=(git fzf python pip dirhistory wd zsh-syntax-highlighting zsh-autosuggestions)
-plugins=(git fzf python zsh-syntax-highlighting zsh-autosuggestions)
+plugins=(k git fzf python zsh-syntax-highlighting zsh-autosuggestions)
 # Plugin dirhistory: This plugin allows you to navigate the history of previous current-working-directories
 #   using ALT-LEFT and ALT-RIGHT. ALT-LEFT moves back to directories that the user has changed to in the past, and ALT-RIGHT undoes ALT-LEFT.
 #
@@ -142,14 +142,14 @@ bindkey '^ ' autosuggest-accept
 
 # >>> conda initialize >>>
 # !! Contents within this block are managed by 'conda init' !!
-__conda_setup="$('/$HOME/miniconda3/bin/conda' 'shell.zsh' 'hook' 2> /dev/null)"
+__conda_setup="$('/home/f133r/miniconda3/bin/conda' 'shell.zsh' 'hook' 2> /dev/null)"
 if [ $? -eq 0 ]; then
     eval "$__conda_setup"
 else
-    if [ -f "/$HOME/miniconda3/etc/profile.d/conda.sh" ]; then
-        . "/$HOME/miniconda3/etc/profile.d/conda.sh"
+    if [ -f "/home/f133r/miniconda3/etc/profile.d/conda.sh" ]; then
+        . "/home/f133r/miniconda3/etc/profile.d/conda.sh"
     else
-        export PATH="/$HOME/miniconda3/bin:$PATH"
+        export PATH="/home/f133r/miniconda3/bin:$PATH"
     fi
 fi
 unset __conda_setup
