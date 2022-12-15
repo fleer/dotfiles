@@ -1,0 +1,204 @@
+#!/bin/bash
+
+###############################################
+##         git configuration
+###############################################
+
+function setup_git() {
+	git config --global alias.dt difftool
+	git config --global alias.co checkout
+	git config --global alias.mt mergetool
+	git config --global alias.ci commit
+	git config --global alias.st status
+	git config --global alias.s "status --untracked=no"
+	git config --global alias.br branch
+	git config --global alias.hist "log --pretty=format:'%h %ad | %s%d [%an]' --graph --date=short"
+	git config --global push.default simple
+	# Set neovim as difftool
+	git config --global merge.tool vimdiff
+	git config --global mergetool.vimdiff.path nvim
+	git config --global merge.conflictstyle diff3
+}
+
+function initial_dotfiles() {
+	git clone --bare git@github.com:fleer/dotfiles.git $HOME/.cfg
+	function config {
+		/usr/bin/git --git-dir=$HOME/.cfg/ --work-tree=$HOME $@
+	}
+	mkdir -p .config-backup
+	config checkout
+	if [ $? = 0 ]; then
+		echo "Checked out config."
+	else
+		echo "Backing up pre-existing dot files."
+		config checkout 2>&1 | egrep "\s+\." | awk {'print $1'} | xargs -I{} mv {} .config-backup/{}
+	fi
+	config checkout
+	config config status.showUntrackedFiles no
+}
+
+function install_fonts() {
+
+	if command -v fc-cache &> /dev/null; then
+		echo -e "fontconfig is already installed\n"
+	else
+		if sudo apt install -y fontconfig  ; then
+			echo -e "fontconfig Installed\n"
+		else
+			echo -e "Please install the following packages first, then try again: fontconfig \n" && exit
+		fi
+	fi
+	# Create fonts folder
+	mkdir ~/.fonts
+
+	# INSTALL FONTS
+
+	echo -e "Installing Nerd Fonts version of Hack, Roboto Mono, DejaVu Sans Mono, MesloLGF NF, Fira Code NF\n"
+
+	wget -q --show-progress -N https://github.com/ryanoasis/nerd-fonts/raw/master/patched-fonts/Hack/Regular/complete/Hack%20Regular%20Nerd%20Font%20Complete.ttf -P ~/.fonts/
+	wget -q --show-progress -N https://github.com/ryanoasis/nerd-fonts/raw/master/patched-fonts/RobotoMono/Regular/complete/Roboto%20Mono%20Nerd%20Font%20Complete.ttf -P ~/.fonts/
+	wget -q --show-progress -N https://github.com/ryanoasis/nerd-fonts/raw/master/patched-fonts/DejaVuSansMono/Regular/complete/DejaVu%20Sans%20Mono%20Nerd%20Font%20Complete.ttf -P ~/.fonts/
+
+	####################
+	# MesloLGF NF
+	####################
+	wget -q --show-progress -N https://github.com/romkatv/powerlevel10k-media/raw/master/MesloLGS%20NF%20Regular.ttf -P ~/.fonts/
+	wget -q --show-progress -N https://github.com/romkatv/powerlevel10k-media/raw/master/MesloLGS%20NF%20Bold.ttf -P ~/.fonts/
+	wget -q --show-progress -N https://github.com/romkatv/powerlevel10k-media/raw/master/MesloLGS%20NF%20Bold.ttf -P ~/.fonts/
+	wget -q --show-progress -N https://github.com/romkatv/powerlevel10k-media/raw/master/MesloLGS%20NF%20Bold.ttf -P ~/.fonts/
+
+
+	####################
+	# Fira Code NF
+	####################
+	wget https://github.com/tonsky/FiraCode/releases/download/6.2/Fira_Code_v6.2.zip
+	unzip Fira_Code_v6.2.zip -d FiraCode
+	cp FiraCode/ttf/* ~/.fonts/
+	rm -r FiraCode
+	rm Fira_Code_v6.2.zip
+
+	# Update font library
+	fc-cache -f -v 
+}
+
+function install_zsh() {
+if mv -n ~/.zshrc ~/.zshrc-backup-$(date +"%Y-%m-%d"); then # backup .zshrc
+    echo -e "Backed up the current .zshrc to .zshrc-backup-date\n"
+fi
+
+echo -e "Installing oh-my-zsh\n"
+if [ -d ~/.oh-my-zsh ]; then
+    echo -e "oh-my-zsh is already installed\n"
+else
+	sh -c "$(wget https://raw.github.com/ohmyzsh/ohmyzsh/master/tools/install.sh -O -)"
+fi
+
+cp -f .zshrc ~/
+
+mkdir -p ~/.config/zshrc         # PLACE YOUR ZSHRC CONFIGURATIONS OVER THERE
+
+if [ -d ~/.oh-my-zsh/plugins/zsh-autosuggestions ]; then
+    cd ~/.oh-my-zsh/plugins/zsh-autosuggestions && git pull
+else
+    git clone --depth=1 https://github.com/zsh-users/zsh-autosuggestions ~/.oh-my-zsh/plugins/zsh-autosuggestions
+fi
+
+if [ -d ~/.oh-my-zsh/custom/plugins/zsh-syntax-highlighting ]; then
+    cd ~/.oh-my-zsh/custom/plugins/zsh-syntax-highlighting && git pull
+else
+    git clone --depth=1 https://github.com/zsh-users/zsh-syntax-highlighting.git ~/.oh-my-zsh/custom/plugins/zsh-syntax-highlighting
+fi
+
+if [ -d ~/.oh-my-zsh/custom/plugins/zsh-completions ]; then
+    cd ~/.oh-my-zsh/custom/plugins/zsh-completions && git pull
+else
+    git clone --depth=1 https://github.com/zsh-users/zsh-completions ~/.oh-my-zsh/custom/plugins/zsh-completions
+fi
+
+if [ -d ~/.oh-my-zsh/custom/plugins/zsh-history-substring-search ]; then
+    cd ~/.oh-my-zsh/custom/plugins/zsh-history-substring-search && git pull
+else
+    git clone --depth=1 https://github.com/zsh-users/zsh-history-substring-search ~/.oh-my-zsh/custom/plugins/zsh-history-substring-search
+fi
+
+if [ -d ~/.oh-my-zsh/custom/themes/powerlevel10k ]; then
+    cd ~/.oh-my-zsh/custom/themes/powerlevel10k && git pull
+else
+    git clone --depth=1 https://github.com/romkatv/powerlevel10k.git ~/.oh-my-zsh/custom/themes/powerlevel10k
+fi
+
+if command -v fzf &> /dev/null; then
+    echo -e "fzf is already installed\n"
+else
+    if sudo apt install -y fzf || sudo pacman -S fzf || sudo dnf install -y fzf || sudo yum install -y fzf || sudo brew install fzf || pkg install fzf ; then
+        echo -e "fzf Installed\n"
+    else
+        echo -e "Please install the following packages first, then try again: fzf\n" && exit
+    fi
+fi
+
+if [ -d ~/.oh-my-zsh/custom/plugins/k ]; then
+    cd ~/.oh-my-zsh/custom/plugins/k && git pull
+else
+    git clone --depth 1 https://github.com/supercrabtree/k ~/.oh-my-zsh/custom/plugins/k
+fi
+
+# if [ -d ~/.config/marker ]; then
+#     cd ~/.config/marker && git pull
+# else
+#     git clone --depth 1 https://github.com/jotyGill/marker ~/.config/marker
+# fi
+
+# if ~/.config/marker/install.py; then
+#     echo -e "Installed Marker\n"
+# else
+#     echo -e "Marker Installation Had Issues\n"
+# fi
+
+# source ~/.zshrc
+echo -e "\nSudo access is needed to change default shell\n"
+
+# if chsh -s $(which zsh) && /bin/zsh -i -c 'omz update'; then
+if chsh -s $(which zsh); then
+    echo -e "Installation Successful, exit terminal and enter a new session"
+else
+    echo -e "Something is wrong"
+fi
+exit
+
+}
+
+###############################################
+##         Execute Script
+###############################################
+
+# Install usefull tools
+sudo apt update && sudo apt upgrade -q -y
+
+if command -v zsh &> /dev/null && command -v git &> /dev/null && command -v wget &> /dev/null && command -v curl &> /dev/null && command -v unzip &> /dev/null; then
+    echo -e "wget, curl, unzip, ZSH and Git are already installed\n"
+else
+    if sudo apt install -y zsh git wget curl unzip|| sudo pacman -S zsh git wget curl unzip || sudo dnf install -y zsh git wget curl unzip || sudo yum install -y zsh git wget curl unzip || sudo brew install git zsh wget || pkg install git zsh wget ; then
+        echo -e "wget, curl, unzip, zsh wget and git Installed\n"
+    else
+        echo -e "Please install the following packages first, then try again: zsh git wget curl unzip \n" && exit
+    fi
+fi
+
+
+if command -v zsh &> /dev/null; then
+    echo -e "neofetch is already installed\n"
+else
+    if sudo apt install -y neoifetch; then
+        echo -e "neofetch Installed\n"
+    else
+        echo -e "Please install the following packages first, then try again: neofetch \n" && exit
+    fi
+fi
+
+# Setup git
+setup_git
+# Setup Fonts
+install_fonts
+# Setup zsh
+install_zsh
