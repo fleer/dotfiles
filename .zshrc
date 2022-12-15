@@ -130,6 +130,8 @@ bindkey '^ ' autosuggest-accept
 # alias ohmyzsh="mate ~/.oh-my-zsh"
 #
 
+# Windows Terminal truecolor support
+export COLORTERM=truecolor
 
 # For python programs
 #export TERM=linux
@@ -142,14 +144,14 @@ bindkey '^ ' autosuggest-accept
 
 # >>> conda initialize >>>
 # !! Contents within this block are managed by 'conda init' !!
-__conda_setup="$('/home/f133r/miniconda3/bin/conda' 'shell.zsh' 'hook' 2> /dev/null)"
+__conda_setup="$('$HOME/miniconda3/bin/conda' 'shell.zsh' 'hook' 2> /dev/null)"
 if [ $? -eq 0 ]; then
     eval "$__conda_setup"
 else
-    if [ -f "/home/f133r/miniconda3/etc/profile.d/conda.sh" ]; then
-        . "/home/f133r/miniconda3/etc/profile.d/conda.sh"
+    if [ -f "$HOME/miniconda3/etc/profile.d/conda.sh" ]; then
+        . "$HOME/miniconda3/etc/profile.d/conda.sh"
     else
-        export PATH="/home/f133r/miniconda3/bin:$PATH"
+        export PATH="!/miniconda3/bin:$PATH"
     fi
 fi
 unset __conda_setup
@@ -175,3 +177,11 @@ export PATH="$GOPATH/bin:$GOROOT/bin:$PATH"
 
 export NVM_DIR="$([ -z "${XDG_CONFIG_HOME-}" ] && printf %s "${HOME}/.nvm" || printf %s "${XDG_CONFIG_HOME}/nvm")"
 [ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh" # This loads nvm
+[ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"  # This loads nvm bash_completion
+# Start Node.js
+nvm use stable > /dev/null 2>&1
+
+# Load Angular CLI autocompletion.
+if command -v ng &> /dev/null; then
+  source <(ng completion script)
+fi
