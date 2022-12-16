@@ -21,6 +21,10 @@ function setup_git() {
 }
 
 function initial_dotfiles() {
+# Add SSH Key
+eval "$(ssh-agent -s)"
+ssh-add ~/.ssh/id_ed25519
+
 	git clone --bare git@github.com:fleer/dotfiles.git $HOME/.cfg
 	function config {
 		/usr/bin/git --git-dir=$HOME/.cfg/ --work-tree=$HOME $@
@@ -42,7 +46,7 @@ function install_fonts() {
 	if command -v fc-cache &> /dev/null; then
 		echo -e "fontconfig is already installed\n"
 	else
-		if sudo apt install -y fontconfig  ; then
+		if echo "$suPassword" | sudo -S sh -c "apt install -y fontconfig" ; then
 			echo -e "fontconfig Installed\n"
 		else
 			echo -e "Please install the following packages first, then try again: fontconfig \n" && exit
@@ -93,14 +97,10 @@ else
 	sh -c "$(wget https://raw.github.com/ohmyzsh/ohmyzsh/master/tools/install.sh -O -)"
 fi
 
-cp -f .zshrc ~/
-
-mkdir -p ~/.config/zshrc         # PLACE YOUR ZSHRC CONFIGURATIONS OVER THERE
-
 if [ -d ~/.oh-my-zsh/plugins/zsh-autosuggestions ]; then
     cd ~/.oh-my-zsh/plugins/zsh-autosuggestions && git pull
 else
-    git clone --depth=1 https://github.com/zsh-users/zsh-autosuggestions ~/.oh-my-zsh/plugins/zsh-autosuggestions
+    git clone --depth=1 https://github.com/zsh-users/zsh-autosuggestions ~/.oh-my-zsh/custom/plugins/zsh-autosuggestions
 fi
 
 if [ -d ~/.oh-my-zsh/custom/plugins/zsh-syntax-highlighting ]; then
@@ -172,13 +172,15 @@ exit
 ##         Execute Script
 ###############################################
 
+function install_tools() {
+
 # Install usefull tools
-sudo apt update && sudo apt upgrade -q -y
+echo "$suPassword" | sudo -S sh -c "apt update && apt upgrade -q -y"
 
 if command -v zsh &> /dev/null && command -v git &> /dev/null && command -v wget &> /dev/null && command -v curl &> /dev/null && command -v unzip &> /dev/null; then
     echo -e "wget, curl, unzip, ZSH and Git are already installed\n"
 else
-    if sudo apt install -y zsh git wget curl unzip|| sudo pacman -S zsh git wget curl unzip || sudo dnf install -y zsh git wget curl unzip || sudo yum install -y zsh git wget curl unzip || sudo brew install git zsh wget || pkg install git zsh wget ; then
+    if echo "$suPassword" | sudo -S sh -c "apt install -y zsh git wget curl unzip"; then #|| sudo pacman -S zsh git wget curl unzip || sudo dnf install -y zsh git wget curl unzip || sudo yum install -y zsh git wget curl unzip || sudo brew install git zsh wget || pkg install git zsh wget ; then
         echo -e "wget, curl, unzip, zsh wget and git Installed\n"
     else
         echo -e "Please install the following packages first, then try again: zsh git wget curl unzip \n" && exit
@@ -186,19 +188,27 @@ else
 fi
 
 
-if command -v zsh &> /dev/null; then
+if command -v neofetch &> /dev/null; then
     echo -e "neofetch is already installed\n"
 else
-    if sudo apt install -y neoifetch; then
+    if echo "$suPassword" | sudo -S sh -c "apt install -y neofetch" ; then
         echo -e "neofetch Installed\n"
     else
         echo -e "Please install the following packages first, then try again: neofetch \n" && exit
     fi
 fi
+}
 
+echo "Please enter your UNIX password:"
+read -s suPassword
+echo -e "\n"
+
+install_tools
 # Setup git
 setup_git
 # Setup Fonts
 install_fonts
 # Setup zsh
 install_zsh
+# Setup dotfiles
+initial_dotfiles
