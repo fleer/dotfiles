@@ -174,41 +174,71 @@ exit
 
 function install_tools() {
 
-# Install usefull tools
-echo "$suPassword" | sudo -S sh -c "apt update && apt upgrade -q -y"
+	# Install usefull tools
+	echo "$suPassword" | sudo -S sh -c "apt update && apt upgrade -q -y"
 
-if command -v zsh &> /dev/null && command -v git &> /dev/null && command -v wget &> /dev/null && command -v curl &> /dev/null && command -v unzip &> /dev/null; then
-    echo -e "wget, curl, unzip, ZSH and Git are already installed\n"
-else
-    if echo "$suPassword" | sudo -S sh -c "apt install -y zsh git wget curl unzip"; then #|| sudo pacman -S zsh git wget curl unzip || sudo dnf install -y zsh git wget curl unzip || sudo yum install -y zsh git wget curl unzip || sudo brew install git zsh wget || pkg install git zsh wget ; then
-        echo -e "wget, curl, unzip, zsh wget and git Installed\n"
-    else
-        echo -e "Please install the following packages first, then try again: zsh git wget curl unzip \n" && exit
-    fi
-fi
+	if command -v zsh &> /dev/null && command -v git &> /dev/null && command -v wget &> /dev/null && command -v curl &> /dev/null && command -v unzip &> /dev/null; then
+		echo -e "wget, curl, unzip, ZSH and Git are already installed\n"
+	else
+		if echo "$suPassword" | sudo -S sh -c "apt install -y zsh git wget curl unzip"; then #|| sudo pacman -S zsh git wget curl unzip || sudo dnf install -y zsh git wget curl unzip || sudo yum install -y zsh git wget curl unzip || sudo brew install git zsh wget || pkg install git zsh wget ; then
+			echo -e "wget, curl, unzip, zsh wget and git Installed\n"
+		else
+			echo -e "Please install the following packages first, then try again: zsh git wget curl unzip \n" && exit
+		fi
+	fi
 
 
-if command -v neofetch &> /dev/null; then
-    echo -e "neofetch is already installed\n"
-else
-    if echo "$suPassword" | sudo -S sh -c "apt install -y neofetch" ; then
-        echo -e "neofetch Installed\n"
-    else
-        echo -e "Please install the following packages first, then try again: neofetch \n" && exit
-    fi
-fi
+	if command -v neofetch &> /dev/null; then
+		echo -e "neofetch is already installed\n"
+	else
+		if echo "$suPassword" | sudo -S sh -c "apt install -y neofetch" ; then
+			echo -e "neofetch Installed\n"
+		else
+			echo -e "Please install the following packages first, then try again: neofetch \n" && exit
+		fi
+	fi
+}
+
+function install_python() {
+	if command -v python3 &> /dev/null; then
+		echo -e "python is already installed\n"
+	else
+		if echo "$suPassword" | sudo -S sh -c "apt install -y python3-dev python3-pip " ; then
+			echo -e "python Installed\n"
+		else
+			echo -e "Please install the following packages first, then try again: python \n" && exit
+		fi
+	fi
+}
+
+function install_neovim() {
+	if command -v nvim &> /dev/null; then
+		echo -e "nvim is already installed\n"
+	else
+		wget https://github.com/neovim/neovim/releases/download/stable/nvim-linux64.deb
+		echo "$suPassword" | sudo -S sh -c "dpkg -i nvim-linux64.deb"
+		rm nvim-linux64.deb
+		echo "$suPassword" | sudo -S sh -c "apt install -y python3-neovim"
+		if command -v nvim &> /dev/null; then
+			echo -e "neovim Installed\n"
+		else
+			echo -e "Please install the following packages first, then try again: neovim \n" && exit
+		fi
+	fi
 }
 
 echo "Please enter your UNIX password:"
 read -s suPassword
 echo -e "\n"
 
-install_tools
+# install_tools
 # Setup git
-setup_git
+#setup_git
 # Setup Fonts
-install_fonts
+#install_fonts
 # Setup zsh
-install_zsh
+#install_zsh
 # Setup dotfiles
-initial_dotfiles
+#initial_dotfiles
+install_python
+install_neovim
