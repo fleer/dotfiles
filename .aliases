@@ -35,3 +35,6 @@ alias sdate="sudo date -s '$(wget -qSO- --max-redirect=0 google.com 2>&1 | grep 
 alias config='/usr/bin/git --git-dir=$HOME/.cfg/ --work-tree=$HOME'
 
 [ -f ~/.user_aliases ] && source ~/.user_aliases
+
+# OpenBB
+alias openbb="docker run --rm -it -v ~/.openbb_terminal/:/home/python/.openbb_terminal -v ~/OpenBBUserData:/home/python/OpenBBUserData ghcr.io/openbb-finance/openbbterminal/openbb:2.0.0"
