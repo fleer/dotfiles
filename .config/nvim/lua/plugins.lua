@@ -50,8 +50,6 @@ function M.setup()
   -- ============================================================================ "
 
   local function plugins(use)
-
-
     -- Packer can manage itself
     use "wbthomason/packer.nvim"
 
@@ -112,12 +110,12 @@ function M.setup()
       end,
     }
 
-    use {"hkupty/iron.nvim",
+    use {
+      "hkupty/iron.nvim",
       config = function()
-        require('config.iron').setup()
-      end
+        require("config.iron").setup()
+      end,
     }
-
 
     -- WhichKey
     use {
@@ -154,7 +152,7 @@ function M.setup()
       -- gc to comment out the target of a motion (for example,
       -- gcap to comment out a paragraph), gc in visual mode to comment out the selection,
       -- and gc in operator pending mode to target a comment.
-      'tpope/vim-commentary'
+      "tpope/vim-commentary",
     }
 
     use {
@@ -167,14 +165,17 @@ function M.setup()
        'Hello world!'
       Now press cs'<q> to change it to
        <q>Hello world!</q>
-      ]] --
-      "tpope/vim-surround", event = "InsertEnter",
+      ]]
+      --
+      "tpope/vim-surround",
+      event = "InsertEnter",
     }
 
     use {
       -- Vim plugin that provides additional text objects
       -- To change the text in the next pair of parentheses, use the cin) command
-      "wellle/targets.vim", event = "CursorMoved",
+      "wellle/targets.vim",
+      event = "CursorMoved",
     }
 
     use {
@@ -473,6 +474,11 @@ function M.setup()
     ---- ━━━━━━━━━━━━━━━━━❰ julia ❱━━━━━━━━━━━━━━━━━━━━━━ --
     use {
       "JuliaEditorSupport/julia-vim",
+    }
+
+    -- Plugin for formatting Julia code
+    use {
+      "kdheepak/JuliaFormatter.vim",
     }
 
     ---- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ --
@@ -912,17 +918,20 @@ function M.setup()
       disable = false,
     }
 
+
+    -- Dead simple plugin to center the currently focused buffer to the middle of the screen.
+    use {"shortcuts/no-neck-pain.nvim", tag = "*" }
     -- zen-mode
-    use {
-      "folke/zen-mode.nvim",
-      config = function()
-        require("zen-mode").setup {
-          -- your configuration comes here
-          -- or leave it empty to use the default settings
-          -- refer to the configuration section below
-        }
-      end,
-    }
+    -- use {
+    --   "folke/zen-mode.nvim",
+    --   config = function()
+    --     require("zen-mode").setup {
+    --       -- your configuration comes here
+    --       -- or leave it empty to use the default settings
+    --       -- refer to the configuration section below
+    --     }
+    --   end,
+    -- }
 
     -- auto resize windows
     use {
