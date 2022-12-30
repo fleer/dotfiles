@@ -68,7 +68,7 @@ function M.setup()
       documentation = {
         border = { "╭", "─", "╮", "│", "╯", "─", "╰", "│" },
         winhighlight = "NormalFloat:NormalFloat,FloatBorder:TelescopeBorder",
-      }
+      },
     },
     mapping = {
       ["<C-p>"] = cmp.mapping(cmp.mapping.select_prev_item(), { "i", "c" }),
@@ -88,12 +88,18 @@ function M.setup()
         end,
       },
       ["<Tab>"] = cmp.mapping(function(fallback)
-        if cmp.visible() then
-          cmp.select_next_item()
-        elseif luasnip.expand_or_locally_jumpable() then
+        -- INFO: Removed select next for tab due to collision with julia plugin
+        -- if cmp.visible() then
+        --   cmp.select_next_item()
+        -- elseif luasnip.expand_or_locally_jumpable() then
+        --   luasnip.expand_or_jump()
+        -- elseif has_words_before() then
+        --   cmp.complete()
+        -- else
+        --   fallback()
+        -- end
+        if luasnip.expand_or_locally_jumpable() then
           luasnip.expand_or_jump()
-        elseif has_words_before() then
-          cmp.complete()
         else
           fallback()
         end
@@ -103,9 +109,14 @@ function M.setup()
         "c",
       }),
       ["<S-Tab>"] = cmp.mapping(function(fallback)
-        if cmp.visible() then
-          cmp.select_prev_item()
-        elseif luasnip.jumpable(-1) then
+        -- if cmp.visible() then
+        --   cmp.select_prev_item()
+        -- elseif luasnip.jumpable(-1) then
+        --   luasnip.jump(-1)
+        -- else
+        --   fallback()
+        -- end
+        if luasnip.jumpable(-1) then
           luasnip.jump(-1)
         else
           fallback()
@@ -132,20 +143,18 @@ function M.setup()
 
   -- Use buffer source for `/`
   cmp.setup.cmdline("/", {
-    sources = cmp.config.sources({
+    sources = cmp.config.sources {
       { name = "buffer" },
-    }),
+    },
   })
 
   -- Use cmdline & path source for ':'
   cmp.setup.cmdline(":", {
     sources = cmp.config.sources({
       { name = "path" },
-    },
-      {
-        { name = "cmdline" },
-      }
-    ),
+    }, {
+      { name = "cmdline" },
+    }),
   })
 
   -- Auto pairs

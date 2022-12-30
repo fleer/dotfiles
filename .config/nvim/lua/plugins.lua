@@ -920,18 +920,18 @@ function M.setup()
 
 
     -- Dead simple plugin to center the currently focused buffer to the middle of the screen.
-    use {"shortcuts/no-neck-pain.nvim", tag = "*" }
+    -- use {"shortcuts/no-neck-pain.nvim", tag = "*" }
     -- zen-mode
-    -- use {
-    --   "folke/zen-mode.nvim",
-    --   config = function()
-    --     require("zen-mode").setup {
-    --       -- your configuration comes here
-    --       -- or leave it empty to use the default settings
-    --       -- refer to the configuration section below
-    --     }
-    --   end,
-    -- }
+    use {
+      "folke/zen-mode.nvim",
+      config = function()
+        require("zen-mode").setup {
+          -- your configuration comes here
+          -- or leave it empty to use the default settings
+          -- refer to the configuration section below
+        }
+      end,
+    }
 
     -- auto resize windows
     use {

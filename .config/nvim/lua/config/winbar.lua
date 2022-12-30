@@ -54,17 +54,9 @@ function M.get_winbar()
   --   return ""
   -- end
   if navic.is_available() then
-    return "%#WinBarSeparator#"
-        .. "%="
-        .. ""
-        .. "%*"
-        .. get_modified()
-        .. get_location()
-        .. "%#WinBarSeparator#"
-        .. ""
-        .. "%*"
+    return " " .. "" .. "%*" .. get_modified() .. get_location() .. "%#WinBarSeparator#" .. "" .. " "
   else
-    return "%#WinBarSeparator#" .. "%=" .. "" .. "%*" .. get_modified() .. "%#WinBarSeparator#" .. "" .. "%*"
+    return " " .. "" .. "%*" .. get_modified() .. "%#WinBarSeparator#" .. "" .. " "
   end
 end
 
