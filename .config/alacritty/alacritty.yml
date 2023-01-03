@@ -453,7 +453,7 @@ cursor:
 live_config_reload: true
 # Tell Alacritty that we’re using fish here
 shell:
-  program: C:\WINDOWS\system32\wsl.exe -d Ubuntu-22.04
+  program: zsh
   # args:
   #       - --login
 mouse:
