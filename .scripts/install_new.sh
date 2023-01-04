@@ -278,6 +278,17 @@ function install_rust() {
 	fi
 }
 
+function install_julia() {
+	if command -v julia &>/dev/null; then
+		echo -e "julia is already installed\n"
+	else
+                wget https://julialang-s3.julialang.org/bin/linux/x64/1.8/julia-1.8.4-linux-x86_64.tar.gz
+                tar -xzvf julia-1.8.4-linux-x86_64.tar.gz
+		echo "$suPassword" | sudo -S sh -c "cp -r julia-1.8.4 /opt/ && ln -s /opt/julia-1.8.4/bin/julia /usr/local/bin/julia"
+		echo -e "julia installed...\n"
+	fi
+}
+
 echo "Please enter your UNIX password:"
 read -s suPassword
 echo -e "\n"
@@ -295,4 +306,5 @@ echo -e "\n"
 # install_neovim
 # install_r
 #install_nvm
-install_rust
+# install_rust
+install_julia
