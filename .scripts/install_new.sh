@@ -209,6 +209,18 @@ function install_python() {
 	fi
 }
 
+
+function install_miniconda() {
+	if command -v conda &>/dev/null; then
+		echo -e "conda is already installed\n"
+	else
+          wget https://repo.anaconda.com/miniconda/Miniconda3-latest-Linux-x86_64.sh -O ~/miniconda.sh
+          bash ~/miniconda.sh -b -p $HOME/miniconda3
+          rm ./miniconda.sh
+          echo -e "conda is installed...\n"
+	fi
+}
+
 function install_r() {
 	if command -v R &>/dev/null; then
 		echo -e "R is already installed\n"
@@ -307,4 +319,5 @@ echo -e "\n"
 # install_r
 #install_nvm
 # install_rust
-install_julia
+# install_julia
+install_miniconda
