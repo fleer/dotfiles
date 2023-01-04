@@ -201,7 +201,7 @@ function install_python() {
 	if command -v python3 &>/dev/null; then
 		echo -e "python is already installed\n"
 	else
-		if echo "$suPassword" | sudo -S sh -c "apt install -y python3-dev python3-pip "; then
+		if echo "$suPassword" | sudo -S sh -c "apt install -y python3-dev python3-pip python3-venv"; then
 			echo -e "python Installed\n"
 		else
 			echo -e "Please install the following packages first, then try again: python \n" && exit
