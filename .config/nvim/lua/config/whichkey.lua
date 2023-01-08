@@ -28,6 +28,20 @@ local v_opts = {
   nowait = false, -- use `nowait` when creating keymaps
 }
 
+whichkey.register({
+    g = {
+      name = "LSP",
+      h = { "<cmd>lua vim.lsp.buf.hover()<cr>", "Hover" },
+  }}, {
+  mode = "n", -- Normal mode
+  prefix = nil,
+  buffer = nil, -- Global mappings. Specify a buffer number for buffer local mappings
+  silent = true, -- use `silent` when creating keymaps
+  noremap = true, -- use `noremap` when creating keymaps
+  nowait = false, -- use `nowait` when creating keymaps
+}
+)
+
 local function normal_keymap()
   local keymap_f = nil -- File search
   local keymap_p = nil -- Project search
@@ -116,6 +130,21 @@ local function normal_keymap()
       r = { "<cmd>OverseerRun<cr>", "OverseerRun" },
       s = { "<cmd>OverseerSaveBundle<cr>", "OverseerSaveBundle" },
       t = { "<cmd>OverseerToggle!<cr>", "OverseerToggle" },
+    },
+
+    l = {
+      name = "LSP",
+      R = { "<cmd>Trouble lsp_references<cr>", "Trouble References" },
+      a = { "<cmd>Telescope lsp_code_actions<CR>", "Code Action" },
+      d = { "<cmd>Telescope diagnostics<CR>", "Diagnostics" },
+      i = { "<cmd>LspInfo<CR>", "Lsp Info" },
+      n = { "<cmd>lua vim.lsp.buf.rename()<CR>", "Rename" },
+      r = { "<cmd>Telescope lsp_references<CR>", "Diagnostics" },
+      s = { "<cmd>Telescope lsp_document_symbols<CR>", "Diagnostics" },
+      t = { "<cmd>TroubleToggle<CR>", "Trouble" },
+      L = { "<cmd>lua vim.lsp.codelens.refresh()<CR>", "Refresh CodeLens" },
+      l = { "<cmd>lua vim.lsp.codelens.run()<CR>", "Run CodeLens" },
+      F = { "<cmd>lua vim.lsp.buf.formatting()<CR>", "Format Document" }
     },
 
     g = {

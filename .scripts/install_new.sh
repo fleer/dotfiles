@@ -136,6 +136,16 @@ function install_zsh() {
 		fi
 	fi
 
+	if command -v rgrep &>/dev/null; then
+		echo -e "ripgrep is already installed\n"
+	else
+		if sudo apt install -y ripgrep || sudo pacman -S ripgrep || sudo dnf install -y ripgrep || sudo yum install -y ripgrep || sudo brew install ripgrep || pkg install ripgrep; then
+			echo -e "ripgrep Installed\n"
+		else
+			echo -e "Please install the following packages first, then try again: ripgrep\n" && exit
+		fi
+	fi
+
 	if [ -d ~/.oh-my-zsh/custom/plugins/k ]; then
 		cd ~/.oh-my-zsh/custom/plugins/k && git pull
 	else
