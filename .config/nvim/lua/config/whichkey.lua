@@ -28,11 +28,7 @@ local v_opts = {
   nowait = false, -- use `nowait` when creating keymaps
 }
 
-whichkey.register({
-    g = {
-      name = "LSP",
-      h = { "<cmd>lua vim.lsp.buf.hover()<cr>", "Hover" },
-  }}, {
+whichkey.register({ K = { "<cmd>lua vim.lsp.buf.hover()<cr>", "Hover" } }, {
   mode = "n", -- Normal mode
   prefix = nil,
   buffer = nil, -- Global mappings. Specify a buffer number for buffer local mappings
