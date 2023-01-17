@@ -16,7 +16,7 @@ window:
   padding:
     x: 10
     y: 10
-  opacity: 0.95
+  opacity: 0.90
   # Window decorations
   #
   # Values for `decorations`:
@@ -32,16 +32,16 @@ scrolling:
   multiplier: 3
 font:
   normal:
-    family: MesloLGS NF
+    family: Hack Nerd Font
     style: Regular
   bold:
-    family: MesloLGS NF
+    family: Hack Nerd Font
     style: Bold
   italic:
-    family: MesloLGS NF
+    family: Hack Nerd Font
     style: Italic
   bold_italic:
-    family: MesloLGS NF
+    family: Hack Nerd Font
     style: Bold Italic
   size: 14.0
 
