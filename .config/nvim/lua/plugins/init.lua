@@ -116,6 +116,11 @@ return {
 	{
 		"pappasam/nvim-repl",
 		cmd = "Repl",
+		init = function()
+			vim.cmd([[
+			  let g:repl_filetype_commands = { 'python': 'ipython --no-autoindent' }
+      ]])
+		end,
 		keys = {
 			{ "<leader>rt", "<cmd>ReplToggle<CR>", desc = "Toggle REPL" },
 			{ "<leader>rc", "<cmd>ReplRunCell<CR>", desc = "Run Cell" },
