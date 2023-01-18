@@ -37,9 +37,9 @@ end
 
 function M:map(lhs, rhs, opts)
 	opts = opts or {}
-	if opts.has and not self:has(opts.has) then
-		return
-	end
+	-- if opts.has and not self:has(opts.has) then
+	-- 	return
+	-- end
 	vim.keymap.set(
 		opts.mode or "n",
 		lhs,

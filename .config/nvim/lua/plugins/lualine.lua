@@ -98,12 +98,6 @@ return {
 						},
 						{ "filetype", icon_only = true, separator = "", padding = { left = 1, right = 0 } },
 						{ "filename", path = 1, symbols = { modified = "  ", readonly = "", unnamed = "" } },
-						{
-							lsp_client,
-							icon = " ",
-							-- color = { fg = colors.violet, gui = "bold" },
-							-- color = fg("Constant"),
-						},
 						-- stylua: ignore
 						-- {
 						--   function() return require("nvim-navic").get_location() end,
@@ -111,6 +105,12 @@ return {
 						-- },
 					},
 					lualine_x = {
+						{
+							lsp_client,
+							icon = " ",
+							-- color = { fg = colors.violet, gui = "bold" },
+							-- color = fg("Constant"),
+						},
             -- stylua: ignore
             {
               function() return require("noice").api.status.command.get() end,

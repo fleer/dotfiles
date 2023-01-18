@@ -122,11 +122,6 @@ local function on_attach(client, bufnr)
 	-- See `:help formatexpr` for more information.
 	vim.api.nvim_buf_set_option(0, "formatexpr", "v:lua.vim.lsp.formatexpr()")
 
-	-- Configure key mappings
-	require("plugins.lsp.keymaps").on_attach(client, bufnr)
-
-	-- Configure formatting
-	require("plugins.lsp.format").on_attach(client, bufnr)
 
 	-- Configure for Typescript
 	if client.name == "tsserver" then
@@ -200,6 +195,16 @@ local options = {
 require("plugins.lsp.handlers").setup()
 
 function M.setup()
+
+
+  lsp_attach(function (client, bufnr)
+    -- Configure key mappings
+    require("plugins.lsp.keymaps").on_attach(client, bufnr)
+
+    -- Configure formatting
+    require("plugins.lsp.format").on_attach(client, bufnr)
+  end)
+
 	require("plugins.lsp.null-ls").setup(options)
 
 	require("mason-lspconfig").setup({ ensure_installed = vim.tbl_keys(servers) })
