@@ -13,6 +13,7 @@ return {
     },
     config = function()
       local cmp = require "cmp"
+      local neogen = require "neogen"
       local luasnip = require "luasnip"
       local icons = require "config.icons"
       local cmp_autopairs = require "nvim-autopairs.completion.cmp"
@@ -50,6 +51,8 @@ return {
               cmp.select_next_item()
             elseif luasnip.expand_or_jumpable() then
               luasnip.expand_or_jump()
+            elseif neogen.jumpable() then
+              neogen.jump_next()
             elseif has_words_before() then
               cmp.complete()
             else
@@ -65,6 +68,8 @@ return {
               cmp.select_prev_item()
             elseif luasnip.jumpable(-1) then
               luasnip.jump(-1)
+            elseif neogen.jumpable(true) then
+              neogen.jump_prev()
             else
               fallback()
             end
@@ -127,23 +132,23 @@ return {
         }),
       })
 
-    -- Auto pairs
-    cmp.event:on("confirm_done", cmp_autopairs.on_confirm_done { map_char = { tex = "" } })
-      end,
+      -- Auto pairs
+      cmp.event:on("confirm_done", cmp_autopairs.on_confirm_done { map_char = { tex = "" } })
+    end,
   },
   {
     "L3MON4D3/LuaSnip",
     dependencies = {
-      {"rafamadriz/friendly-snippets",
-      config = function()
-        local snippets_folder = vim.fn.stdpath "config" .. "/lua/config/snip/snippets/"
-        require("luasnip.loaders.from_vscode").lazy_load()
-        -- Load snippets
-        require("luasnip.loaders.from_vscode").lazy_load { paths = { "./snippets/typescript" } }
-        require("luasnip.loaders.from_vscode").lazy_load { paths = { "./snippets/angular" } }
-        require("luasnip.loaders.from_vscode").lazy_load { paths = { "./snippets/python" } }
-        require("luasnip.loaders.from_vscode").lazy_load { paths = { "./snippets/rust" } }
-      end,
+      { "rafamadriz/friendly-snippets",
+        config = function()
+          local snippets_folder = vim.fn.stdpath "config" .. "/lua/config/snip/snippets/"
+          require("luasnip.loaders.from_vscode").lazy_load()
+          -- Load snippets
+          require("luasnip.loaders.from_vscode").lazy_load { paths = { "./snippets/typescript" } }
+          require("luasnip.loaders.from_vscode").lazy_load { paths = { "./snippets/angular" } }
+          require("luasnip.loaders.from_vscode").lazy_load { paths = { "./snippets/python" } }
+          require("luasnip.loaders.from_vscode").lazy_load { paths = { "./snippets/rust" } }
+        end,
       }
     },
     config = {
