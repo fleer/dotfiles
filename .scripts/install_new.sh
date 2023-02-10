@@ -219,15 +219,14 @@ function install_python() {
 	fi
 }
 
-
 function install_miniconda() {
 	if command -v conda &>/dev/null; then
 		echo -e "conda is already installed\n"
 	else
-          wget https://repo.anaconda.com/miniconda/Miniconda3-latest-Linux-x86_64.sh -O ~/miniconda.sh
-          bash ~/miniconda.sh -b -p $HOME/miniconda3
-          rm ./miniconda.sh
-          echo -e "conda is installed...\n"
+		wget https://repo.anaconda.com/miniconda/Miniconda3-latest-Linux-x86_64.sh -O ~/miniconda.sh
+		bash ~/miniconda.sh -b -p $HOME/miniconda3
+		rm ./miniconda.sh
+		echo -e "conda is installed...\n"
 	fi
 }
 
@@ -261,7 +260,8 @@ function install_neovim() {
 		wget https://github.com/neovim/neovim/releases/download/stable/nvim-linux64.deb
 		echo "$suPassword" | sudo -S sh -c "dpkg -i nvim-linux64.deb"
 		rm nvim-linux64.deb
-		echo "$suPassword" | sudo -S sh -c "apt install -y python3-neovim"
+		# postgresql-client for dadbod
+		echo "$suPassword" | sudo -S sh -c "apt install -y python3-neovim postgresql-client"
 		if command -v nvim &>/dev/null; then
 			echo -e "neovim Installed\n"
 		else
@@ -304,8 +304,8 @@ function install_julia() {
 	if command -v julia &>/dev/null; then
 		echo -e "julia is already installed\n"
 	else
-                wget https://julialang-s3.julialang.org/bin/linux/x64/1.8/julia-1.8.4-linux-x86_64.tar.gz
-                tar -xzvf julia-1.8.4-linux-x86_64.tar.gz
+		wget https://julialang-s3.julialang.org/bin/linux/x64/1.8/julia-1.8.4-linux-x86_64.tar.gz
+		tar -xzvf julia-1.8.4-linux-x86_64.tar.gz
 		echo "$suPassword" | sudo -S sh -c "cp -r julia-1.8.4 /opt/ && ln -s /opt/julia-1.8.4/bin/julia /usr/local/bin/julia"
 		echo -e "julia installed...\n"
 	fi
@@ -319,7 +319,7 @@ echo -e "\n"
 # Setup git
 #setup_git
 # Setup Fonts
-#install_fonts
+install_fonts
 # Setup zsh
 #install_zsh
 # Setup dotfiles
@@ -330,4 +330,4 @@ echo -e "\n"
 #install_nvm
 # install_rust
 # install_julia
-install_miniconda
+# install_miniconda
