@@ -7,7 +7,8 @@ alias wetter="curl wttr.in/Lemgo"
 #alias mv="/usr/local/bin/mv_pgbar -g"
 
 # Prettify ls
-alias ls="ls -FHG"
+# alias ls="ls -FHG"
+alias k="exa -g -l -h --icons"
 
 # Kubernetes
 ## k9s
@@ -27,8 +28,6 @@ alias lazydocker='docker run --rm -it -v /var/run/docker.sock:/var/run/docker.so
 
 alias minio_cli="docker run -it  -p 9002:9002 --entrypoint=/bin/sh minio/mc"
 
-# Azure Cli - Certificates
-# export REQUESTS_CA_BUNDLE=/opt/az/lib/python3.10/site-packages/certifi/cacert.pem
 
 # WSL
 # Set date and time

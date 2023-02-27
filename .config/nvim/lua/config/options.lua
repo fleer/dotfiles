@@ -2,16 +2,16 @@
 -- ===                            General Config                            === "
 -- ============================================================================ "
 
-vim.opt.encoding = 'UTF-8'
-vim.opt.fileformat = 'unix'
+vim.opt.encoding = "UTF-8"
+vim.opt.fileformat = "unix"
 -- Highlight current cursor line
 vim.opt.cursorline = true
 -- Yank and paste with the system clipboard
-vim.opt.clipboard = 'unnamedplus'
+-- vim.opt.clipboard = "unnamedplus"
 -- Hides buffers instead of closing them
 vim.opt.hidden = true
 -- Mouse Support
-vim.opt.mouse = 'a'
+vim.opt.mouse = "a"
 -- === TAB/Space settings ===
 -- Insert spaces when TAB is pressed.
 vim.opt.expandtab = true
@@ -34,7 +34,7 @@ vim.opt.wrap = true
 -- Better display for messages
 vim.opt.cmdheight = 1
 -- Incremental (“live”) :substitute function
-vim.opt.inccommand = 'split'
+vim.opt.inccommand = "split"
 -- ignore case when searching
 vim.opt.ignorecase = true
 -- if the search string has an upper case letter in it, the search will be case sensitive
@@ -43,7 +43,6 @@ vim.opt.smartcase = true
 vim.opt.autoread = true
 -- No swap file
 vim.opt.swapfile = false
-
 
 -- Treesitter based folding
 vim.opt.foldlevel = 20

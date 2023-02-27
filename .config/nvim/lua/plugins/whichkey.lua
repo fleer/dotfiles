@@ -44,6 +44,13 @@ return {
           p = "Parameter",
           c = "Class",
         },
+        g = {
+          name = "Generate Docstring",
+          a = "Annotation",
+          f = "Function",
+          p = "Parameter",
+          c = "Class",
+        },
       },
       s = {
         name = "Search",

@@ -89,7 +89,7 @@ ZSH_THEME="powerlevel10k/powerlevel10k"
 # Example format: plugins=(rails git textmate ruby lighthouse)
 # Add wisely, as too many plugins slow down shell startup.
 # plugins=(git fzf python pip dirhistory wd zsh-syntax-highlighting zsh-autosuggestions)
-plugins=(k git fzf python zsh-syntax-highlighting zsh-autosuggestions)
+plugins=(git fzf python zsh-syntax-highlighting zsh-autosuggestions)
 # Plugin dirhistory: This plugin allows you to navigate the history of previous current-working-directories
 #   using ALT-LEFT and ALT-RIGHT. ALT-LEFT moves back to directories that the user has changed to in the past, and ALT-RIGHT undoes ALT-LEFT.
 #
