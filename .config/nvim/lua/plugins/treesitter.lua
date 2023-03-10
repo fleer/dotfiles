@@ -10,9 +10,7 @@ return {
       -- End wise
       {
         "RRethy/nvim-treesitter-endwise",
-        wants = "nvim-treesitter",
         event = "InsertEnter",
-        disable = false,
       },
       -- Enable semantic highlight to highlight arguments definitions and usages,
       -- asynchronously, using Treesitter
@@ -73,7 +71,9 @@ return {
 
       require("nvim-treesitter.configs").setup({
         ensure_installed = "all",
-        highlight = { enable = true },
+        highlight = { enable = true,
+        additional_vim_regex_highlighting = { "markdown" },
+        },
         rainbow = {
           enable = true,
           -- disable = { "jsx", "cpp" }, list of languages you want to disable the plugin for

@@ -3,6 +3,16 @@ return {
     -- ===                                 Markdown.                              === "
     -- ============================================================================ "
     --
+  -- Add Headlines to markdown files
+   {
+      'lukas-reineke/headlines.nvim',
+      dependencies = "nvim-treesitter/nvim-treesitter",
+      config = true, -- or `opts = {}`
+    },
+    {
+    -- Table autocomplete
+'dhruvasagar/vim-table-mode'
+  },
     {
       "vim-pandoc/vim-pandoc",
       dependencies = {
@@ -22,6 +32,20 @@ return {
           ":command CreateSlides Pandoc slidy -s --mathjax
         ]]
       end,
-    }
+    },
+    -- Fenced Markdown code-blocks
+    { "AckslD/nvim-FeMaco.lua", ft = { "markdown" }, opts = {} },
+  -- Markdown Preview
+    {
+        "iamcco/markdown-preview.nvim",
+        ft = { "markdown" },
+        build = "cd app && npm install",
+        init = function()
+      vim.g.mkdp_filetypes = { "markdown" }
+    end,
+
+    },
+    -- Table of Contents
+    { "mzlogin/vim-markdown-toc", ft = { "markdown" } },
 }
 

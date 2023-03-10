@@ -99,10 +99,18 @@ return {
 	},
 
 	-- Better Netrw
-	{
-		"tpope/vim-vinegar",
-		event = "VeryLazy",
-	},
+	-- {
+	-- 	"tpope/vim-vinegar",
+	-- 	event = "VeryLazy",
+	-- },
+  -- A vim-vinegar like file explorer that lets you edit your filesystem like a normal Neovim buffer.
+  {
+    "stevearc/oil.nvim",
+		config = true,
+		keys = {
+			{ "-", "<cmd>lua require('oil').open()<CR>", mode = "n", desc = "Open parent directory" },
+    },
+  },
 	{
 		"tpope/vim-fugitive",
 		cmd = "Git",
@@ -118,7 +126,7 @@ return {
 		cmd = "Repl",
 		init = function()
 			vim.cmd([[
-			  let g:repl_filetype_commands = { 'python': 'ipython --no-autoindent' }
+			  let g:repl_filetype_commands = { 'python': 'ipython --no-autoindent', 'r': 'radian' }
       ]])
 		end,
 		keys = {
