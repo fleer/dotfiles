@@ -2,7 +2,7 @@ return {
   {
     "nvim-neorg/neorg",
     dependencies = { { "nvim-lua/plenary.nvim" }, { "nvim-neorg/neorg-telescope" }},
-    ft = { "norg" },
+    -- ft = { "norg" },
     cmd = { "Neorg" },
     build = ":Neorg sync-parsers",
     opts = {
