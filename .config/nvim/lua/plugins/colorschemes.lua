@@ -15,10 +15,18 @@ return {
     "folke/tokyonight.nvim",
     lazy = false,
     priority = 1000,
-    config = function()
-      -- local tokyonight = require "tokyonight"
-      -- tokyonight.setup { style = "moon" }
-      -- tokyonight.load()
+    opts = {
+        style = "storm",
+        transparent = false,
+        styles = {
+            sidebars = "transparent",
+            floats = "transparent",
+          },
+      },
+    config = function(_, opts)
+      local tokyonight = require "tokyonight"
+      tokyonight.setup(opts)
+      tokyonight.load()
     end,
   },
   {
