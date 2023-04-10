@@ -76,8 +76,15 @@ return {
 			max_width = function()
 				return math.floor(vim.o.columns * 0.75)
 			end,
+      -- background_colour = "#000000",
 		},
 	},
+  --- transparency
+  {
+    "xiyaowong/transparent.nvim",
+		cmd = "TransparentEnable",
+		config = true,
+  },
 
 	-- Dead simple plugin to center the currently focused buffer to the middle of the screen.
 	-- use {"shortcuts/no-neck-pain.nvim", tag = "*" }
