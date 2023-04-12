@@ -34,12 +34,12 @@ return {
 		"folke/noice.nvim",
 		event = "VeryLazy",
 		opts = {
-			lsp = {
-				override = {
-					["vim.lsp.util.convert_input_to_markdown_lines"] = true,
-					["vim.lsp.util.stylize_markdown"] = true,
-				},
-			},
+			-- lsp = {
+			-- 	override = {
+			-- 		["vim.lsp.util.convert_input_to_markdown_lines"] = true,
+			-- 		["vim.lsp.util.stylize_markdown"] = true,
+			-- 	},
+			-- },
 			presets = {
 				bottom_search = true,
 				command_palette = true,
@@ -80,13 +80,13 @@ return {
 	},
 
 	-- Dead simple plugin to center the currently focused buffer to the middle of the screen.
-	-- use {"shortcuts/no-neck-pain.nvim", tag = "*" }
+	{"shortcuts/no-neck-pain.nvim", version = "*", cmd = {"NoNeckPain"} },
 	-- zen-mode
-	{
-		"folke/zen-mode.nvim",
-		cmd = "ZenMode",
-		config = true,
-	},
+	-- {
+	-- 	"folke/zen-mode.nvim",
+	-- 	cmd = "ZenMode",
+	-- 	config = true,
+	-- },
 
 	-- auto resize windows
 	{
