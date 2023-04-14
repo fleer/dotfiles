@@ -10,44 +10,42 @@ vim.api.nvim_create_autocmd("TextYankPost", {
 })
 
 -- === Set/Unset Relative Number ===
---
---
--- local numbertoggle = vim.api.nvim_create_augroup("numbertoggle", { clear = true })
+local numbertoggle = vim.api.nvim_create_augroup("numbertoggle", { clear = true })
 
--- vim.api.nvim_create_autocmd({ "BufEnter,FocusGained,InsertLeave" }, {
--- 	callback = function()
--- 		vim.cmd([[set relativenumber]])
--- 	end,
--- 	group = numbertoggle,
--- 	pattern = "*",
--- })
+vim.api.nvim_create_autocmd({ "BufEnter", "FocusGained", "InsertLeave", "WinEnter" }, {
+	callback = function()
+    vim.cmd([[if &nu && mode() != "i" | set rnu   | endif]])
+	end,
+	group = numbertoggle,
+	pattern = "*",
+})
 
--- vim.api.nvim_create_autocmd({ "BufLeave,FocusLost,InsertEnter" }, {
--- 	callback = function()
--- 		vim.cmd([[set norelativenumber]])
--- 	end,
--- 	group = numbertoggle,
--- 	pattern = "*",
--- })
+vim.api.nvim_create_autocmd({ "BufLeave", "FocusLost", "InsertEnter", "WinLeave" }, {
+	callback = function()
+    vim.cmd([[if &nu                  | set nornu | endif]])
+	end,
+	group = numbertoggle,
+	pattern = "*",
+})
 
 -- Check if we need to reload the file when it changed
-vim.api.nvim_create_autocmd("FocusGained", { command = "checktime" })
+-- vim.api.nvim_create_autocmd("FocusGained", { command = "checktime" })
 
 -- Go to last loc when opening a buffer
-vim.api.nvim_create_autocmd("BufReadPre", {
-  pattern = "*",
-  callback = function()
-    vim.api.nvim_create_autocmd("FileType", {
-      pattern = "<buffer>",
-      once = true,
-      callback = function()
-        vim.cmd(
-          [[if &ft !~# 'commit\|rebase' && line("'\"") > 1 && line("'\"") <= line("$") | exe 'normal! g`"' | endif]]
-        )
-      end,
-    })
-  end,
-})
+-- vim.api.nvim_create_autocmd("BufReadPre", {
+--   pattern = "*",
+--   callback = function()
+--     vim.api.nvim_create_autocmd("FileType", {
+--       pattern = "<buffer>",
+--       once = true,
+--       callback = function()
+--         vim.cmd(
+--           [[if &ft !~# 'commit\|rebase' && line("'\"") > 1 && line("'\"") <= line("$") | exe 'normal! g`"' | endif]]
+--         )
+--       end,
+--     })
+--   end,
+-- })
 
 -- windows to close
 vim.api.nvim_create_autocmd("FileType", {
