@@ -72,7 +72,7 @@ return {
       require("nvim-treesitter.configs").setup({
         ensure_installed = "all",
         highlight = { enable = true,
-        additional_vim_regex_highlighting = { "markdown" },
+        -- additional_vim_regex_highlighting = { "markdown" },
         },
         rainbow = {
           enable = true,
@@ -149,5 +149,15 @@ return {
         },
       })
     end,
+  },
+  {
+     "windwp/nvim-autopairs",
+     event = "InsertEnter",
+     config = function()
+        local npairs = require "nvim-autopairs"
+        npairs.setup {
+          check_ts = true,
+        }
+     end,
   },
 }
