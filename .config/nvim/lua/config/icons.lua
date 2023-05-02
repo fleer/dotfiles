@@ -40,6 +40,7 @@ return {
     Method = "",
     Function = "",
     Constructor = "",
+    Copilot = "",
     Field = "",
     Variable = "",
     Class = "ﴯ",

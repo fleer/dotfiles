@@ -40,7 +40,21 @@ local servers = {
       },
     },
   },
-  pyright = {},
+  pyright = {
+    settings = {
+            python = {
+              analysis = {
+                typeCheckingMode = "off",
+                autoSearchPaths = true,
+                useLibraryCodeForTypes = true,
+                diagnosticMode = "workspace",
+              },
+            },
+          },
+  },
+  ruff_lsp = {
+    settings = {},
+  },
   dockerls = {},
   rust_analyzer = {
     settings = {
@@ -215,11 +229,11 @@ function M.setup()
       opts.capabilities = lsp_capabilities()
       require("lspconfig")[server].setup(opts)
     end,
-    -- ["sumneko_lua"] = function()
-    -- 	local opts = vim.tbl_deep_extend("force", options, servers["sumneko_lua"] or {})
-    -- 	require("neodev").setup({})
-    -- 	lspconfig.sumneko_lua.setup({ opts })
-    -- end,
+    ["sumneko_lua"] = function()
+    	local opts = vim.tbl_deep_extend("force", options, servers["sumneko_lua"] or {})
+    	require("neodev").setup({})
+    	lspconfig.sumneko_lua.setup({ opts })
+    end,
     ["rust_analyzer"] = function(server)
       local rt = require("rust-tools")
       local opts = servers[server] or {}

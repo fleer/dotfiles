@@ -1,3 +1,38 @@
+
+-- Go to last location when opening a buffer
+local last_loc = vim.api.nvim_create_augroup("last_loc", { clear = true })
+vim.api.nvim_create_autocmd("BufReadPost", {
+  -- group = augroup "last_loc",
+  group = last_loc,
+  callback = function()
+    local mark = vim.api.nvim_buf_get_mark(0, '"')
+    local lcount = vim.api.nvim_buf_line_count(0)
+    if mark[1] > 0 and mark[1] <= lcount then
+      pcall(vim.api.nvim_win_set_cursor, 0, mark)
+    end
+  end,
+})
+
+-- Auto Indent the Current Empty Line
+-- See https://alpha2phi.medium.com/modern-neovim-configuration-hacks-93b13283969f
+vim.keymap.set("n", "i", function()
+  if #vim.fn.getline "." == 0 then
+    return [["_cc]]
+  else
+    return "i"
+  end
+end, { expr = true })
+
+-- Auto Create Intermediary Directories
+local auto_create_dir = vim.api.nvim_create_augroup("last_loc", { clear = true })
+vim.api.nvim_create_autocmd({ "BufWritePre" }, {
+  group = auto_create_dir,
+  callback = function(event)
+    local file = vim.loop.fs_realpath(event.match) or event.match
+    vim.fn.mkdir(vim.fn.fnamemodify(file, ":p:h"), "p")
+  end,
+})
+
 -- See `:help vim.highlight.on_yank()`
 local highlight_group = vim.api.nvim_create_augroup("YankHighlight", { clear = true })
 vim.api.nvim_create_autocmd("TextYankPost", {
