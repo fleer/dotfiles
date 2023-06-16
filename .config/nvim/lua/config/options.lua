@@ -63,3 +63,6 @@ vim.opt.winbl = 10
 
 -- === Set local leader ===
 vim.g.maplocalleader = ","
+
+-- Don't display ~ at the beginning of empty lines
+vim.opt.fillchars='eob: '

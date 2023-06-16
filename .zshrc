@@ -171,6 +171,15 @@ export PIPENV_VENV_IN_PROJECT=1
 export GOROOT="/usr/local/go"
 export GOPATH="$HOME/go"
 export PATH="$GOPATH/bin:$GOROOT/bin:$PATH"
+
+###############################################
+##                  less                     ##
+###############################################
+# less syntax highlighting + source-highlight installation
+# sudo apt install source-highlight
+export LESSOPEN="| /usr/share/source-highlight/src-hilite-lesspipe.sh %s"
+export LESS=' -R'
+
 ###############################################
 ##                   NVM                     ##
 ###############################################

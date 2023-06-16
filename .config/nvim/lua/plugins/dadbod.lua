@@ -6,7 +6,7 @@ return {
     dependencies = { 'kristijanhusak/vim-dadbod-ui',
       -- For autocompletion
       -- https://alpha2phi.medium.com/neovim-lsp-enhanced-a3d313abee65
-      -- 'kristijanhusak/vim-dadbod-completion'
+      'kristijanhusak/vim-dadbod-completion'
     },
     keys = {
 		{ "<leader>ff", "<cmd>Telescope find_files<cr>", desc = "Find Files" },

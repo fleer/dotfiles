@@ -5,7 +5,7 @@ return {
 		dependencies = {
 			{ "folke/neoconf.nvim", cmd = "Neoconf", config = true },
 			{ "folke/neodev.nvim", config = true },
-			{ "j-hui/fidget.nvim", config = true },
+			{ "j-hui/fidget.nvim", config = true, tag = "legacy" },
 			{ "smjonas/inc-rename.nvim", config = true },
 			"b0o/schemastore.nvim",
 			"jose-elias-alvarez/nvim-lsp-ts-utils",
@@ -82,7 +82,7 @@ return {
 					"shellcheck",
 					"black",
 					"isort",
-					"prettierd",
+					"prettier",
 					"flake8",
 					"mypy",
 					"debugpy",

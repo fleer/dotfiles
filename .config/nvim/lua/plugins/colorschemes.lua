@@ -1,33 +1,33 @@
 return {
-  {
-    "folke/styler.nvim",
-    event = "VeryLazy",
-    config = function()
-      require("styler").setup {
-        themes = {
-          markdown = { colorscheme = "catppuccin" },
-          help = { colorscheme = "gruvbox" },
-        },
-      }
-    end,
-  },
+  -- {
+  --   "folke/styler.nvim",
+  --   event = "VeryLazy",
+  --   config = function()
+  --     require("styler").setup {
+  --       themes = {
+  --         markdown = { colorscheme = "catppuccin" },
+  --         help = { colorscheme = "gruvbox" },
+  --       },
+  --     }
+  --   end,
+  -- },
   {
     "folke/tokyonight.nvim",
     lazy = false,
     priority = 1000,
-    opts = {
-        style = "storm",
-        transparent = false,
-        styles = {
-            sidebars = "transparent",
-            floats = "transparent",
-          },
-      },
-    config = function(_, opts)
-      local tokyonight = require "tokyonight"
-      tokyonight.setup(opts)
-      tokyonight.load()
-    end,
+    -- opts = {
+    --     style = "storm",
+    --     transparent = false,
+    --     styles = {
+    --         sidebars = "transparent",
+    --         floats = "transparent",
+    --       },
+    --   },
+    -- config = function(_, opts)
+    --   local tokyonight = require "tokyonight"
+    --   tokyonight.setup(opts)
+    --   tokyonight.load()
+    -- end,
   },
   {
     "catppuccin/nvim",
@@ -35,7 +35,7 @@ return {
     name = "catppuccin",
     config = function()
       local catppuccin = require "catppuccin"
-      catppuccin.setup { flavour = "mocha" }
+      catppuccin.setup { flavour = "latte" }
       catppuccin.load()
     end,
     priority = 1000,

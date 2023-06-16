@@ -30,8 +30,8 @@ return {
   },
   diagnostics = {
     Error = " ",
-    Warning = "⚠",
-    Information = "ℹ",
+    Warning = "⚠ " ,
+    Information = "🛈 ",
     Question = "❔",
     Hint = "👁",
   },

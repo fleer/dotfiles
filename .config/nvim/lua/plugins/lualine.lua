@@ -91,8 +91,8 @@ return {
 							"diagnostics",
 							symbols = {
 								error = icons.diagnostics.Error,
-								warn = icons.diagnostics.Warn,
-								info = icons.diagnostics.Info,
+								warn = icons.diagnostics.Warning,
+								info = icons.diagnostics.Information,
 								hint = icons.diagnostics.Hint,
 							},
 						},

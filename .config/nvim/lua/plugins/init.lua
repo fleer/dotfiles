@@ -131,7 +131,8 @@ return {
   },
 	{
 		"tpope/vim-fugitive",
-		cmd = "Git",
+		-- cmd = {"Git", "Gwrite"},
+		event = "VeryLazy",
 		dependencies = { "tpope/vim-rhubarb" },
 	},
 	{

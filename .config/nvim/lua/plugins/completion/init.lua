@@ -163,6 +163,14 @@ return {
 
       -- Auto pairs
       cmp.event:on("confirm_done", cmp_autopairs.on_confirm_done { map_char = { tex = "" } })
+
+      -- Database completion
+      vim.api.nvim_exec(
+        [[
+          autocmd FileType sql setlocal omnifunc=vim_dadbod_completion#omni
+          autocmd FileType sql,mysql,plsql lua require('cmp').setup.buffer({ sources = {{ name = 'vim-dadbod-completion' }} })
+        ]], false
+      )
     end,
   },
   {

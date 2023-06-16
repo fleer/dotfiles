@@ -13,17 +13,17 @@ return {
       relativenumber = true,
     },
     filters = {
-      custom = { ".git" },
+      custom = { ".git", ".venv" },
     },
     sync_root_with_cwd = true,
     update_focused_file = {
       enable = true,
       update_root = true,
     },
-    actions = {
-      open_file = {
-        quit_on_open = true,
-      },
-    },
+    -- actions = {
+    --   open_file = {
+    --     quit_on_open = true,
+    --   },
+    -- },
   },
 }
