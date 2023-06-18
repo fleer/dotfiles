@@ -53,12 +53,12 @@ return {
         },
       },
       s = {
-        name = "Search",
+        name = "+Search",
         c = { [[ <Esc><Cmd>lua require('utils.term').cht_input()<CR>]], "cht.sh" },
         s = { [[ <Esc><Cmd>lua require('utils.term').so()<CR>]], "Stack Overflow" },
       },
       t = {
-        name = "Test",
+        name = "+Test",
         a = { "<cmd>lua require('neotest').run.attach()<cr>", "Attach" },
         f = { "<cmd>lua require('neotest').run.run(vim.fn.expand('%'))<cr>", "Run File" },
         F = { "<cmd>lua require('neotest').run.run({vim.fn.expand('%'), strategy = 'dap'})<cr>", "Debug File" },

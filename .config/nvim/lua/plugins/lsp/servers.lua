@@ -12,8 +12,25 @@ local servers = {
   --     rangeVariableTypes = true,
   --   },
   -- },
-  html = {},
+  -- html
+  html = {
+    filetypes = { "html", "javascript", "javascriptreact", "javascript.jsx", "typescript", "typescriptreact", "typescript.tsx" },
+  },
+  -- Emmet
+  emmet_ls = {
+    init_options = {
+      html = {
+        options = {
+          -- For possible options, see: https://github.com/emmetio/emmet/blob/master/src/config.ts#L79-L267
+          ["bem.enabled"] = true,
+        },
+      },
+    },
+  },
+  -- CSS
+  cssls = {},
   -- arduino_language_server = {},
+  marksman = {}, -- Markdown
   r_language_server = {},
   jsonls = {
     settings = {
@@ -42,15 +59,15 @@ local servers = {
   },
   pyright = {
     settings = {
-            python = {
-              analysis = {
-                typeCheckingMode = "off",
-                autoSearchPaths = true,
-                useLibraryCodeForTypes = true,
-                diagnosticMode = "workspace",
-              },
-            },
-          },
+      python = {
+        analysis = {
+          typeCheckingMode = "off",
+          autoSearchPaths = true,
+          useLibraryCodeForTypes = true,
+          diagnosticMode = "workspace",
+        },
+      },
+    },
   },
   ruff_lsp = {
     settings = {},
@@ -67,28 +84,16 @@ local servers = {
       },
     },
   },
-  sumneko_lua = {
+  lua_ls = {
     settings = {
       Lua = {
-        runtime = {
-          -- Tell the language server which version of Lua you're using (most likely LuaJIT in the case of Neovim)
-          version = "LuaJIT",
-          -- Setup your lua path
-          path = vim.split(package.path, ";"),
-        },
-        diagnostics = {
-          -- Get the language server to recognize the `vim` global
-          globals = { "vim" },
-        },
         workspace = {
-          -- Make the server aware of Neovim runtime files
-          library = {
-            [vim.fn.expand("$VIMRUNTIME/lua")] = true,
-            [vim.fn.expand("$VIMRUNTIME/lua/vim/lsp")] = true,
-          },
+          checkThirdParty = false,
         },
+        completion = { callSnippet = "Replace" },
+        telemetry = { enable = false },
         hint = {
-          enable = true,
+          enable = false,
         },
       },
     },
@@ -209,8 +214,6 @@ local options = {
 require("plugins.lsp.handlers").setup()
 
 function M.setup()
-
-
   lsp_attach(function(client, bufnr)
     -- Configure key mappings
     require("plugins.lsp.keymaps").on_attach(client, bufnr)
@@ -229,11 +232,11 @@ function M.setup()
       opts.capabilities = lsp_capabilities()
       require("lspconfig")[server].setup(opts)
     end,
-    ["sumneko_lua"] = function()
-    	local opts = vim.tbl_deep_extend("force", options, servers["sumneko_lua"] or {})
-    	require("neodev").setup({})
-    	lspconfig.sumneko_lua.setup({ opts })
-    end,
+    -- ["lua_ls"] = function(server)
+    -- 	local opts = vim.tbl_deep_extend("force", options, servers[server] or {})
+    -- 	require("neodev").setup({})
+    --   require("lspconfig")[server].setup(opts)
+    -- end,
     ["rust_analyzer"] = function(server)
       local rt = require("rust-tools")
       local opts = servers[server] or {}
