@@ -50,6 +50,14 @@ vim.opt.foldmethod = "expr"
 vim.opt.foldexpr = "nvim_treesitter#foldexpr()"
 
 -- ============================================================================ "
+-- ===                               Development                            === "
+-- ============================================================================ "
+
+-- Ignore folders and files when searching via vimgrep
+vim.opt.wildignore = "*/node_modules/**,*/.git/**,*/dist/**,*/build/**,*.venv/**"
+
+
+-- ============================================================================ "
 -- ===                                UI                                    === "
 -- ============================================================================ "
 vim.opt.number = true -- Show line numbers

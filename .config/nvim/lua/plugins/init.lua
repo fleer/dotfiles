@@ -125,16 +125,6 @@ return {
   -- 	config = true,
   -- },
 
-  -- auto resize windows
-  {
-    "beauwilliams/focus.nvim",
-    cmd = { "FocusEnable", "FocusMaxOrEqual" },
-    module = "focus",
-    config = function()
-      require("focus").setup({ hybridnumber = true, excluded_filetypes = { "toggleterm", "NvimTree" } })
-    end,
-  },
-
   -- Better Netrw
   -- {
   -- 	"tpope/vim-vinegar",
@@ -170,19 +160,19 @@ return {
     cmd = "Octo",
     config = true,
   },
-  {
-    "pappasam/nvim-repl",
-    cmd = "Repl",
-    init = function()
-      vim.cmd([[
-  let g:repl_filetype_commands = { 'python': 'ipython --no-autoindent', 'r': 'radian' }
-      ]])
-    end,
-    keys = {
-      { "<leader>rt", "<cmd>ReplToggle<CR>",  desc = "Toggle REPL" },
-      { "<leader>rc", "<cmd>ReplRunCell<CR>", desc = "Run Cell" },
-      { "<leader>rr", "<Plug>ReplSendLine",   mode = "n",          desc = "Run Cell" },
-      { "<leader>rr", "<Plug>ReplSendVisual", mode = "v",          desc = "RunSendVisual" },
-    },
-  },
+  -- {
+  --   "pappasam/nvim-repl",
+  --   cmd = "Repl",
+  --   init = function()
+  --     vim.cmd([[
+  -- let g:repl_filetype_commands = { 'python': 'ipython --no-autoindent', 'r': 'radian' }
+  --     ]])
+  --   end,
+  --   keys = {
+  --     { "<leader>rt", "<cmd>ReplToggle<CR>",  desc = "Toggle REPL" },
+  --     { "<leader>rc", "<cmd>ReplRunCell<CR>", desc = "Run Cell" },
+  --     { "<leader>rr", "<Plug>ReplSendLine",   mode = "n",          desc = "Run Cell" },
+  --     { "<leader>rr", "<Plug>ReplSendVisual", mode = "v",          desc = "RunSendVisual" },
+  --   },
+  -- },
 }

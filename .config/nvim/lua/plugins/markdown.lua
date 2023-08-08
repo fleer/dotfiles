@@ -9,6 +9,15 @@ return {
    --    dependencies = "nvim-treesitter/nvim-treesitter",
    --    config = true, -- or `opts = {}`
    --  },
+  --
+  {
+    -- Markdown Mode
+    "preservim/vim-markdown",
+    dependencies = "godlygeek/tabular",
+     branch = 'master',
+    -- event = "VeryLazy",
+    event = "BufReadPre",
+  },
     {
     -- Table autocomplete
 'dhruvasagar/vim-table-mode'
@@ -45,7 +54,5 @@ return {
     end,
 
     },
-    -- Table of Contents
-    { "mzlogin/vim-markdown-toc", ft = { "markdown" } },
 }
 

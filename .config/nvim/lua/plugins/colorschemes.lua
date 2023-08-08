@@ -35,7 +35,7 @@ return {
     name = "catppuccin",
     config = function()
       local catppuccin = require "catppuccin"
-      catppuccin.setup { flavour = "latte" }
+      catppuccin.setup { flavour = "mocha" }
       catppuccin.load()
     end,
     priority = 1000,

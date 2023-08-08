@@ -6,7 +6,7 @@ return {
     wk.setup({
       show_help = false,
       plugins = { spelling = true },
-      key_labels = { ["<leader>"] = "SPC" },
+      -- key_labels = { ["<leader>"] = "SPC" },
       triggers = "auto",
     })
     wk.register({
@@ -21,7 +21,7 @@ return {
         p = { "<cmd>Git push<CR>", "Push" },
         b = { "<cmd>Git blame<CR>", "Blame" },
         h = { "<cmd>0Gclog<cr>", "File History" },
-        d = { "<cmd>DiffviewOpen<cr>", "Diffview" },
+        d = { "<cmd>Gvdiffsplit<cr>", "Diffview" },
         l = { "<cmd>lua require('utils.term').git_client_toggle()<CR>", "Lazy Git" },
       },
       l = {
