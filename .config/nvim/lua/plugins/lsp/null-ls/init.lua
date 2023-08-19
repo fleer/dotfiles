@@ -21,9 +21,6 @@ end
 
 -- TODO: create own file in ./diagnostics/ for all sources
 local sources = {
-  -- formatting
-  b.formatting.prettier,
-  b.formatting.eslint_d,
   --[[ b.formatting.sqlfluff.with({ extra_args = { "--dialect", "postgres" } }), ]]
   b.formatting.shfmt,
   b.formatting.fixjson,
@@ -34,7 +31,6 @@ local sources = {
 
   -- diagnostics
   b.diagnostics.write_good.with({ filetypes = { "md", "markdown", "markdown.pandoc", "vimwiki" } }),
-  b.diagnostics.eslint_d,
   -- b.diagnostics.markdownlint,
   b.diagnostics.flake8,
   b.diagnostics.tsc,

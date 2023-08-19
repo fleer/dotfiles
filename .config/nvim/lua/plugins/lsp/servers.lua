@@ -14,7 +14,7 @@ local servers = {
   -- },
   -- html
   html = {
-    filetypes = { "html", "javascript", "javascriptreact", "javascript.jsx", "typescript", "typescriptreact", "typescript.tsx" },
+    filetypes = { "html", "javascript", "javascriptreact", "javascript.jsx", "typescriptreact", "typescript.tsx" },
   },
   -- Emmet
   emmet_ls = {
@@ -69,9 +69,7 @@ local servers = {
       },
     },
   },
-  ruff_lsp = {
-    settings = {},
-  },
+  ruff_lsp = {},
   dockerls = {},
   rust_analyzer = {
     settings = {
@@ -98,6 +96,7 @@ local servers = {
       },
     },
   },
+  eslint = {},
   tsserver = {
     disable_formatting = true,
     settings = {

@@ -6,8 +6,12 @@ return {
     -- gc to comment out the target of a motion (for example,
     -- gcap to comment out a paragraph), gc in visual mode to comment out the selection,
     -- and gc in operator pending mode to target a comment.
-    "tpope/vim-commentary",
+    'echasnovski/mini.comment',
+    version = '*',
     event = "CursorMoved",
+    config = function()
+      require('mini.comment').setup()
+    end
   },
   {
     --[[
@@ -106,11 +110,11 @@ return {
     config = true,
     -- stylua: ignore
     keys = {
-      { "]t", function() require("todo-comments").jump_next() end, desc = "Next todo comment" },
-      { "[t", function() require("todo-comments").jump_prev() end, desc = "Previous todo comment" },
+      { "]t",         function() require("todo-comments").jump_next() end, desc = "Next todo comment" },
+      { "[t",         function() require("todo-comments").jump_prev() end, desc = "Previous todo comment" },
       -- { "<leader>xt", "<cmd>TodoTrouble<cr>", desc = "Todo Trouble" },
       -- { "<leader>xtt", "<cmd>TodoTrouble keywords=TODO,FIX,FIXME<cr>", desc = "Todo Trouble" },
-      { "<leader>ft", "<cmd>TodoTelescope<cr>", desc = "Todo Telescope" },
+      { "<leader>ft", "<cmd>TodoTelescope<cr>",                            desc = "Todo Telescope" },
     },
   },
 }

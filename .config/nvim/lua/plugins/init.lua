@@ -33,13 +33,19 @@ return {
   {
     "folke/noice.nvim",
     event = "VeryLazy",
+    dependencies = {
+      "MunifTanjim/nui.nvim",
+      "rcarriga/nvim-notify",
+    },
     opts = {
-      -- lsp = {
-      -- 	override = {
-      -- 		["vim.lsp.util.convert_input_to_markdown_lines"] = true,
-      -- 		["vim.lsp.util.stylize_markdown"] = true,
-      -- 	},
-      -- },
+      lsp = {
+        override = {
+          ["vim.lsp.util.convert_input_to_markdown_lines"] = true,
+
+          ["vim.lsp.util.stylize_markdown"] = true,
+          ["cmp.entry.get_documentation"] = true,
+        },
+      },
       presets = {
         bottom_search = true,
         command_palette = true,
@@ -160,19 +166,4 @@ return {
     cmd = "Octo",
     config = true,
   },
-  -- {
-  --   "pappasam/nvim-repl",
-  --   cmd = "Repl",
-  --   init = function()
-  --     vim.cmd([[
-  -- let g:repl_filetype_commands = { 'python': 'ipython --no-autoindent', 'r': 'radian' }
-  --     ]])
-  --   end,
-  --   keys = {
-  --     { "<leader>rt", "<cmd>ReplToggle<CR>",  desc = "Toggle REPL" },
-  --     { "<leader>rc", "<cmd>ReplRunCell<CR>", desc = "Run Cell" },
-  --     { "<leader>rr", "<Plug>ReplSendLine",   mode = "n",          desc = "Run Cell" },
-  --     { "<leader>rr", "<Plug>ReplSendVisual", mode = "v",          desc = "RunSendVisual" },
-  --   },
-  -- },
 }

@@ -7,7 +7,7 @@ vim.opt.fileformat = "unix"
 -- Highlight current cursor line
 vim.opt.cursorline = true
 -- Yank and paste with the system clipboard
--- vim.opt.clipboard = "unnamedplus"
+vim.opt.clipboard = "unnamedplus"
 -- Hides buffers instead of closing them
 vim.opt.hidden = true
 -- Mouse Support
@@ -60,7 +60,7 @@ vim.opt.wildignore = "*/node_modules/**,*/.git/**,*/dist/**,*/build/**,*.venv/**
 -- ============================================================================ "
 -- ===                                UI                                    === "
 -- ============================================================================ "
-vim.opt.number = true -- Show line numbers
+vim.opt.number = true         -- Show line numbers
 vim.opt.relativenumber = true -- Show relative numbers
 
 -- Enable true color support
@@ -73,4 +73,4 @@ vim.opt.winbl = 10
 vim.g.maplocalleader = ","
 
 -- Don't display ~ at the beginning of empty lines
-vim.opt.fillchars='eob: '
+vim.opt.fillchars = 'eob: '
