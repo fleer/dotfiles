@@ -1,4 +1,3 @@
-
 -- Go to last location when opening a buffer
 local last_loc = vim.api.nvim_create_augroup("last_loc", { clear = true })
 vim.api.nvim_create_autocmd("BufReadPost", {
@@ -38,7 +37,7 @@ local highlight_group = vim.api.nvim_create_augroup("YankHighlight", { clear = t
 vim.api.nvim_create_autocmd("TextYankPost", {
   callback = function()
     vim.highlight.on_yank()
-    vim.cmd([[if v:event.operator ==# 'y' | call system('/mnt/c/Windows/System32/clip.exe',@0) | endif]])
+    -- vim.cmd [[if v:event.operator ==# 'y' | call system('/mnt/c/Windows/System32/clip.exe',@0) | endif]]
   end,
   group = highlight_group,
   pattern = "*",
@@ -48,19 +47,19 @@ vim.api.nvim_create_autocmd("TextYankPost", {
 local numbertoggle = vim.api.nvim_create_augroup("numbertoggle", { clear = true })
 
 vim.api.nvim_create_autocmd({ "BufEnter", "FocusGained", "InsertLeave", "WinEnter" }, {
-	callback = function()
-    vim.cmd([[if &nu && mode() != "i" | set rnu   | endif]])
-	end,
-	group = numbertoggle,
-	pattern = "*",
+  callback = function()
+    vim.cmd [[if &nu && mode() != "i" | set rnu   | endif]]
+  end,
+  group = numbertoggle,
+  pattern = "*",
 })
 
 vim.api.nvim_create_autocmd({ "BufLeave", "FocusLost", "InsertEnter", "WinLeave" }, {
-	callback = function()
-    vim.cmd([[if &nu                  | set nornu | endif]])
-	end,
-	group = numbertoggle,
-	pattern = "*",
+  callback = function()
+    vim.cmd [[if &nu                  | set nornu | endif]]
+  end,
+  group = numbertoggle,
+  pattern = "*",
 })
 
 -- Check if we need to reload the file when it changed
@@ -135,6 +134,4 @@ vim.api.nvim_create_autocmd({ "InsertEnter", "WinLeave" }, {
 
 -- Create nice PDF from Markdown using eisvogel template
 -- https://github.com/Wandmalfarbe/pandoc-latex-template
-vim.api.nvim_command(
-  ":command Md2pdf !pandoc % -o %:r.pdf --from markdown --template eisvogel --listings --pdf-engine=xelatex"
-)
+vim.api.nvim_command ":command Md2pdf !pandoc % -o %:r.pdf --from markdown --template eisvogel --listings --pdf-engine=xelatex"
