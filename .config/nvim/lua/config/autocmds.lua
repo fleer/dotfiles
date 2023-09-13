@@ -37,7 +37,6 @@ local highlight_group = vim.api.nvim_create_augroup("YankHighlight", { clear = t
 vim.api.nvim_create_autocmd("TextYankPost", {
   callback = function()
     vim.highlight.on_yank()
-    -- vim.cmd [[if v:event.operator ==# 'y' | call system('/mnt/c/Windows/System32/clip.exe',@0) | endif]]
   end,
   group = highlight_group,
   pattern = "*",

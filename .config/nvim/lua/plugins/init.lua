@@ -122,28 +122,6 @@ return {
     config = true,
   },
 
-  -- Dead simple plugin to center the currently focused buffer to the middle of the screen.
-  {
-    "shortcuts/no-neck-pain.nvim",
-    version = "*",
-    cmd = { "NoNeckPain" },
-    opts = {
-      width = 100,
-      buffers = {
-        wo = {
-          fillchars = "eob: ",
-        },
-      },
-    },
-  },
-
-  -- zen-mode
-  -- {
-  -- 	"folke/zen-mode.nvim",
-  -- 	cmd = "ZenMode",
-  -- 	config = true,
-  -- },
-
   -- Better Netrw
   -- {
   -- 	"tpope/vim-vinegar",
