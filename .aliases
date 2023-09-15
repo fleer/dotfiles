@@ -28,6 +28,10 @@ alias lazydocker='docker run --rm -it -v /var/run/docker.sock:/var/run/docker.so
 
 alias minio_cli="docker run -it  -p 9002:9002 --entrypoint=/bin/sh minio/mc"
 
+# Run LaTeX Distro from Docker
+# e.g. dlatex pdflatex main.tex
+alias dlatex="docker run --rm -i --user='$(id -u):$(id -g)' --net=none -v '$PWD':/data blang/latex:ubuntu"
+
 
 # WSL
 # Set date and time
@@ -50,7 +54,7 @@ alias openbb="docker run --rm -it -v ~/.openbb_terminal/:/home/python/.openbb_te
 # alias nvim-astro="NVIM_APPNAME=AstroNvim nvim"
 
 function nvims() {
-  items=("default" "kickstart" "LazyVim" "NvChad" "AstroNvim")
+  items=("default" "PdeNvim" "LazyVim" "NvChad" "AstroNvim")
   config=$(printf "%s\n" "${items[@]}" | fzf --prompt=" Neovim Config  " --height=~50% --layout=reverse --border --exit-0)
   if [[ -z $config ]]; then
     echo "Nothing selected"
