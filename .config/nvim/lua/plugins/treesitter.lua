@@ -3,10 +3,10 @@ return {
     "nvim-treesitter/nvim-treesitter",
     dependencies = {
       "nvim-treesitter/nvim-treesitter-textobjects",
-      { "windwp/nvim-ts-autotag", event = "InsertEnter" },
+      { "windwp/nvim-ts-autotag",                      event = "InsertEnter" },
       { "JoosepAlviste/nvim-ts-context-commentstring", event = "BufReadPre" },
-      { "p00f/nvim-ts-rainbow", event = "BufReadPre" },
-      { "RRethy/nvim-treesitter-textsubjects", event = "BufReadPre" },
+      { "p00f/nvim-ts-rainbow",                        event = "BufReadPre" },
+      { "RRethy/nvim-treesitter-textsubjects",         event = "BufReadPre" },
       -- End wise
       {
         "RRethy/nvim-treesitter-endwise",
@@ -71,8 +71,9 @@ return {
 
       require("nvim-treesitter.configs").setup({
         ensure_installed = "all",
-        highlight = { enable = true,
-        -- additional_vim_regex_highlighting = { "markdown" },
+        highlight = {
+          enable = true,
+          -- additional_vim_regex_highlighting = { "markdown" },
         },
         rainbow = {
           enable = true,
@@ -125,20 +126,20 @@ return {
             enable = true,
             set_jumps = true, -- whether to set jumps in the jumplist
             goto_next_start = {
-              ["]m"] = "@function.outer",
-              ["]]"] = "@class.outer",
+              ["[M"] = "@function.outer",
+              ["[{"] = "@class.outer",
             },
             goto_next_end = {
-              ["]M"] = "@function.outer",
-              ["]["] = "@class.outer",
+              ["]m"] = "@function.outer",
+              ["]]"] = "@class.outer",
             },
             goto_previous_start = {
               ["[m"] = "@function.outer",
               ["[["] = "@class.outer",
             },
             goto_previous_end = {
-              ["[M"] = "@function.outer",
-              ["[]"] = "@class.outer",
+              ["]M"] = "@function.outer",
+              ["]}"] = "@class.outer",
             },
           },
           swap = {
@@ -151,13 +152,13 @@ return {
     end,
   },
   {
-     "windwp/nvim-autopairs",
-     event = "InsertEnter",
-     config = function()
-        local npairs = require "nvim-autopairs"
-        npairs.setup {
-          check_ts = true,
-        }
-     end,
+    "windwp/nvim-autopairs",
+    event = "InsertEnter",
+    config = function()
+      local npairs = require "nvim-autopairs"
+      npairs.setup {
+        check_ts = true,
+      }
+    end,
   },
 }
