@@ -26,9 +26,10 @@ return {
         -- Iron doesn't set keymaps by default anymore.
         -- You can set them here or manually add keymaps to the functions in iron.core
         keymaps = {
-          -- send_motion = "<leader>rr",
+          -- send_motion = "<m/c-cr>",
           visual_send = "<leader>rr",
           send_file = "<leader>rf",
+          -- send_line = "<s-cr>",
           send_line = "<leader>rl",
           -- send_mark = "<leader>sm",
           -- mark_motion = "<leader>mc",

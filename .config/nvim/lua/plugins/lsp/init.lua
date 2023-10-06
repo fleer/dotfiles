@@ -4,7 +4,7 @@ return {
     event = "BufReadPre",
     version = false,
     dependencies = {
-      { "folke/neoconf.nvim",      cmd = "Neoconf", config = true },
+      { "folke/neoconf.nvim", cmd = "Neoconf", config = true },
       {
         "folke/neodev.nvim",
         config = true,
@@ -12,7 +12,6 @@ return {
           library = { plugins = { "neotest", "nvim-dap-ui" }, types = true },
         },
       },
-      { "j-hui/fidget.nvim",       config = true,   tag = "legacy" },
       { "smjonas/inc-rename.nvim", config = true },
       "b0o/schemastore.nvim",
       "jose-elias-alvarez/nvim-lsp-ts-utils",
@@ -32,15 +31,15 @@ return {
       {
         "theHamsta/nvim-semantic-tokens",
         config = function()
-          require("nvim-semantic-tokens").setup({
+          require("nvim-semantic-tokens").setup {
             preset = "default",
             -- highlighters is a list of modules following the interface of nvim-semantic-tokens.table-highlighter or
             -- function with the signature: highlight_token(ctx, token, highlight) where
             --        ctx (as defined in :h lsp-handler)
             --        token  (as defined in :h vim.lsp.semantic_tokens.on_full())
             --        highlight (a helper function that you can call (also multiple times) with the determined highlight group(s) as the only parameter)
-            highlighters = { require("nvim-semantic-tokens.table-highlighter") },
-          })
+            highlighters = { require "nvim-semantic-tokens.table-highlighter" },
+          }
         end,
 
         enabled = true,
@@ -55,8 +54,8 @@ return {
     cmd = "Mason",
     keys = { { "<leader>cm", "<cmd>Mason<cr>", desc = "Mason" } },
     config = function(plugin)
-      local icons = require("config.icons")
-      require("mason").setup({
+      local icons = require "config.icons"
+      require("mason").setup {
         providers = {
           "mason.providers.registry-api",
           "mason.providers.client",
@@ -68,7 +67,7 @@ return {
             package_uninstalled = icons.server_uninstalled,
           },
         },
-      })
+      }
       -- local mr = require("mason-registry")
       -- for _, tool in ipairs(plugin.ensure_installed) do
       -- 	local p = mr.get_package(tool)
@@ -81,7 +80,7 @@ return {
   {
     "WhoIsSethDaniel/mason-tool-installer.nvim",
     config = function()
-      require("mason-tool-installer").setup({
+      require("mason-tool-installer").setup {
         ensure_installed = {
           "codelldb",
           "stylua",
@@ -97,11 +96,11 @@ return {
         },
         auto_update = false,
         run_on_start = true,
-      })
+      }
     end,
   },
   {
-    "jose-elias-alvarez/null-ls.nvim",
+    "nvimtools/none-ls.nvim",
     event = "BufReadPre",
     dependencies = { "mason.nvim" },
     -- config = function()

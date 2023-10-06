@@ -140,7 +140,6 @@ local function on_attach(client, bufnr)
   -- See `:help formatexpr` for more information.
   vim.api.nvim_buf_set_option(0, "formatexpr", "v:lua.vim.lsp.formatexpr()")
 
-
   -- Configure for Typescript
   if client.name == "tsserver" then
     require("plugins.lsp.ts-utils").setup(client)
@@ -148,7 +147,7 @@ local function on_attach(client, bufnr)
 
   -- nvim-navic for window bar
   if client.server_capabilities.documentSymbolProvider then
-    local navic = require("nvim-navic")
+    local navic = require "nvim-navic"
     navic.attach(client, bufnr)
   end
 
@@ -164,7 +163,7 @@ local function on_attach(client, bufnr)
 
   if client.name ~= "null-ls" then
     -- inlay-hints
-    local ih = require("inlay-hints")
+    local ih = require "inlay-hints"
     ih.on_attach(client, bufnr)
     -- semantic highlighting
     if caps.semanticTokensProvider and caps.semanticTokensProvider.full then
@@ -195,10 +194,11 @@ end
 local function lsp_capabilities()
   local capabilities = vim.lsp.protocol.make_client_capabilities()
   capabilities.textDocument.completion.completionItem.snippetSupport = true
-  capabilities.textDocument.foldingRange = {
-    dynamicRegistration = false,
-    lineFoldingOnly = true,
-  }
+  -- Needed for UFO
+  -- capabilities.textDocument.foldingRange = {
+  --   dynamicRegistration = false,
+  --   lineFoldingOnly = true,
+  -- }
   return require("cmp_nvim_lsp").default_capabilities(capabilities)
 end
 
@@ -225,7 +225,7 @@ function M.setup()
 
   -- require("mason-lspconfig").setup({ ensure_installed = vim.tbl_keys(servers) })
   require("mason-lspconfig").setup()
-  require("mason-lspconfig").setup_handlers({
+  require("mason-lspconfig").setup_handlers {
     function(server)
       local opts = servers[server] or {}
       opts.capabilities = lsp_capabilities()
@@ -237,10 +237,10 @@ function M.setup()
     --   require("lspconfig")[server].setup(opts)
     -- end,
     ["rust_analyzer"] = function(server)
-      local rt = require("rust-tools")
+      local rt = require "rust-tools"
       local opts = servers[server] or {}
       opts.capabilities = lsp_capabilities()
-      rt.setup({ server = opts })
+      rt.setup { server = opts }
     end,
     -- ["tsserver"] = function()
     -- 	local opts = vim.tbl_deep_extend("force", options, servers["tsserver"] or {})
@@ -250,7 +250,7 @@ function M.setup()
     -- 		server = opts,
     -- 	})
     -- end,
-  })
+  }
 end
 
 return M

@@ -1,9 +1,9 @@
 return {
-  {
-    "lukas-reineke/indent-blankline.nvim",
-    event = "BufReadPre",
-    config = true,
-  },
+  -- {
+  --   "lukas-reineke/indent-blankline.nvim",
+  --   event = "BufReadPre",
+  --   config = true,
+  -- },
   -- active indent guide and indent text objects
   {
     "echasnovski/mini.indentscope",
@@ -114,12 +114,6 @@ return {
       end,
       -- background_colour = "#000000",
     },
-  },
-  --- transparency
-  {
-    "xiyaowong/transparent.nvim",
-    cmd = "TransparentEnable",
-    config = true,
   },
 
   -- Better Netrw
