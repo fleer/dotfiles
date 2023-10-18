@@ -5,4 +5,3 @@ source ~/.zsh/zsh-autosuggestions/zsh-autosuggestions.zsh
 # Bind ctr + space to accespt autosuggestion
 # bindkey '^ ' autosuggest-accept
 
-eval "$(starship init zsh)"
