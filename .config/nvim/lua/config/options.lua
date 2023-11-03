@@ -45,9 +45,15 @@ vim.opt.autoread = true
 vim.opt.swapfile = false
 
 -- Treesitter based folding
-vim.opt.foldlevel = 20
-vim.opt.foldmethod = "expr"
-vim.opt.foldexpr = "nvim_treesitter#foldexpr()"
+-- vim.opt.foldlevel = 20
+-- vim.opt.foldmethod = "expr"
+-- vim.opt.foldexpr = "nvim_treesitter#foldexpr()"
+
+-- Use nvim-ufo
+vim.o.foldcolumn = '1' -- '0' is not bad
+vim.o.foldlevel = 99   -- Using ufo provider need a large value, feel free to decrease the value
+vim.o.foldlevelstart = -1
+vim.o.foldenable = true
 
 -- ============================================================================ "
 -- ===                               Development                            === "
@@ -59,7 +65,7 @@ vim.opt.wildignore = "*/node_modules/**,*/.git/**,*/dist/**,*/build/**,*.venv/**
 -- ============================================================================ "
 -- ===                                UI                                    === "
 -- ============================================================================ "
-vim.opt.number = true -- Show line numbers
+vim.opt.number = true         -- Show line numbers
 vim.opt.relativenumber = true -- Show relative numbers
 
 -- Enable true color support

@@ -20,6 +20,7 @@ return {
     },
   },
   config = function(_, _)
+    local icons = require "config.icons"
     local telescope = require "telescope"
     local actions = require "telescope.actions"
     local actions_layout = require "telescope.actions.layout"
@@ -48,8 +49,8 @@ return {
           "--column",
           "--smart-case",
         },
-        prompt_prefix = "🔎",
-        selection_caret = "  ",
+        prompt_prefix = icons.ui.Beer .. " ",
+        selection_caret = " ",
         entry_prefix = "  ",
         initial_mode = "insert",
         selection_strategy = "reset",
