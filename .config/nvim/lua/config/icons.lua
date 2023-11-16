@@ -27,7 +27,8 @@ return {
     ChevronRight = "›",
     Table = " ",
     Calendar = "📅",
-    Beer = "󱄖"
+    Beer = "󱄖",
+    ArrowExpand = "󰡏"
   },
   diagnostics = {
     Error = "󰗞",
@@ -53,7 +54,7 @@ return {
     Enum = "",
     Keyword = "",
     Snippet = "",
-    Color = "",
+    Color = "",
     File = "",
     Reference = "",
     Folder = "",
@@ -73,7 +74,7 @@ return {
     Add = " ",
     Diff = " ",
     Ignore = "⛶",
-    Mod = "♻",
+    Mod = "",
     Remove = " ",
     Rename = " ",
     Repo = " ",

@@ -120,9 +120,10 @@ style_user = "bold dimmed blue"
 show_always = false
 
 [nodejs]
-format = "via [$symbol$version]($style) "
+format = "[$symbol$version]($style) "
 symbol = " 󰎙 "
 style = "bold green"
+
 [conda]
 format = '[$symbol$environment](dimmed green) '
 

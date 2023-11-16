@@ -22,16 +22,21 @@ return {
   config = function(_, _)
     local icons = require "config.icons"
     local telescope = require "telescope"
+    local trouble = require("trouble.providers.telescope")
     local actions = require "telescope.actions"
     local actions_layout = require "telescope.actions.layout"
     local mappings = {
       i = {
+        ["<c-t>"] = trouble.open_with_trouble,
         ["<C-n>"] = actions.move_selection_next,
         ["<C-p>"] = actions.move_selection_previous,
         ["<C-j>"] = actions.cycle_history_next,
         ["<C-k>"] = actions.cycle_history_prev,
         ["?"] = actions_layout.toggle_preview,
       },
+      n = {
+        ["<c-t>"] = trouble.open_with_trouble
+      }
     }
     local opts = {
       defaults = {

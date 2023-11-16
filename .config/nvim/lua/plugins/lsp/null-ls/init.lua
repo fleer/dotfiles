@@ -24,19 +24,17 @@ local sources = {
   --[[ b.formatting.sqlfluff.with({ extra_args = { "--dialect", "postgres" } }), ]]
   b.formatting.shfmt,
   b.formatting.fixjson,
-  b.formatting.black.with { extra_args = { "--fast" } },
-  b.formatting.isort,
+  b.formatting.ruff_format,
+  b.formatting.taplo, -- Formatting .toml files
   -- b.formatting.ngnix_beautifier,
   with_root_file(b.formatting.stylua, "stylua.toml"),
 
   -- diagnostics
   b.diagnostics.write_good.with({ filetypes = { "md", "markdown", "markdown.pandoc", "vimwiki" } }),
   -- b.diagnostics.markdownlint,
-  b.diagnostics.flake8,
+  -- b.diagnostics.ruff, -- Handled by ruff-lsp
+  -- TODO: Test if can be replaced
   b.diagnostics.tsc,
-  b.diagnostics.mypy,
-  --[[ b.diagnostics.sqlfluff.with({ extra_args = { "--dialect", "postgres" } }), ]]
-
   -- with_root_file(b.diagnostics.selene, "selene.toml"),
   -- with_diagnostics_code(b.diagnostics.shellcheck),
   b.diagnostics.shellcheck.with({ filetypes = { "sh", "zsh" } }),
