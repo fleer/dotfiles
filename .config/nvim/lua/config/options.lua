@@ -62,6 +62,9 @@ vim.o.foldenable = true
 -- Ignore folders and files when searching via vimgrep
 vim.opt.wildignore = "*/node_modules/**,*/.git/**,*/dist/**,*/build/**,*.venv/**"
 
+-- JoosepAlviste/nvim-ts-context-commentstring
+vim.g.skip_ts_context_commentstring_module = true
+
 -- ============================================================================ "
 -- ===                                UI                                    === "
 -- ============================================================================ "
