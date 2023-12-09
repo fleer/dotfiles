@@ -35,7 +35,7 @@ return {
   {
     "kevinhwang91/nvim-ufo",
     opt = true,
-    event = { "BufReadPre" },
+    event = { "BufReadPost" },
     dependencies = "kevinhwang91/promise-async",
     keys = {
       { "zc" },

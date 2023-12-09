@@ -1,7 +1,7 @@
 return {
   "rest-nvim/rest.nvim",
   dependencies = { "nvim-lua/plenary.nvim" },
-  event = "BufReadPre",
+  event = "VeryLazy",
   config = function()
     require("rest-nvim").setup({
       -- Open request results in a horizontal split
@@ -27,7 +27,7 @@ return {
         formatters = {
           json = "jq",
           html = function(body)
-            return vim.fn.system({"tidy", "-i", "-q", "-"}, body)
+            return vim.fn.system({ "tidy", "-i", "-q", "-" }, body)
           end
         },
       },
