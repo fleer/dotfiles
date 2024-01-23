@@ -6,7 +6,7 @@ return {
     -- event = "VeryLazy",
     -- version = "v3.0",
     config = function()
-      require("iron.core").setup({
+      require("iron.core").setup {
         config = {
           -- Whether a repl should be discarded or not
           scratch_repl = true,
@@ -16,10 +16,13 @@ return {
               command = { "zsh" },
             },
             python = require("iron.fts.python").ipython,
+            typescript = {
+              command = { "ts-node" },
+            },
           },
           -- How the repl window will be displayed
           -- See below for more information
-          repl_open_cmd = require("iron.view").split.vertical("40%"),
+          repl_open_cmd = require("iron.view").split.vertical "40%",
           -- repl_open_cmd = require('iron.view').bottom(40),
           -- repl_open_cmd = require("iron.view").split.vertical.botleft("40%"),
         },
@@ -46,7 +49,7 @@ return {
           italic = true,
         },
         ignore_blank_lines = true, -- ignore blank lines when sending visual select lines
-      })
+      }
     end,
   },
 }

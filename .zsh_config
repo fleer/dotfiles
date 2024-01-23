@@ -1,3 +1,17 @@
+# Enable colors and change prompt:
+autoload -U colors && colors
+eval "$(starship init zsh)"
+# History :
+HISTSIZE=10000
+SAVEHIST=10000
+HISTFILE=~/.zsh_history
+# Basic auto/tab complete:
+autoload -U compinit
+zstyle ':completion:*' menu select
+zmodload zsh/complist
+compinit
+_comp_options+=(globdots)  # Include hidden files.
+
 source ~/.zsh/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
 
 source ~/.zsh/zsh-autosuggestions/zsh-autosuggestions.zsh
