@@ -34,7 +34,11 @@ local sources = {
   -- b.diagnostics.markdownlint,
   -- b.diagnostics.ruff, -- Handled by ruff-lsp
   -- TODO: Test if can be replaced
-  b.diagnostics.tsc,
+  b.diagnostics.eslint_d.with({
+    condition = function(utils)
+      return utils.root_has_file(".eslintrc.js")
+    end,
+  }),
   -- with_root_file(b.diagnostics.selene, "selene.toml"),
   -- with_diagnostics_code(b.diagnostics.shellcheck),
   b.diagnostics.shellcheck.with({ filetypes = { "sh", "zsh" } }),

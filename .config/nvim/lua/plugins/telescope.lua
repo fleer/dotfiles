@@ -8,26 +8,28 @@ return {
   },
   cmd = "Telescope",
   keys = {
-    { "<leader>ff", "<cmd>Telescope find_files<cr>",  desc = "Find Files" },
+    { "<leader>ff", "<cmd>Telescope find_files<cr>", desc = "Find Files" },
     { "<leader>fm", "<cmd>Telescope media_files<cr>", desc = "Find Media Files" },
-    { "<leader>fr", "<cmd>Telescope oldfiles<cr>",    desc = "Recent" },
-    { "<leader>fb", "<cmd>Telescope buffers<cr>",     desc = "Buffers" },
-    { "<leader>fg", "<cmd>Telescope live_grep<cr>",   desc = "Grep" },
+    { "<leader>fr", "<cmd>Telescope oldfiles<cr>", desc = "Recent" },
+    { "<leader>fb", "<cmd>Telescope buffers<cr>", desc = "Buffers" },
+    { "<leader>fg", "<cmd>Telescope live_grep<cr>", desc = "Grep" },
     {
       "<leader>zc",
-      function() require("telescope.builtin").colorscheme({ enable_preview = true }) end,
+      function()
+        require("telescope.builtin").colorscheme { enable_preview = true }
+      end,
       desc = "Colorscheme",
     },
   },
   config = function(_, _)
     local icons = require "config.icons"
     local telescope = require "telescope"
-    local trouble = require("trouble.providers.telescope")
+    local trouble = require "trouble.providers.telescope"
     local actions = require "telescope.actions"
     local actions_layout = require "telescope.actions.layout"
     local mappings = {
       i = {
-        ["<c-t>"] = trouble.open_with_trouble,
+        ["<c-d>"] = trouble.open_with_trouble,
         ["<C-n>"] = actions.move_selection_next,
         ["<C-p>"] = actions.move_selection_previous,
         ["<C-j>"] = actions.cycle_history_next,
@@ -35,8 +37,8 @@ return {
         ["?"] = actions_layout.toggle_preview,
       },
       n = {
-        ["<c-t>"] = trouble.open_with_trouble
-      }
+        ["<c-t>"] = trouble.open_with_trouble,
+      },
     }
     local opts = {
       defaults = {
@@ -107,8 +109,8 @@ return {
           -- defaults to {"png", "jpg", "mp4", "webm", "pdf"}
           filetypes = { "png", "webp", "jpg", "jpeg" },
           -- find command (defaults to `fd`)
-          find_cmd = "rg"
-        }
+          find_cmd = "rg",
+        },
       },
     }
     telescope.setup(opts)

@@ -40,19 +40,6 @@ fi
 # Windows Terminal truecolor support
 export COLORTERM=truecolor
 
-# Enable colors and change prompt:
-autoload -U colors && colors
-eval "$(starship init zsh)"
-# History :
-HISTSIZE=10000
-SAVEHIST=10000
-HISTFILE=~/.zsh_history
-# Basic auto/tab complete:
-autoload -U compinit
-zstyle ':completion:*' menu select
-zmodload zsh/complist
-compinit
-_comp_options+=(globdots)  # Include hidden files.
 # Set global locale
 export LC_ALL=en_US.UTF-8
 
@@ -128,5 +115,6 @@ nvm use stable > /dev/null 2>&1
 if command -v ng &> /dev/null; then
   source <(ng completion script)
 fi
+
 
 source ~/.zsh_config

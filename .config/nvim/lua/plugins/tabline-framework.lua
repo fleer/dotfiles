@@ -19,7 +19,7 @@ return {
             f.set_fg(icon_color)
           end
 
-          f.add(' ' .. info.index .. ' ')
+          -- f.add(' ' .. info.index .. ' ')
 
           if info.filename then
             f.add(info.modified and '+')

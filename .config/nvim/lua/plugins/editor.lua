@@ -65,10 +65,6 @@ return {
         changedelete = { text = "▎" },
         untracked = { text = "▎" },
       },
-      keymaps = {
-        -- Default keymap options
-        noremap = true,
-      },
     },
   },
   {

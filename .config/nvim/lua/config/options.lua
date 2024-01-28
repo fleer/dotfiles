@@ -82,3 +82,6 @@ vim.g.maplocalleader = ","
 
 -- Don't display ~ at the beginning of empty lines
 vim.opt.fillchars = "eob: "
+
+package.path = package.path .. ";" .. vim.fn.expand("$HOME") .. "/.luarocks/share/lua/5.1/?/init.lua;"
+package.path = package.path .. ";" .. vim.fn.expand("$HOME") .. "/.luarocks/share/lua/5.1/?.lua;"

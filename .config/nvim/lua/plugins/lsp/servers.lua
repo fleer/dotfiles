@@ -233,25 +233,6 @@ function M.setup()
       opts.capabilities = lsp_capabilities()
       require("lspconfig")[server].setup(opts)
     end,
-    -- ["lua_ls"] = function(server)
-    -- 	local opts = vim.tbl_deep_extend("force", options, servers[server] or {})
-    -- 	require("neodev").setup({})
-    --   require("lspconfig")[server].setup(opts)
-    -- end,
-    ["rust_analyzer"] = function(server)
-      local rt = require "rust-tools"
-      local opts = servers[server] or {}
-      opts.capabilities = lsp_capabilities()
-      rt.setup { server = opts }
-    end,
-    -- ["tsserver"] = function()
-    -- 	local opts = vim.tbl_deep_extend("force", options, servers["tsserver"] or {})
-    -- 	require("typescript").setup({
-    -- 		disable_commands = false,
-    -- 		debug = false,
-    -- 		server = opts,
-    -- 	})
-    -- end,
   }
 end
 

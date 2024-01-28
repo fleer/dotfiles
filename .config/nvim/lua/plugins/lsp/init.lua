@@ -16,7 +16,6 @@ return {
       "b0o/schemastore.nvim",
       "jose-elias-alvarez/nvim-lsp-ts-utils",
       "jose-elias-alvarez/typescript.nvim",
-      "simrat39/rust-tools.nvim",
       "rust-lang/rust.vim",
       "williamboman/mason.nvim",
       "williamboman/mason-lspconfig.nvim",
