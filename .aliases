@@ -30,8 +30,9 @@ alias minio_cli="docker run -it  -p 9002:9002 --entrypoint=/bin/sh minio/mc"
 
 # Run LaTeX Distro from Docker
 # e.g. dlatex pdflatex main.tex
-alias xelatex="docker run --rm -i --user='$(id -u):$(id -g)' --net=none -v '$PWD':/data blang/latex:ubuntu xelatex"
-alias pdflatex="docker run --rm -i --user='$(id -u):$(id -g)' --net=none -v '$PWD':/data blang/latex:ubuntu pdflatex"
+alias xelatex="docker run --rm -i --user='$(id -u):$(id -g)' --net=none -v '$(PWD):/data' blang/latex:ubuntu xelatex"
+alias biber="docker run --rm -i --user='$(id -u):$(id -g)' --net=none -v '$(PWD)':/data blang/latex:ubuntu biber"
+alias pdflatex="docker run --rm -i --user='$(id -u):$(id -g)' --net=none -v '$(PWD)':/data blang/latex:ubuntu pdflatex"
 
 
 # WSL
