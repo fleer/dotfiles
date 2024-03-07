@@ -58,6 +58,7 @@ set incsearch
 nnoremap <c-/> :action FindInPath<CR>
 nnoremap <laeder>fa :action GotoAction<CR>
 nnoremap <leader>ff :action GotoFile<CR>
+nnoremap <leader>ff :action GotoSymbol<CR>
 "nnoremap <leader>u :action FindUsages<CR>
 nnoremap <leader>s :action GotoRelated<CR>
 nnoremap <leader>h :action CallHierarchy<CR>
