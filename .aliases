@@ -13,7 +13,7 @@ alias k="exa -g -l -h --icons"
 # Kubernetes
 ## k9s
 
-alias k9s="docker run --rm -it -v ~/.kube/config:/root/.kube/config derailed/k9s"
+alias k9s="docker run --rm -it -v ~/.kube/config:/root/.kube/config -v ~/.config/k9s:/root/.config/k9s derailed/k9s"
 
 ## kubectl
 
