@@ -12,7 +12,7 @@ alias k="exa -g -l -h --icons"
 
 # Development
 # start dev postgres database
-alias dev-postgres="docker run --rm --attach STDOUT --name dev-postgres -e POSTGRES_PASSWORD=postgres -e POSTGRES_PASSWORD=postgres -e POSTGRES_DB=postgres postgres"
+alias dev-postgres="docker run --rm --attach STDOUT --name dev-postgres -e POSTGRES_PASSWORD=postgres -e POSTGRES_PASSWORD=postgres -e POSTGRES_DB=postgres -p 5432:5432 postgres"
 
 # Kubernetes
 ## k9s
