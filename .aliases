@@ -51,6 +51,8 @@ alias config='/usr/bin/git --git-dir=$HOME/.cfg/ --work-tree=$HOME'
 # OpenBB
 alias openbb="docker run --rm -it -v ~/.openbb_terminal/:/home/python/.openbb_terminal -v ~/OpenBBUserData:/home/python/OpenBBUserData ghcr.io/openbb-finance/openbbterminal/openbb:2.0.0"
 
+# Ruff
+alias ruff="docker run -v .:/io --rm ghcr.io/astral-sh/ruff:latest"
 
 # Nvim Switcher
 
