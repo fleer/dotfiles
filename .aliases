@@ -8,7 +8,7 @@ alias wetter="curl wttr.in/Lemgo"
 
 # Prettify ls
 # alias ls="ls -FHG"
-alias k="exa -g -l -h --icons"
+alias k="eza -g -l -h --icons"
 
 # Development
 # start dev postgres database
