@@ -43,6 +43,9 @@ alias pdflatex="docker run --rm -i --user='$(id -u):$(id -g)' --net=none -v '$(p
 # WSL
 # Set date and time
 # alias sdate="sudo date -s '$(wget -qSO- --max-redirect=0 google.com 2>&1 | grep Date: | cut -d' ' -f5-8)Z'"
+#
+# Bat + Git
+alias bdiff="git diff --name-only --relative --diff-filter=d | xargs batcat --diff"
 
 # For git config
 alias config='/usr/bin/git --git-dir=$HOME/.cfg/ --work-tree=$HOME'
