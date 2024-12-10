@@ -27,7 +27,7 @@ else
 fi
 
 # If you come from bash you might have to change your $PATH.
-export PATH=$HOME/bin:$HOME/.local/bin:$HOME/go/bin:$HOME/carco/bin:/usr/local/bin:$PATH
+export PATH=$HOME/bin:$HOME/.local/bin:/usr/local/go/bin:$HOME/carco/bin:/usr/local/bin:$PATH
 
 # Preferred editor for local and remote sessions
 if [[ -n $SSH_CONNECTION ]]; then
@@ -83,6 +83,10 @@ export PATH="$GOPATH/bin:$GOROOT/bin:$PATH"
 export LESSOPEN="| /usr/share/source-highlight/src-hilite-lesspipe.sh %s"
 export LESS=' -R'
 
+###############################################
+##                  Bat                     ##
+###############################################
+export BAT_THEME="OneHalfDark"
 
 ###############################################
 ##                   FZF                     ##
@@ -116,5 +120,21 @@ if command -v ng &> /dev/null; then
   source <(ng completion script)
 fi
 
+###############################################
+##                   Ruby                    ##
+###############################################
+
+# Install Ruby Gems to ~/gems
+export GEM_HOME="$HOME/gems"
+export PATH="$HOME/gems/bin:$PATH"
 
 source ~/.zsh_config
+
+
+
+
+. "$HOME/.cargo/env"
+
+fpath+=~/.zfunc; autoload -Uz compinit; compinit
+
+zstyle ':completion:*' menu select
