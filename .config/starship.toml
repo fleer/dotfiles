@@ -24,7 +24,7 @@ style = "bold red"
 error_symbol = "[](bold red) "
 
 [cmd_duration]
-min_time = 10_000  # Show command duration over 10,000 milliseconds (=10 sec)
+min_time = 10_000                    # Show command duration over 10,000 milliseconds (=10 sec)
 format = " took [$duration]($style)"
 disabled = true
 
@@ -59,14 +59,15 @@ style = "bright-white"
 format = "$all_status$ahead_behind"
 
 [kubernetes]
-format = 'on [$symbol ($user on )($cluster )\($namespace\)](dimmed green) '
+format = 'on [$symbol ($user on )($cluster in )$context \($namespace\)](dimmed green) '
 symbol = '⎈ '
-disabled = false
-detect_folders = ["pm-test-apps", "pm-apps"]
-detect_files = ["-k8s.yaml", "-k8s.yml"]
-[kubernetes.user_aliases]
-'k8s-dt-test-1-cluster-pm-user' = 'pm-user'
-'k8s-dt-prod-1-cluster-pm-user' = 'pm-user'
+# disabled = false
+# detect_folders = ["pm-test-apps", "pm-apps"]
+# detect_files = ["-k8s.yaml", "-k8s.yml"]
+contexts = [
+  { context_pattern = '^-dt-test-$', context_alias = "test", symbol = "🚦", style = "orange" },
+  { context_pattern = '^-dt-prod-$', context_alias = "prod", symbol = "😱", style = "green" },
+]
 
 [hostname]
 ssh_only = false
