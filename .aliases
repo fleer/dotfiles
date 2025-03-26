@@ -12,7 +12,7 @@ alias k="eza -g -l -h --icons"
 
 # Development
 # start dev postgres database
-alias dev-postgres="docker run --rm --attach STDOUT --name dev-postgres -e POSTGRES_PASSWORD=postgres -e POSTGRES_PASSWORD=postgres -e POSTGRES_DB=postgres -p 5432:5432 postgres"
+alias dev-postgres="docker run --rm --net bridge --attach STDOUT --name dev-postgres -e POSTGRES_PASSWORD=postgres -e POSTGRES_PASSWORD=postgres -e POSTGRES_DB=postgres -p 5432:5432 postgres"
 
 # Kubernetes
 ## k9s
@@ -40,6 +40,8 @@ alias xelatex="docker run --rm -i --user='$(id -u):$(id -g)' --net=none -v '$(pw
 alias biber="docker run --rm -i --user='$(id -u):$(id -g)' --net=none -v '$(pwd)':/data blang/latex:ubuntu biber"
 alias pdflatex="docker run --rm -i --user='$(id -u):$(id -g)' --net=none -v '$(pwd)':/data blang/latex:ubuntu pdflatex"
 
+# A tool similar to cloc, sloccount and tokei. For counting the lines of code, blank lines, comment lines, and physical lines of source code in many programming languages.
+alias scc="docker run --rm -it -v '$PWD:/pwd'  ghcr.io/boyter/scc:master scc /pwd"
 # WSL
 # Set date and time
 # alias sdate="sudo date -s '$(wget -qSO- --max-redirect=0 google.com 2>&1 | grep Date: | cut -d' ' -f5-8)Z'"
