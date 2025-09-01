@@ -57,7 +57,7 @@ alias config='/usr/bin/git --git-dir=$HOME/.cfg/ --work-tree=$HOME'
 alias openbb="docker run --rm -it -v ~/.openbb_terminal/:/home/python/.openbb_terminal -v ~/OpenBBUserData:/home/python/OpenBBUserData ghcr.io/openbb-finance/openbbterminal/openbb:2.0.0"
 
 # Ruff
-alias ruff="docker run -v .:/io --rm ghcr.io/astral-sh/ruff:latest"
+# alias ruff="docker run -v .:/io --rm ghcr.io/astral-sh/ruff:latest"
 
 # Nvim Switcher
 
@@ -80,5 +80,7 @@ function nvims() {
 
 bindkey -s ^a "nvims\n"
 
+# tmux-sessionizer
+bindkey -s ^f "sh ~/.scripts/tmux-sessionizer.sh\n"
 
 [ -f ~/.user_aliases ] && source ~/.user_aliases
