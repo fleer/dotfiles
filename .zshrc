@@ -86,7 +86,7 @@ export BAT_THEME="OneHalfDark"
 ###############################################
 
 # FZF keybindings
-source /usr/share/doc/fzf/examples/key-bindings.zsh
+source <(fzf --zsh)
 
 # Use bat for preview
 export FZF_CTRL_T_OPTS="
