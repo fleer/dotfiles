@@ -144,3 +144,7 @@ path=('/home/fleer1b4/.juliaup/bin' $path)
 export PATH
 
 # <<< juliaup initialize <<<
+###############################################
+##                   zoxide                    ##
+###############################################
+eval "$(zoxide init zsh)"
