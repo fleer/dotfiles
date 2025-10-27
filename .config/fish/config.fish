@@ -18,5 +18,39 @@ end
 set -x NVM_DIR ~/.nvm
 nvm use default --silent
 
-## nvim
+## Aliases
+# nvim
 alias nvim="bob run nightly"
+
+## Useful aliases
+# Replace ls with eza
+alias k='eza -al --color=always --group-directories-first --icons' # preferred listing
+alias ls='eza -al --color=always --group-directories-first --icons' # preferred listing
+alias la='eza -a --color=always --group-directories-first --icons'  # all files and dirs
+alias ll='eza -l --color=always --group-directories-first --icons'  # long format
+alias lt='eza -aT --color=always --group-directories-first --icons' # tree listing
+alias l.="eza -a | grep -e '^\.'"                                     # show only dotfiles
+alias ..='cd ..'
+alias ...='cd ../..'
+alias ....='cd ../../..'
+alias .....='cd ../../../..'
+alias ......='cd ../../../../..'
+alias update='sudo pacman -Syu'
+
+# Get fastest mirrors
+alias mirror="sudo cachyos-rate-mirrors"
+
+# Cleanup orphaned packages
+alias cleanup='sudo pacman -Rns (pacman -Qtdq)'
+
+alias hw='hwinfo --short'                                   # Hardware Info
+
+# Development
+# start dev postgres database
+alias dev-postgres="podman run --rm --net bridge --attach STDOUT --name dev-postgres -e POSTGRES_PASSWORD=postgres -e POSTGRES_PASSWORD=postgres -e POSTGRES_DB=postgres -p 5432:5432 postgres"
+
+
+
+
+## start starship
+starship init fish | source
