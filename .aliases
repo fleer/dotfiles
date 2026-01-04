@@ -70,7 +70,7 @@ alias openbb="docker run --rm -it -v ~/.openbb_terminal/:/home/python/.openbb_te
 # alias nvim-astro="NVIM_APPNAME=AstroNvim nvim"
 
 function nvims() {
-  items=("default" "PdeNvim" "LazyVim" "NvChad" "AstroNvim")
+  items=("default" "PackNvim" "LazyVim" "NvChad" "AstroNvim")
   config=$(printf "%s\n" "${items[@]}" | fzf --prompt=" Neovim Config  " --height=~50% --layout=reverse --border --exit-0)
   if [[ -z $config ]]; then
     echo "Nothing selected"
