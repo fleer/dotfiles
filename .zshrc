@@ -105,9 +105,6 @@ export PATH="$HOME/gems/bin:$PATH"
 
 source ~/.zsh_config
 
-
-
-
 . "$HOME/.cargo/env"
 
 fpath+=~/.zfunc; autoload -Uz compinit; compinit
@@ -125,4 +122,4 @@ export PATH
 ###############################################
 ##                   zoxide                    ##
 ###############################################
-eval "$(zoxide init zsh)"
+eval "$(zoxide init --cmd cd zsh)"
