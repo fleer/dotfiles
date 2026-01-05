@@ -61,7 +61,7 @@
       "src": "https://github.com/nvim-neotest/neotest-python"
     },
     "nvim-lint": {
-      "rev": "1f19dacd945a7b1a57f29f32b2d7168384df3d36",
+      "rev": "1e6b2ac034d1a7588d11b0b8e862a7ad89368376",
       "src": "https://github.com/mfussenegger/nvim-lint"
     },
     "nvim-lspconfig": {
@@ -79,10 +79,6 @@
     "nvim-treesitter": {
       "rev": "99dfc5acefd7728cec4ad0d0a6a9720f2c2896ff",
       "src": "https://github.com/nvim-treesitter/nvim-treesitter"
-    },
-    "nvim-treesitter-refactor": {
-      "rev": "9cc0d22becf72e18808208cd0ce85032a2b19c6f",
-      "src": "https://github.com/nvim-treesitter/nvim-treesitter-refactor"
     },
     "nvim-treesitter-textobjects": {
       "rev": "28a3494c075ef0f353314f627546537e43c09592",
@@ -114,7 +110,7 @@
       "src": "https://github.com/rust-lang/rust.vim"
     },
     "schemastore.nvim": {
-      "rev": "fb5f164a28f8fd5a052da512436d4173e06cf71e",
+      "rev": "b0ed552048541cf1452c7ca08b1d372768f059b9",
       "src": "https://github.com/b0o/schemastore.nvim"
     },
     "tabline-framework.nvim": {
@@ -136,10 +132,6 @@
     "toggleterm.nvim": {
       "rev": "9a88eae817ef395952e08650b3283726786fb5fb",
       "src": "https://github.com/akinsho/toggleterm.nvim"
-    },
-    "trouble.nvim": {
-      "rev": "bd67efe408d4816e25e8491cc5ad4088e708a69a",
-      "src": "https://github.com/folke/trouble.nvim"
     },
     "vim-dadbod": {
       "rev": "e95afed23712f969f83b4857a24cf9d59114c2e6",

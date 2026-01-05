@@ -27,7 +27,7 @@ wk.add({
   {
     "<leader>gc",
     function()
-      require("utils.term").git_commit_toggle()
+      require("plugins.utils.term").git_commit_toggle()
     end,
     desc = "Conventional Commits",
   },
