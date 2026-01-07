@@ -1,5 +1,5 @@
 vim.pack.add(
-  { "https://github.com/rafcamlet/tabline-framework.nvim", "https://github.com/rafcamlet/nvim-tree/nvim-web-devicons" },
+  { "https://github.com/rafcamlet/tabline-framework.nvim", "https://github.com/nvim-tree/nvim-web-devicons" },
   { confirm = false }
 )
 
