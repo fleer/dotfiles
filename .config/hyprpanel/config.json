@@ -423,5 +423,8 @@
     "librewolf": "󰈹"
   },
   "bar.workspaces.show_icons": false,
-  "bar.workspaces.show_numbered": false
+  "bar.workspaces.show_numbered": false,
+  "menus.clock.time.hideSeconds": false,
+  "bar.customModules.worldclock.showIcon": true,
+  "menus.dashboard.shortcuts.left.shortcut4.command": "bash -c \"$HOME/.config/scripts/user/menu.sh\""
 }
