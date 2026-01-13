@@ -54,3 +54,6 @@ alias dev-postgres="podman run --rm --net bridge --attach STDOUT --name dev-post
 
 ## start starship
 starship init fish | source
+
+## enable zoxide
+zoxide init fish --cmd cd | source
