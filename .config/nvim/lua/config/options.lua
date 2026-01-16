@@ -70,6 +70,13 @@ vim.filetype.add({
   },
 })
 
+-- Add docker compose filetype
+vim.filetype.add({
+  pattern = {
+    [".*-compose.yml"] = "yaml.docker-compose",
+    [".*-compose.yaml"] = "yaml.docker-compose",
+  },
+})
 -- ============================================================================ "
 -- ===                               Completion                             === "
 -- ============================================================================ "

@@ -3,13 +3,14 @@ vim.pack.add({ "https://github.com/stevearc/conform.nvim" }, { confirm = false }
 require("conform").setup({
   formatters_by_ft = {
     lua = { "stylua" },
-    -- json = { "jq" },
+    json = { "jq" },
     -- go = { "gofmt" },
-    -- bash = { "shfmt" },
+    bash = { "shfmt" },
     -- typescript = { "eslint_d", "prettier" },
     -- typescriptreact = { "eslint_d", "prettier" },
     -- vue = { "eslint_d", "prettier" },
-    -- yaml = { "yq" },
+    sql = { "sqlfluff" },
+    yaml = { "yq" },
     -- python = { "black" },
     -- javascript = { "prettierd", "prettier", stop_after_first = true },
   },
