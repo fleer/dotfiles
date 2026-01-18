@@ -15,7 +15,7 @@ vim.api.nvim_create_autocmd("BufReadPost", {
 -- Auto Indent the Current Empty Line
 -- See https://alpha2phi.medium.com/modern-neovim-configuration-hacks-93b13283969f
 vim.keymap.set("n", "i", function()
-  if #vim.fn.getline "." == 0 then
+  if #vim.fn.getline(".") == 0 then
     return [["_cc]]
   else
     return "i"
@@ -47,7 +47,7 @@ local numbertoggle = vim.api.nvim_create_augroup("numbertoggle", { clear = true 
 
 vim.api.nvim_create_autocmd({ "BufEnter", "FocusGained", "InsertLeave", "WinEnter" }, {
   callback = function()
-    vim.cmd [[if &nu && mode() != "i" | set rnu   | endif]]
+    vim.cmd([[if &nu && mode() != "i" | set rnu   | endif]])
   end,
   group = numbertoggle,
   pattern = "*",
@@ -55,12 +55,11 @@ vim.api.nvim_create_autocmd({ "BufEnter", "FocusGained", "InsertLeave", "WinEnte
 
 vim.api.nvim_create_autocmd({ "BufLeave", "FocusLost", "InsertEnter", "WinLeave" }, {
   callback = function()
-    vim.cmd [[if &nu                  | set nornu | endif]]
+    vim.cmd([[if &nu                  | set nornu | endif]])
   end,
   group = numbertoggle,
   pattern = "*",
 })
-
 
 -- windows to close
 vim.api.nvim_create_autocmd("FileType", {
@@ -144,7 +143,9 @@ vim.api.nvim_create_autocmd({ "CursorHold" }, {
 
 -- Create nice PDF from Markdown using eisvogel template
 -- https://github.com/Wandmalfarbe/pandoc-latex-template
-vim.api.nvim_command ":command Md2pdf !pandoc % -o %:r.pdf --from markdown --template eisvogel --listings --pdf-engine=xelatex"
+vim.api.nvim_command(
+  ":command Md2pdf !pandoc % -o %:r.pdf --from markdown --template eisvogel --listings --pdf-engine=xelatex"
+)
 
 vim.api.nvim_create_autocmd({ "TermOpen" }, {
   pattern = "*",
@@ -156,5 +157,21 @@ vim.api.nvim_create_autocmd({ "TermOpen" }, {
     vim.opt_local.relativenumber = false
     -- Set the terminal to be non-folded
     vim.opt_local.foldenable = false
+  end,
+})
+
+-- ============================================================================ "
+-- ===                                 UI.                                  === "
+-- ============================================================================ "
+-- Auto adjust cmdheight when entering/exiting command line mode
+
+vim.api.nvim_create_autocmd({ "CmdlineEnter", "CmdlineLeave" }, {
+  group = vim.api.nvim_create_augroup("cmdline-auto-hide", { clear = true }),
+  callback = function(args)
+    local target_height = args.event == "CmdlineEnter" and 1 or 0
+    if vim.opt_local.cmdheight:get() ~= target_height then
+      vim.opt_local.cmdheight = target_height
+      vim.cmd.redrawstatus()
+    end
   end,
 })
