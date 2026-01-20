@@ -71,6 +71,7 @@ require("lualine").setup({
     globalstatus = true,
     disabled_filetypes = { statusline = { "dashboard", "alpha" } },
   },
+  extensions = { "fugitive", "oil", "mason", "nvim-dap-ui", "toggleterm", "trouble" },
   sections = {
     lualine_a = { "mode" },
     lualine_b = { "branch" },
