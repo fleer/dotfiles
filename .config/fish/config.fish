@@ -49,8 +49,31 @@ alias hw='hwinfo --short'                                   # Hardware Info
 # start dev postgres database
 alias dev-postgres="podman run --rm --net bridge --attach STDOUT --name dev-postgres -e POSTGRES_PASSWORD=postgres -e POSTGRES_PASSWORD=postgres -e POSTGRES_DB=postgres -p 5432:5432 postgres"
 
+# Set default editor
+set -gx EDITOR nvim
 
+###############################################
+##                   FZF                     ##
+###############################################
 
+# FZF keybindings
+source <(fzf --fish)
+# source /usr/share/doc/fzf/examples/key-bindings.fish
+
+set -g FZF_CTRL_T_COMMAND "command find -L \$dir -type f 2> /dev/null | sed '1d; s#^\./##'"
+# Use bat for preview
+set -g FZF_CTRL_T_OPTS "
+  --preview 'batcat -n --color=always {}'
+  --bind 'ctrl-/:change-preview-window(down|hidden|)'"
+
+# CTRL-/ to toggle small preview window to see the full command
+# CTRL-Y to copy the command into clipboard using pbcopy
+set -g FZF_CTRL_R_OPTS "
+  --preview 'echo {}' --preview-window up:3:hidden:wrap
+  --bind 'ctrl-/:toggle-preview'
+  --bind 'ctrl-y:execute-silent(echo -n {2..} | pbcopy)+abort'
+  --color header:italic
+  --header 'Press CTRL-Y to copy command into clipboard'"
 
 ## start starship
 starship init fish | source
