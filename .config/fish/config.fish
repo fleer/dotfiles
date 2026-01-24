@@ -57,7 +57,7 @@ set -gx EDITOR nvim
 ###############################################
 
 # FZF keybindings
-source <(fzf --fish)
+fzf --fish | source
 # source /usr/share/doc/fzf/examples/key-bindings.fish
 
 set -g FZF_CTRL_T_COMMAND "command find -L \$dir -type f 2> /dev/null | sed '1d; s#^\./##'"
