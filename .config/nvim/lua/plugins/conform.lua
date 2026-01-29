@@ -6,7 +6,7 @@ require("conform").setup({
     json = { "jq" },
     -- go = { "gofmt" },
     bash = { "shfmt" },
-    -- typescript = { "eslint_d", "prettier" },
+    typescript = { "eslint_d", "prettier" },
     -- typescriptreact = { "eslint_d", "prettier" },
     -- vue = { "eslint_d", "prettier" },
     sql = { "sqlfluff" },
