@@ -9,6 +9,7 @@ require("conform").setup({
     typescript = { "eslint_d", "prettier" },
     -- typescriptreact = { "eslint_d", "prettier" },
     -- vue = { "eslint_d", "prettier" },
+    html = { "prettier" },
     sql = { "sqlfluff" },
     yaml = { "yq" },
     -- python = { "black" },
