@@ -78,6 +78,14 @@ vim.api.nvim_create_autocmd("LspAttach", {
       })
     end
 
+    -- disable diagnostics for .env files when using bashls, since they often contain syntax that looks like errors to the LSP but is actually correct
+    if client and client.name == "bashls" then
+      local bufname = vim.api.nvim_buf_get_name(event.buf)
+      if string.match(bufname, "%.env") then
+        vim.diagnostic.enable(false, { bufnr = event.buf })
+      end
+    end
+
     -- semantic highlighting
     if
       client
