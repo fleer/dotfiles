@@ -115,3 +115,6 @@ vim.opt.fillchars = "eob: "
 
 package.path = package.path .. ";" .. vim.fn.expand("$HOME") .. "/.luarocks/share/lua/5.1/?/init.lua;"
 package.path = package.path .. ";" .. vim.fn.expand("$HOME") .. "/.luarocks/share/lua/5.1/?.lua;"
+
+-- === Set colorscheme ===
+vim.cmd.colorscheme("catppuccin")
