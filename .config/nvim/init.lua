@@ -4,7 +4,6 @@ require("config.keymaps")
 
 -- Plugins
 require("plugins.oil")
-require("plugins.colortheme")
 require("plugins.whichkey")
 require("plugins.gitsigns")
 require("plugins.vim-surround")
