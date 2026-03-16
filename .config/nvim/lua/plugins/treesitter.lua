@@ -26,10 +26,6 @@ require("nvim-treesitter.config").setup({
   ensure_installed = packages,
   auto_install = true,
   highlight = { enable = true },
-  -- Rainbow Delimiters configuration
-  rainbow = {
-    enable = true,
-  },
   sync_install = false,
   ignore_install = {},
   textobjects = {
@@ -71,6 +67,27 @@ require("nvim-treesitter.config").setup({
       },
     },
   },
+})
+
+require("rainbow-delimiters.setup").setup({
+  strategy = {
+    [""] = "rainbow-delimiters.strategy.global",
+    commonlisp = "rainbow-delimiters.strategy.local",
+  },
+  query = {
+    [""] = "rainbow-delimiters",
+    latex = "rainbow-blocks",
+  },
+  highlight = {
+    "RainbowDelimiterRed",
+    "RainbowDelimiterYellow",
+    "RainbowDelimiterBlue",
+    "RainbowDelimiterOrange",
+    "RainbowDelimiterGreen",
+    "RainbowDelimiterViolet",
+    "RainbowDelimiterCyan",
+  },
+  blacklist = { "oil", "fugitive" },
 })
 
 require("hlargs").setup({

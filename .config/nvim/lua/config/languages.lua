@@ -19,6 +19,6 @@ return {
   { mason = { "docker-language-server" }, lsp = { "docker_language_server" }, },
   { mason = { "docker-compose-language-service" }, lsp = { "docker_compose_language_service" }, },
   { mason = { "gh-actions-language-server" }, lsp = { "gh_actions_ls" }, },
-  { mason = { "julia-lsp" }, lsp = { "julials" }, },
+  {treesitter = { "julia" }, mason = { "julia-lsp" }, lsp = { "julials" }, },
   -- stylua: ignore end
 }
