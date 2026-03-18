@@ -87,7 +87,17 @@ require("rainbow-delimiters.setup").setup({
     "RainbowDelimiterViolet",
     "RainbowDelimiterCyan",
   },
-  blacklist = { "oil", "fugitive", "toggleterm", "TelescopePrompt", "TelescopeResults" },
+  blacklist = {
+    "oil",
+    "fugitive",
+    "toggleterm",
+    "TelescopePrompt",
+    "TelescopeResults",
+    "gitcommit",
+    "qf",
+    "iron",
+    "mason",
+  },
 })
 
 require("hlargs").setup({
