@@ -97,6 +97,7 @@ require("rainbow-delimiters.setup").setup({
     "qf",
     "iron",
     "mason",
+    "mason_backdrop",
   },
 })
 
