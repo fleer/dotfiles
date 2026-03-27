@@ -98,6 +98,8 @@ require("rainbow-delimiters.setup").setup({
     "iron",
     "mason",
     "mason_backdrop",
+    "env",
+    "zsh",
   },
 })
 
