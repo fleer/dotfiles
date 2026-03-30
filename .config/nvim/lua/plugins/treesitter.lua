@@ -100,6 +100,7 @@ require("rainbow-delimiters.setup").setup({
     "mason_backdrop",
     "env",
     "zsh",
+    "nvim-pack",
   },
 })
 
