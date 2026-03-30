@@ -38,7 +38,7 @@ vim.api.nvim_create_autocmd("LspAttach", {
 
     -- enable document color if supported (requires nvim >= 0.12)
     if client and client:supports_method(vim.lsp.protocol.Methods.textDocument_documentColor, event.buf) then
-      vim.lsp.document_color.enable(true, event.buf, { style = "virtual" })
+      vim.lsp.document_color.enable(true, { bufnr = event.buf }, { style = "virtual" })
     end
 
     -- allows the LSP to provide formatting/edits as characters are typed in the buffer.
