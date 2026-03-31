@@ -1,5 +1,6 @@
 return {
   -- stylua: ignore start
+  { mason = { "copilot-language-server" }, lsp = { "copilot" } },
   { treesitter = { "lua" }, mason = { "stylua", "lua-language-server" }, lsp = { "lua_ls" }, },
   -- { treesitter = { "go" }, mason = { "gopls" }, lsp = { "gopls" }, },
   { treesitter = { "json" }, mason = { "jq", "jsonlint" }, },
@@ -13,7 +14,6 @@ return {
   { treesitter = { "sql" }, mason = { "sqlfluff" }},
   -- { treesitter = { "sql" }, mason = { "sqlfluff", "sqlls" }, lsp = { "sqlls" }, },
   { mason = { "tailwindcss-language-server" }, lsp = { "tailwindcss" }, },
-  -- { mason = { "gh" }, },
   { mason = { "markdownlint", "markdown-oxide" }, lsp = { "markdown_oxide" }, },
   -- { mason = { "helm-ls" }, lsp = { "helm_ls" }, },
   { mason = { "docker-language-server" }, lsp = { "docker_language_server" }, },
