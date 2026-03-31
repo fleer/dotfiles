@@ -147,6 +147,10 @@ vim.api.nvim_command(
   ":command Md2pdf !pandoc % -o %:r.pdf --from markdown --template eisvogel --listings --pdf-engine=xelatex"
 )
 
+-- Reopen the current buffer in a nvim terminal
+-- Usefull to view formatted log files
+vim.api.nvim_command(":command OpenInTerm call nvim_open_term(0, #{})")
+
 vim.api.nvim_create_autocmd({ "TermOpen" }, {
   pattern = "*",
   callback = function()
