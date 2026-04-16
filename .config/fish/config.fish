@@ -52,6 +52,11 @@ alias dev-postgres="podman run --rm --net bridge --attach STDOUT --name dev-post
 # Set default editor
 set -gx EDITOR nvim
 
+# Set Claude Code to OLLAMA
+
+set -g ANTHROPIC_AUTH_TOKEN ollama  
+set -g ANTHROPIC_BASE_URL http://localhost:11434
+
 ###############################################
 ##                   FZF                     ##
 ###############################################
