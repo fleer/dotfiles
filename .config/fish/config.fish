@@ -18,6 +18,10 @@ end
 set -x NVM_DIR ~/.nvm
 nvm use default --silent
 
+function fish_user_key_bindings
+    bind \cf "fish ~/.scripts/tmux-sessionizer.fish"
+end
+
 ## Aliases
 # nvim
 alias nvim="bob run nightly"
