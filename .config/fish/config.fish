@@ -61,6 +61,10 @@ set -gx EDITOR nvim
 set -g ANTHROPIC_AUTH_TOKEN ollama  
 set -g ANTHROPIC_BASE_URL http://localhost:11434
 
+# Do not track me
+
+set -g DO_NOT_TRACK true
+
 ###############################################
 ##                   FZF                     ##
 ###############################################
