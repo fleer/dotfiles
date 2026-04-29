@@ -25,6 +25,15 @@ end
 ## Aliases
 # nvim
 alias nvim="bob run nightly"
+alias k9s="docker run --rm -it -v ~/.kube/config:/root/.kube/config -v ~/.config/k9s:/root/.config/k9s derailed/k9s"
+# Run LaTeX Distro from Docker
+# e.g. dlatex pdflatex main.tex
+alias xelatex="docker run --rm -i --user='$(id -u):$(id -g)' --net=none -v '$(pwd):/data' blang/latex:ubuntu xelatex"
+alias biber="docker run --rm -i --user='$(id -u):$(id -g)' --net=none -v '$(pwd)':/data blang/latex:ubuntu biber"
+alias pdflatex="docker run --rm -i --user='$(id -u):$(id -g)' --net=none -v '$(pwd)':/data blang/latex:ubuntu pdflatex"
+
+# A tool similar to cloc, sloccount and tokei. For counting the lines of code, blank lines, comment lines, and physical lines of source code in many programming languages.
+alias scc="docker run --rm -it -v '$PWD:/pwd'  ghcr.io/boyter/scc:master scc /pwd"
 
 ## Useful aliases
 # Replace ls with eza
@@ -54,12 +63,16 @@ alias hw='hwinfo --short'                                   # Hardware Info
 alias dev-postgres="podman run --rm --net bridge --attach STDOUT --name dev-postgres -e POSTGRES_PASSWORD=postgres -e POSTGRES_PASSWORD=postgres -e POSTGRES_DB=postgres -p 5432:5432 postgres"
 
 # Set default editor
-set -gx EDITOR nvim
+set -gx EDITOR "bob run nightly"
 
 # Set Claude Code to OLLAMA
 
 set -g ANTHROPIC_AUTH_TOKEN ollama  
 set -g ANTHROPIC_BASE_URL http://localhost:11434
+
+# Do not track me
+
+set -g DO_NOT_TRACK true
 
 ###############################################
 ##                   FZF                     ##

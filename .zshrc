@@ -36,6 +36,8 @@ else
   export EDITOR='nvim'
 fi
 
+# Don't track me
+export DO_NOT_TRACK=true
 
 # Windows Terminal truecolor support
 export COLORTERM=truecolor
