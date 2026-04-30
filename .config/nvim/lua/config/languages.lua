@@ -5,7 +5,7 @@ return {
   -- { treesitter = { "go" }, mason = { "gopls" }, lsp = { "gopls" }, },
   { treesitter = { "json" }, mason = { "jq", "jsonlint" }, },
   { treesitter = { "toml" }, mason = { "taplo"}, lsp = { "taplo" }, },
-  { treesitter = { "yaml" }, mason = { "yq", "yamllint", "yaml-language-server" }, lsp = { "yamlls" }, },
+  { treesitter = { "yaml" }, mason = { "yamlfmt", "yamllint", "yaml-language-server" }, lsp = { "yamlls" }, },
   { treesitter = { "javascript", "typescript", "tsx", "html", "css" }, mason = { "vtsls", "eslint_d", "prettier", "prettierd", "angular-language-server"}, lsp = { "vtsls", "angularls" }, },
   { treesitter = { "bash" }, mason = { "shellcheck", "shfmt", "bash-language-server" }, lsp = { "bashls" }, },
   -- { treesitter = { "rust" }, mason = { "rust-analyzer" }, lsp = { "rust_analyzer" }, },

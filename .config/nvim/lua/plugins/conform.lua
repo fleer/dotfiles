@@ -11,7 +11,7 @@ require("conform").setup({
     -- vue = { "eslint_d", "prettier" },
     html = { "prettierd" },
     sql = { "sqlfluff" },
-    yaml = { "yq" },
+    yaml = { "yamlfmt" },
     -- python = { "black" },
     -- javascript = { "prettierd", "prettier", stop_after_first = true },
   },
