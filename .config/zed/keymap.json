@@ -1,0 +1,24 @@
+[
+  {
+    "context": "Editor && vim_mode == visual",
+    "bindings": {
+      "\\ c c d": [
+        "assistant::InlineAssist",
+        {
+          "prompt": "Please add documentation comment for the selection and respect the following restrictions: The lines of the comment should not exceed 80 characters. No line numbers should be displayed."
+        }
+      ]
+    }
+  },
+  {
+    "bindings": {
+      "\\ f f": "file_finder::Toggle",
+      "\\ f S": "project_symbols::Toggle",
+      "ctrl-t": "terminal_panel::ToggleFocus",
+      "ctrl-h": "workspace::ActivatePaneLeft",
+      "ctrl-l": "workspace::ActivatePaneRight",
+      "ctrl-k": "workspace::ActivatePaneUp",
+      "ctrl-j": "workspace::ActivatePaneDown"
+    }
+  }
+]
