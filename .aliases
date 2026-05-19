@@ -52,10 +52,6 @@ alias scc="docker run --rm -it -v '$PWD:/pwd'  ghcr.io/boyter/scc:master scc /pw
 # Bat + Git
 alias bdiff="git diff --name-only --relative --diff-filter=d | xargs batcat --diff"
 
-# For git config
-alias config='/usr/bin/git --git-dir=$HOME/.cfg/ --work-tree=$HOME'
-
-
 # OpenBB
 alias openbb="docker run --rm -it -v ~/.openbb_terminal/:/home/python/.openbb_terminal -v ~/OpenBBUserData:/home/python/OpenBBUserData ghcr.io/openbb-finance/openbbterminal/openbb:2.0.0"
 
