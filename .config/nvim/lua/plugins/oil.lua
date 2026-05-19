@@ -33,7 +33,7 @@ require("oil-git").setup({
   show_directory_symbols = true,
   show_ignored_files = false, -- Show ignored file status
   show_ignored_directories = false, -- Show ignored directory status
-  symbol_position = "eol", -- "eol", "signcolumn", or "none"
+  symbol_position = "signcolumn", -- "eol", "signcolumn", or "none"
   can_use_signcolumn = nil, -- Optional callback(bufnr): nil|bool|string
   ignore_gitsigns_update = false, -- Ignore GitSignsUpdate events (fallback for flickering)
   debug = false, -- false, "minimal", or "verbose"
