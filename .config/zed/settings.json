@@ -7,6 +7,17 @@
 // custom settings, run the `open default settings` command
 // from the command palette or from `Zed` application menu.
 {
+  "colorize_brackets": true,
+  "inlay_hints": {
+    "enabled": true
+  },
+  "title_bar": {
+    "show_sign_in": false
+  },
+  "vim": {
+    "use_smartcase_find": true,
+    "toggle_relative_line_numbers": true
+  },
   "terminal": {
     "font_family": ".ZedMono",
   },
@@ -16,16 +27,17 @@
     },
   },
   "project_panel": {
-    "dock": "right",
+    "dock": "left",
   },
   "outline_panel": {
-    "dock": "right",
+    "dock": "left",
   },
   "collaboration_panel": {
+    "button": false,
     "dock": "right",
   },
   "git_panel": {
-    "dock": "right",
+    "dock": "left",
   },
   "agent": {
     "dock": "left",
@@ -36,9 +48,11 @@
   },
   // A list of globs representing files that inline completions should be disabled for.
   "edit_predictions": {
+    "provider": "copilot",
+    "allow_data_collection": "no",
     "disabled_globs": [".env"],
   },
-  "theme": "Catppuccin Mocha",
+  "theme": "Catppuccin Latte",
   "buffer_font_family": ".ZedMono",
   "telemetry": {
     "diagnostics": false,
