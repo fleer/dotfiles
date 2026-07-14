@@ -2,6 +2,16 @@ if test -f /usr/share/cachyos-fish-config/cachyos-config.fish
     source /usr/share/cachyos-fish-config/cachyos-config.fish
 end
 
+# Source user environment variables if the file exists
+if test -f ~/.config/fish/environment.fish
+    source ~/.config/fish/environment.fish
+end
+
+# Source work environment variables if the file exists
+if test -f ~/.config/fish/work.fish
+    source ~/.config/fish/work.fish
+end
+
 if not pgrep --full ssh-agent | string collect > /dev/null
   eval (ssh-agent -c)
   set -Ux SSH_AGENT_PID $SSH_AGENT_PID
@@ -24,7 +34,7 @@ end
 
 ## Aliases
 # nvim
-alias nvim="bob run nightly"
+alias nvim="bob run stable"
 alias k9s="docker run --rm -it -v ~/.kube/config:/root/.kube/config -v ~/.config/k9s:/root/.config/k9s derailed/k9s"
 # Run LaTeX Distro from Docker
 # e.g. dlatex pdflatex main.tex
@@ -60,45 +70,37 @@ alias hw='hwinfo --short'                                   # Hardware Info
 
 # Development
 # start dev postgres database
-alias dev-postgres="podman run --rm --net bridge --attach STDOUT --name dev-postgres -e POSTGRES_PASSWORD=postgres -e POSTGRES_PASSWORD=postgres -e POSTGRES_DB=postgres -p 5432:5432 postgres"
-
-# Set default editor
-set -gx EDITOR "bob run nightly"
-
-# Set Claude Code to OLLAMA
-
-set -g ANTHROPIC_AUTH_TOKEN ollama  
-set -g ANTHROPIC_BASE_URL http://localhost:11434
-
-# Do not track me
-
-set -g DO_NOT_TRACK true
+alias dev-postgres="docker run --rm --net bridge --attach STDOUT --name dev-postgres -e POSTGRES_PASSWORD=postgres -e POSTGRES_PASSWORD=postgres -e POSTGRES_DB=postgres -p 5432:5432 postgres"
 
 ###############################################
 ##                   FZF                     ##
 ###############################################
 
 # FZF keybindings
-fzf --fish | source
+# fzf --fish | source
 # source /usr/share/doc/fzf/examples/key-bindings.fish
 
-set -g FZF_CTRL_T_COMMAND "command find -L \$dir -type f 2> /dev/null | sed '1d; s#^\./##'"
-# Use bat for preview
-set -g FZF_CTRL_T_OPTS "
-  --preview 'batcat -n --color=always {}'
-  --bind 'ctrl-/:change-preview-window(down|hidden|)'"
+# set -g FZF_CTRL_T_COMMAND "command find -L \$dir -type f 2> /dev/null | sed '1d; s#^\./##'"
+# # Use bat for preview
+# set -g FZF_CTRL_T_OPTS "
+#   --preview 'batcat -n --color=always {}'
+#   --bind 'ctrl-/:change-preview-window(down|hidden|)'"
+#
+# # CTRL-/ to toggle small preview window to see the full command
+# # CTRL-Y to copy the command into clipboard using pbcopy
+# set -g FZF_CTRL_R_OPTS "
+#   --preview 'echo {}' --preview-window up:3:hidden:wrap
+#   --bind 'ctrl-/:toggle-preview'
+#   --bind 'ctrl-y:execute-silent(echo -n {2..} | pbcopy)+abort'
+#   --color header:italic
+#   --header 'Press CTRL-Y to copy command into clipboard'"
 
-# CTRL-/ to toggle small preview window to see the full command
-# CTRL-Y to copy the command into clipboard using pbcopy
-set -g FZF_CTRL_R_OPTS "
-  --preview 'echo {}' --preview-window up:3:hidden:wrap
-  --bind 'ctrl-/:toggle-preview'
-  --bind 'ctrl-y:execute-silent(echo -n {2..} | pbcopy)+abort'
-  --color header:italic
-  --header 'Press CTRL-Y to copy command into clipboard'"
+fzf_configure_bindings --directory=ctrl-t
 
 ## start starship
 starship init fish | source
 
 ## enable zoxide
 zoxide init fish --cmd cd | source
+
+
