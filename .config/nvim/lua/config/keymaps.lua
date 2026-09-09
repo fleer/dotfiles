@@ -32,6 +32,6 @@ keymap("n", "<leader>/", ":nohlsearch<CR>")
 
 -- Macro recording
 -- Use recording in q and go to next line
-keymap("n", "Q", "@qj")
+keymap("n", "E", "@qj")
 -- Apply macro to visual selection
-keymap("x", "Q", ":norm @q<CR>")
+keymap("x", "E", ":norm @q<CR>")

@@ -91,6 +91,7 @@ vim.opt.completeopt = { "menuone", "noselect", "popup" }
 -- ============================================================================ "
 -- ===                                UI                                    === "
 -- ============================================================================ "
+vim.opt.showcmd = true
 vim.opt.number = true -- Show line numbers
 vim.opt.relativenumber = true -- Show relative numbers
 

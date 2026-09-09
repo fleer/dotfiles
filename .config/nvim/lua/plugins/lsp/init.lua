@@ -143,8 +143,8 @@ vim.lsp.inlay_hint.enable()
 
 -- Enable inline completions for copilot and other LSPs that support it.
 vim.lsp.inline_completion.enable()
-vim.keymap.set("i", "<C-.>", function()
+vim.keymap.set("i", "<A-.>", function()
   if vim.lsp.inline_completion.get() then
-    return "<C-.>"
+    return "<A-.>"
   end
 end, { desc = "Accept the current inline completion" })

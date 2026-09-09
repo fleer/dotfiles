@@ -37,13 +37,6 @@ wk.add({
   { "<leader>gb", "<cmd>Git blame<CR>", desc = "Blame" },
   { "<leader>gh", "<cmd>0Gclog<cr>", desc = "File History" },
   { "<leader>gd", "<cmd>Gvdiffsplit<cr>", desc = "Diffview" },
-  {
-    "<leader>gg",
-    function()
-      require("gitgraph").draw({}, { all = true, max_count = 5000 })
-    end,
-    desc = "GitGraph - Draw",
-  },
   { "<leader>l", group = "+LSP" },
   { "<leader>r", group = "+REPL" },
   { "<leader>c", group = "+Code" },

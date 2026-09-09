@@ -9,7 +9,13 @@ require("iron.core").setup({
       sh = {
         command = { "zsh" },
       },
-      python = require("iron.fts.python").ipython,
+      python = {
+        command = { "ipython", "--no-autoindent" }, -- or { "python3" }
+        format = require("iron.fts.common").bracketed_paste_python,
+        block_dividers = { "# %%", "#%%" },
+        env = { PYTHON_BASIC_REPL = "1" }, --this is needed for python3.13 and up.
+      },
+      r = require("iron.fts.r").radian,
       typescript = {
         command = { "ts-node" },
       },
