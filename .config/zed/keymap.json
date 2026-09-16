@@ -11,6 +11,12 @@
     }
   },
   {
+    "context": "Editor && vim_mode == visual && !VimWaiting && !VimObject",
+    "bindings": {
+      "shift-s": "vim::PushAddSurrounds"
+    }
+  },
+  {
     "bindings": {
       "\\ f f": "file_finder::Toggle",
       "\\ f S": "project_symbols::Toggle",
@@ -19,6 +25,19 @@
       "ctrl-l": "workspace::ActivatePaneRight",
       "ctrl-k": "workspace::ActivatePaneUp",
       "ctrl-j": "workspace::ActivatePaneDown"
+    }
+  },
+  {
+    "context": "Editor && vim_mode == normal || vim_mode == visual && !VimWaiting && !VimObject",
+    "bindings": {
+      "alt-k": "editor::MoveLineUp",
+      "alt-j": "editor::MoveLineDown"
+    }
+  },
+  {
+    "context": "vim_mode == insert || vim_mode == visual",
+    "bindings": {
+      "\\ c i": "assistant::InlineAssist"
     }
   }
 ]
