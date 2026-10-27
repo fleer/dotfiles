@@ -47,11 +47,11 @@ alias scc="docker run --rm -it -v '$PWD:/pwd'  ghcr.io/boyter/scc:master scc /pw
 
 ## Useful aliases
 # Replace ls with eza
-alias k='eza -al --color=always --group-directories-first --icons' # preferred listing
-alias ls='eza -al --color=always --group-directories-first --icons' # preferred listing
-alias la='eza -a --color=always --group-directories-first --icons'  # all files and dirs
-alias ll='eza -l --color=always --group-directories-first --icons'  # long format
-alias lt='eza -aT --color=always --group-directories-first --icons' # tree listing
+alias k='eza -al --color=always --group-directories-first --icons always' # preferred listing
+alias ls='eza -al --color=always --group-directories-first --icons always' # preferred listing
+alias la='eza -a --color=always --group-directories-first --icons always'  # all files and dirs
+alias ll='eza -l --color=always --group-directories-first --icons always'  # long format
+alias lt='eza -aT --color=always --group-directories-first --icons always' # tree listing
 alias l.="eza -a | grep -e '^\.'"                                     # show only dotfiles
 alias ..='cd ..'
 alias ...='cd ../..'
