@@ -10,7 +10,7 @@ require("conform").setup({
     -- typescriptreact = { "eslint_d", "prettier" },
     -- vue = { "eslint_d", "prettier" },
     html = { "prettierd" },
-    sql = { "sqlfluff" },
+    sql = { "sqlfmt" },
     yaml = { "yamlfmt" },
     -- python = { "black" },
     -- javascript = { "prettierd", "prettier", stop_after_first = true },

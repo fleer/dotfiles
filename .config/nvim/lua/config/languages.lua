@@ -11,7 +11,7 @@ return {
   -- { treesitter = { "rust" }, mason = { "rust-analyzer" }, lsp = { "rust_analyzer" }, },
   -- { treesitter = { "vue" }, mason = { "vue-language-server" }, lsp = { "vue_ls" }, },
   { treesitter = { "python" }, mason = { "ruff", "pyrefly" }, lsp = { "ruff", "pyrefly" }, },
-  { treesitter = { "sql" }, mason = { "sqlfluff" }},
+  { treesitter = { "sql" }, mason = { "sqlfluff", "sqlfmt" }},
   -- { treesitter = { "sql" }, mason = { "sqlfluff", "sqlls" }, lsp = { "sqlls" }, },
   { mason = { "tailwindcss-language-server" }, lsp = { "tailwindcss" }, },
   { mason = { "markdownlint", "markdown-oxide" }, lsp = { "markdown_oxide" }, },

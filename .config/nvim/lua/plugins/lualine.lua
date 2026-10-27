@@ -1,4 +1,7 @@
-vim.pack.add({ "https://github.com/nvim-lualine/lualine.nvim" }, { confirm = false })
+vim.pack.add(
+  { "https://github.com/nvim-lualine/lualine.nvim", "https://github.com/nickjvandyke/opencode.nvim" },
+  { confirm = false }
+)
 
 -- Color table for highlights
 local colors = {
@@ -137,6 +140,8 @@ require("lualine").setup({
       },
     },
     lualine_z = {
+      -- Show the currently connected server and its status
+      { require("opencode").statusline },
       { "progress", separator = "", padding = { left = 1, right = 0 } },
       { "location", padding = { left = 0, right = 1 } },
     },
