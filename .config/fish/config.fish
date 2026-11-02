@@ -19,6 +19,14 @@ if not pgrep --full ssh-agent | string collect > /dev/null
 end
 
 ## Functions
+
+# overwrite greeting
+function fish_greeting
+    # if type -q fastfetch
+    #     fastfetch
+    # end
+end
+
 # Add function for using nvm
 # Depends on edc/bass (install via `fisher install edc/bass`)
 function nvm
@@ -30,17 +38,20 @@ nvm use default --silent
 
 function fish_user_key_bindings
     bind \cf "fish ~/.scripts/tmux-sessionizer.fish"
+
+    # Bind Ctrl+S to pet select with bottom-up layout
+    bind \cs 'pet-select'
 end
 
 ## Aliases
 # nvim
-alias nvim="bob run stable"
+alias nvim="~/.local/share/bob/nvim-bin/nvim"
 alias k9s="docker run --rm -it -v ~/.kube/config:/root/.kube/config -v ~/.config/k9s:/root/.config/k9s derailed/k9s"
 # Run LaTeX Distro from Docker
 # e.g. dlatex pdflatex main.tex
 alias xelatex="docker run --rm -i --user='$(id -u):$(id -g)' --net=none -v '$(pwd):/data' blang/latex:ubuntu xelatex"
 alias biber="docker run --rm -i --user='$(id -u):$(id -g)' --net=none -v '$(pwd)':/data blang/latex:ubuntu biber"
-alias pdflatex="docker run --rm -i --user='$(id -u):$(id -g)' --net=none -v '$(pwd)':/data blang/latex:ubuntu pdflatex"
+alias pdflatex="docker run --rm -i --user='$(id -u):$(id -g)' --net=none -v '$(pwd)':/data texlive/texlive:TL2025-historic-doc pdflatex"
 
 # A tool similar to cloc, sloccount and tokei. For counting the lines of code, blank lines, comment lines, and physical lines of source code in many programming languages.
 alias scc="docker run --rm -it -v '$PWD:/pwd'  ghcr.io/boyter/scc:master scc /pwd"
@@ -70,7 +81,7 @@ alias hw='hwinfo --short'                                   # Hardware Info
 
 # Development
 # start dev postgres database
-alias dev-postgres="docker run --rm --net bridge --attach STDOUT --name dev-postgres -e POSTGRES_PASSWORD=postgres -e POSTGRES_PASSWORD=postgres -e POSTGRES_DB=postgres -p 5432:5432 postgres"
+alias dev-postgres="docker run --rm --net bridge --attach STDOUT --name dev-postgres -e POSTGRES_PASSWORD=postgres -e POSTGRES_PASSWORD=postgres -e POSTGRES_DB=postgres -p 5432:5432 postgres:18"
 
 ###############################################
 ##                   FZF                     ##
@@ -104,3 +115,6 @@ starship init fish | source
 zoxide init fish --cmd cd | source
 
 
+
+# opencode
+fish_add_path /home/fleer1b4/.opencode/bin
