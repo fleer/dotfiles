@@ -2,9 +2,26 @@ local M = {}
 
 local Terminal = require("toggleterm.terminal").Terminal
 
+-- Custom command to launch OpenCode
+local opencode = "opencode"
+
+local opencode_client = Terminal:new({
+  cmd = opencode,
+  dir = "git_dir",
+  hidden = true,
+  direction = "float",
+  float_opts = {
+    border = "double",
+  },
+})
+
+function M.opencode_client_toggle()
+  opencode_client:toggle()
+end
+
 -- Git client
 local git_tui = "lazygit"
---
+
 local git_client = Terminal:new({
   cmd = git_tui,
   dir = "git_dir",

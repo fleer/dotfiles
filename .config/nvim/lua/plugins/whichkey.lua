@@ -14,6 +14,13 @@ wk.setup({
 
 wk.add({
   { "<leader>h", ":%s###<left><left>", desc = "Find and replace" },
+  {
+    "<leader>ai",
+    function()
+      require("plugins.utils.term").opencode_client_toggle()
+    end,
+    desc = "OpenCode",
+  },
   { "<leader>/", ":nohlsearch<CR>", desc = "Clear highlighted terms" },
   { "<leader>q", "<cmd>call setqflist([])<cr>", desc = "Clear Quickfix list" },
   { "<leader>d", group = "+Database" },
