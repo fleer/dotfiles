@@ -40,10 +40,18 @@
     "dock": "left",
   },
   "agent": {
-    "dock": "left",
+    "dock": "right",
+    // "commit_message_instructions": "Use the Conventional Commits format: <type>(<scope>): <description>.",
+    "commit_message_instructions": "Use the `conventional-commit` skill to generate a conventional commit message.",
+    "commit_message_model": {
+        "provider": "openrouter",
+        "model": "anthropic/claude-haiku-4.5"
+        },
     "default_model": {
-      "provider": "copilot_chat",
-      "model": "gpt-4o",
+      "effort": "high",
+      "enable_thinking": true,
+      "provider": "openrouter",
+      "model": "mistralai/mistral-large-4-0",
     },
   },
   // A list of globs representing files that inline completions should be disabled for.
