@@ -42,7 +42,7 @@ The header is required. Scope is optional. All lines must stay under 100 charact
 - Use imperative, present tense: "Add feature" not "Added feature"
 - Capitalize the first letter
 - No period at the end
-- Maximum 70 characters
+- Maximum 50 characters
 
 ## Body Guidelines
 

@@ -38,6 +38,7 @@ wk.add({
     end,
     desc = "Conventional Commits",
   },
+  { "<leader>gcc", "<cmd>ConventionalCommit<CR>", desc = "Conventional Commit (OpenCode)" },
   { "<leader>gs", "<cmd>Git<CR>", desc = "Status" },
   { "<leader>gP", "<cmd>Git push<CR>", desc = "Push" },
   { "<leader>gp", "<cmd>Git pull<CR>", desc = "Pull" },
