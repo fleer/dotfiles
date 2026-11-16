@@ -5,4 +5,6 @@ vim.pack.add(
 
 require("render-markdown").setup({
   file_types = { "markdown", "pandoc.markdown" },
+  html = { enabled = false },
+  latex = { enabled = false },
 })

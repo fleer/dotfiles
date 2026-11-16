@@ -32,6 +32,6 @@ require("plugins.iron")
 require("plugins.markdown")
 require("plugins.neotest-nvim")
 require("plugins.mini-completion")
-
+require("plugins.codecompanion")
 -- Custom commands
 require("plugins.utils.commands")

@@ -18,7 +18,7 @@ Follow these conventions when creating commits. **Only create the commit message
 <footer>
 ```
 
-The header is required. Scope is optional. All lines must stay under 100 characters.
+The header is required and must stay under 50 characters. Scope is optional. All lines must stay under 100 characters.
 
 ## Commit Types
 

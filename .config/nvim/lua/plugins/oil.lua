@@ -9,6 +9,12 @@ require("oil").setup({
   restore_win_options = true,
   -- Skip the confirmation popup for simple operations
   skip_confirm_for_simple_edits = true,
+  -- Free <C-h>/<C-l> for window/tmux navigation (see plugins/tmux.lua)
+  keymaps = {
+    ["<C-h>"] = false,
+    ["<C-l>"] = false,
+    ["<C-x>"] = { "actions.select", opts = { horizontal = true } },
+  },
   view_options = {
     -- Show files and directories that start with "."
     show_hidden = true,
