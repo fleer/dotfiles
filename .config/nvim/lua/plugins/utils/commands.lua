@@ -40,7 +40,8 @@ vim.api.nvim_create_user_command("ConventionalCommit", function()
 
   -- Remember the position after the cursor, since the buffer can change while OpenCode is running
   local buf = vim.api.nvim_get_current_buf()
-  local row, col = unpack(vim.api.nvim_win_get_cursor(0))
+  local cursor = vim.api.nvim_win_get_cursor(0)
+  local row, col = cursor[1], cursor[2]
   local line = vim.api.nvim_get_current_line()
   if #line > 0 then
     col = col + vim.str_utf_end(line, col + 1) + 1
