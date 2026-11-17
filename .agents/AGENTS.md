@@ -2,27 +2,37 @@
 
 - Work style: concise; visual-first (tables, Mermaid or ASCII diagrams over prose);
 clarity over minimum tokens.
-- Memorize and reuse: Always check the "Global Memory Vault" for prior notes, research and
-  manifests before starting a task. Add durable findings to the vault
-  (see "When to use it").
+- Memorize and reuse: Always check the "Global Memory Vault" before starting any task
+  that touches a repository or writes files — the only exception is a chat-only
+  question that changes nothing (see "When to use it"). Add durable findings to the vault.
 
 
 
 ## Global Memory Vault
 
 An Obsidian vault serves as long-term memory for project notes, research and
-technical manifests. Its path is in `$AGENT_VAULT_PATH`.
+technical manifests. Its path is in `$AGENT_VAULT_PATH`. If unset, ask the user
+to set it.
 
 ### When to use it
 
-- **Read** the vault before non-trivial project, research or environment tasks.
-  Skip it for trivial, self-contained requests (quick edits, one-off questions).
-  Always read `index.md` first, and quote the path: `"$AGENT_VAULT_PATH"`
-  (it may contain spaces).
-- **Project note required**: when working in a repository that has no note in
-  `projects/`, create `projects/<repo-name>.md` before finishing the task
-  (purpose, stack, key commands, architecture summary, links to repo docs).
-  Update it when later tasks reveal durable changes.
+- **Read** the vault at the start of every task that touches a repository or writes
+  files — including "quick" edits and doc-only tasks. The only skip is a chat-only
+  question that changes nothing (no files read or written, no commands run);
+  "self-contained" is NOT an exception. Always read `index.md` first, and quote
+  the path: `"$AGENT_VAULT_PATH"` (it may contain spaces).
+- **Project note required**: before finishing work in a repository, check
+  `ls "$AGENT_VAULT_PATH/projects"` for `projects/<repo-name>.md`
+  (`<repo-name>` = the repo's root directory name). If it is missing, create it
+  before reporting the task as done (purpose, stack, key commands, architecture
+  summary, links to repo docs). If it exists, update it when the task revealed
+  durable changes. **Do not report a repo task as done until this check has run.**
+- **Vault checklist**:
+
+  | When | What |
+  |---|---|
+  | Task start (any repo/file task) | Read `"$AGENT_VAULT_PATH"/index.md` first, quote the path, then scan `projects/` for this repo's note |
+  | Before reporting done | Project-note check above has run; any structural change is registered in `index.md` and `log.md` |
 - **Write** to the vault only for durable, reusable findings (decisions,
   setups, troubleshooting recipes, research results). Do not log task chatter.
 - Repo docs (README, copilot-instructions.md) do not replace a vault note;
@@ -64,8 +74,9 @@ If sensitive data is found in the vault:
 
 ### Availability
 
-- If `$AGENT_VAULT_PATH` is unset or the path is unreachable, skip the vault,
-  continue the task and mention it once. Do not block on it.
+- If `$AGENT_VAULT_PATH` is unset, fall back to the default path above; if that
+  path is also unreachable, skip the vault, continue the task and mention it
+  once. Do not block on it.
 - If `index.md` is missing, create the structure below on the first write.
 
 ### Structure
@@ -102,8 +113,8 @@ These rules apply **only to notes inside the vault**, not to repository files.
   Use standard Markdown links only for external URLs.
 - **Callouts**: `> [!NOTE]`, `> [!TIP]`, `> [!IMPORTANT]`, `> [!WARNING]`.
 - **Dataview**: use YAML fields or inline `key:: value` pairs for queryable data.
-- **Skills**: rely `obsidian-*` and related skills for vault operations (read, write, search,
-  query, etc.) if a useful skill exists
+- **Skills**: rely on the `obsidian-*` and related skills for vault operations
+  (read, write, search, query, etc.) if a useful skill exists
 
 ## Core Rules (Karpathy)
 
