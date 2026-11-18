@@ -124,6 +124,21 @@ These rules apply **only to notes inside the vault**, not to repository files.
 - **Goal-driven execution**: verify acceptance criteria and tests pass before
   reporting the task as done.
 
+## Documentation Sync
+
+- After finishing any task in a software project, check whether the repo has
+  user-facing documentation: a `README.md`/`README` at the root, a `docs/`
+  folder, or a docs config such as `mkdocs.yml`, `zensical.toml`, `docusaurus.config.*`,
+  `sphinx` `conf.py`, etc.
+- If such documentation exists **and** the implemented changes affect what it
+  describes (features, commands, config, architecture, workflows), update the
+  relevant docs so they stay aligned with the code. Skip if the change is
+  internal-only or the docs would not be meaningfully affected.
+- Do not create new documentation from scratch unless the user asked for it;
+  only keep existing docs in sync.
+- This check is part of "reporting the task as done" — do not report done before
+  the docs check has run.
+
 ## Git Commit Policy
 
 > [!IMPORTANT]
