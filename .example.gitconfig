@@ -6,7 +6,13 @@
 	st = status
 	s = status --untracked=no
 	br = branch
-	hist = log --graph --abbrev-commit --decorate --format=format:'%C(yellow)%h%C(reset)%C(auto)%d%C(reset) %C(normal)%s%C(reset) %C(dim white)%an%C(reset) %C(dim blue)(%ar)%C     (reset)' --all
+	hist = log --graph --abbrev-commit --decorate --format=format:'%C(yellow)%h%C(reset)%C(auto)%d%C(reset) %C(normal)%s%C(reset) %C(dim white)%an%C(reset) %C(dim blue)(%ar)%C(reset)' --all
+	cc = "!f() { \
+		git diff --cached --quiet && { echo 'git cc: nothing staged' >&2; return 1; }; \
+		msg=$(git diff --cached | opencode run --archived -m github-copilot/claude-haiku-5.5 \
+			'Load the skill with ID \"conventional-commit\" using the skill tool. Then write a commit message for the staged diff below, following the skill. Output ONLY the raw commit message: no code fences, no commentary.') && \
+		git commit -e -m \"$msg\" \"$@\"; \
+	}; f"
 [push]
 	default = simple
         # Automatically set origin as the remote for current branch

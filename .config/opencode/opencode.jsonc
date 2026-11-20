@@ -1,0 +1,13 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "permissions": [
+    // Agents may never commit or push; "git push *" also matches a bare "git push".
+    { "action": "shell", "resource": "git commit *", "effect": "deny" },
+    { "action": "shell", "resource": "git push *", "effect": "deny" },
+    // Same with git options before the subcommand, e.g. "git -C <dir> commit".
+    { "action": "shell", "resource": "git -* commit *", "effect": "deny" },
+    { "action": "shell", "resource": "git -* push *", "effect": "deny" },
+    // Ask before any file access outside the session directory (and its git worktree).
+    { "action": "external_directory", "resource": "*", "effect": "ask" }
+  ]
+}
