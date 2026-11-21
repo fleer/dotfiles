@@ -12,7 +12,9 @@ if test -f ~/.config/fish/work.fish
     source ~/.config/fish/work.fish
 end
 
-if not pgrep --full ssh-agent | string collect > /dev/null
+# pgrep -x (exact process-name match) works on both Linux (procps) and macOS (BSD pgrep);
+# the GNU long option --full does not exist on macOS.
+if not pgrep -x ssh-agent > /dev/null
   eval (ssh-agent -c)
   set -Ux SSH_AGENT_PID $SSH_AGENT_PID
   set -Ux SSH_AUTH_SOCK $SSH_AUTH_SOCK
