@@ -12,6 +12,11 @@ if test -f ~/.config/fish/work.fish
     source ~/.config/fish/work.fish
 end
 
+# Source taskwarrior review commands if the file exists
+if test -f ~/.config/fish/taskwarrior.fish
+    source ~/.config/fish/taskwarrior.fish
+end
+
 if not pgrep --full ssh-agent | string collect > /dev/null
   eval (ssh-agent -c)
   set -Ux SSH_AGENT_PID $SSH_AGENT_PID
