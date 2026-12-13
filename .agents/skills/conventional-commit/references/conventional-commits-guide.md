@@ -18,6 +18,18 @@ Full spec: https://www.conventionalcommits.org/en/v1.0.0/
 
 ## Type Examples
 
+
+### `build` — Build System / External Dependencies
+```
+build(webpack): switch from Babel to SWC for TypeScript transpilation
+
+Production builds were taking over 3 minutes due to Babel's slow
+transpilation. SWC cuts build time to under 50 seconds with identical
+output. No changes to the emitted bundle.
+
+Closes #89
+```
+
 ### `feat` — New Feature
 ```
 feat(payments): add Apple Pay support for checkout flow
