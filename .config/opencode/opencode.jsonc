@@ -9,5 +9,13 @@
     { "action": "shell", "resource": "git -* push *", "effect": "deny" },
     // Ask before any file access outside the session directory (and its git worktree).
     { "action": "external_directory", "resource": "*", "effect": "ask" }
+  ],
+  "policies": [
+    // Hard-deny direct access to .env files (Hardcoded to .env to allow work
+    // with example.env etc.), including variants and examples.
+    { "action": "tool.use", "resource": "read:.env", "effect": "deny" },
+    { "action": "tool.use", "resource": "edit:.env", "effect": "deny" },
+    // Block shell commands that explicitly name an .env file (not a sandbox).
+    { "action": "tool.use", "resource": "shell:.env", "effect": "deny" }
   ]
 }

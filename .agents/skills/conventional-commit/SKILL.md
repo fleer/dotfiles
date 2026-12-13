@@ -24,10 +24,9 @@ The header is required and must stay under 50 characters. Scope is optional. All
 
 | Type | Purpose |
 |------|---------|
-| `build` | Build system or CI changes |
+| `build` | Build system, Dependency updates or CI changes |
 | `chore` | Routine maintenance tasks |
 | `ci` | Continuous integration configuration |
-| `deps` | Dependency updates |
 | `docs` | Documentation changes |
 | `feat` | New feature |
 | `fix` | Bug fix |
