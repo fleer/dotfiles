@@ -15,10 +15,10 @@ end
 # Daily review
 function dayreview
     echo "=== TODAY'S TASKS ==="
-    task due:today
+    task due.before:tomorrow
     echo ""
-    echo "=== ACTIVE ==="
-    task +ACTIVE
+    echo "=== ToDo ==="
+    task +ACTIVE +READY
 end
 
 ## Aliases
