@@ -27,8 +27,8 @@ keymap("n", "<S-Right>", "<cmd>vertical resize +2<CR>")
 keymap("n", "<leader>h", ":%s###<left><left>")
 keymap("n", "<leader>/", ":nohlsearch<CR>")
 
--- Clear Quickfix list
--- keymap("n", "<leader>q", "<cmd>call setqflist([])<cr>")
+-- Quickfix list mappings (<leader>qa add cursor position, <leader>qc clear list)
+-- are defined in lua/plugins/utils/quickfix.lua
 
 -- Macro recording
 -- Use recording in q and go to next line
