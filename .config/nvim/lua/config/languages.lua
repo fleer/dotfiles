@@ -22,5 +22,6 @@ return {
   {treesitter = { "julia" }, mason = { "julia-lsp" }, lsp = { "julials" }, },
   {treesitter = { "r" }, mason = { "r-languageserver" }, lsp = { "r_language_server" }, },
   {treesitter = { "just" }, mason = { "just-lsp" }, lsp = { "just" }, },
+  {treesitter = { "jinja" }, mason = { }, lsp = { }, },
   -- stylua: ignore end
 }
