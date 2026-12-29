@@ -18,7 +18,7 @@ function dayreview
     task due.before:tomorrow
     echo ""
     echo "=== ToDo ==="
-    task +ACTIVE +READY
+    task ready
 end
 
 ## Aliases
