@@ -144,7 +144,7 @@ vim.api.nvim_create_autocmd({ "CursorHold" }, {
 -- Create nice PDF from Markdown using eisvogel template
 -- https://github.com/Wandmalfarbe/pandoc-latex-template
 vim.api.nvim_command(
-  ":command Md2pdf !pandoc % -o %:r.pdf --from markdown --template eisvogel --syntax-highlighting=idiomatic --pdf-engine=xelatex"
+  ":command Md2pdf !pandoc % -o %:r.pdf --from admonitions.lua --template eisvogel --syntax-highlighting=idiomatic --pdf-engine=xelatex"
 )
 
 -- Reopen the current buffer in a nvim terminal
