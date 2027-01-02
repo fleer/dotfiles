@@ -22,6 +22,7 @@ wk.add({
     desc = "OpenCode",
   },
   { "<leader>/", ":nohlsearch<CR>", desc = "Clear highlighted terms" },
+  { "<leader>q", group = "+Quickfix" },
   { "<leader>d", group = "+Database" },
   { "<leader>f", group = "+File" },
   { "<leader>ff", "<cmd>Telescope find_files<cr>", desc = "Find Files" },
